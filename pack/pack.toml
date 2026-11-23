@@ -1,12 +1,12 @@
 name = "CMP"
 author = "MakarenkoVlad"
-version = "2.6.0"
+version = "2.6.1"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "4c431223083bc39219c8bb8edd9446b9da01813f5506c9d025d45b3cc35560a5"
+hash = "6808791cb04e8f7065fe5a0112d5af50d2d60fa684cee5cb3fa83ae49cc49d52"
 
 [versions]
 minecraft = "1.21.1"

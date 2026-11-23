@@ -1690,6 +1690,10 @@ file = "kubejs/server_scripts/end_crystals.js"
 hash = "7f6a51b08b4da18a8776f6e7ed606ee0c25b36f3a4b14b91ec25713d509e6934"
 
 [[files]]
+file = "kubejs/server_scripts/fluid_logistics.js"
+hash = "8470f8b1ff806da8e8f742da3bfbb3eaefe11ea3a510f35593d433d1d15fb276"
+
+[[files]]
 file = "kubejs/server_scripts/guns.js"
 hash = "503876a914c2d95f1b4e95c4b8b806fa460aa655ecfae808ce0fd27bfde3f2be"
 
@@ -1703,7 +1707,7 @@ hash = "7953e2d2527ebdb4b39ea3c8ddecb0e3ca66f334cce0262635061ae251af875b"
 
 [[files]]
 file = "kubejs/server_scripts/market.js"
-hash = "aaab8d703eea3f71a8a51519b781ba6d5b1a45c7baf683c1f3310f9b24358a92"
+hash = "0fc40f9d867cbab7df89d560c667ed1f174172678a562e604949317b62c20ed8"
 
 [[files]]
 file = "kubejs/server_scripts/market_board.js"
@@ -1965,8 +1969,8 @@ file = "mods/cmpcity-0.1.3.jar"
 hash = "a330848ba5fe6e5975ae157375f39c031471f0b0677fa28590bddec6cbb9fc4f"
 
 [[files]]
-file = "mods/cmpfixes-0.53.0.jar"
-hash = "a87bcdfb6240f5742dfd16820ccbf548bf5ef4e5d69be3d0611a8e9fe6fd821c"
+file = "mods/cmpfixes-0.55.0.jar"
+hash = "032b843b51b5b4467a22f5b15a06ae038586d1cc1ff1f6bddb4602d44f239a9b"
 
 [[files]]
 file = "mods/cmpguard-0.2.0.jar"
@@ -1977,8 +1981,8 @@ file = "mods/cmprubber-0.1.2.jar"
 hash = "4bdf5a6d43fb60bd8f84be92256300c6d9ac27965ddb35110c0ffef5905b92d8"
 
 [[files]]
-file = "mods/cmpshop-0.4.1.jar"
-hash = "08658f68a0a28ef795787c5ed69dc803b2c02e49bd060a64f835204673deafba"
+file = "mods/cmpshop-0.5.0.jar"
+hash = "f4d9efa32b1822ac6c7acc3193993ade15b42fdc621412ffe4da2ca3e7647b3d"
 
 [[files]]
 file = "mods/cmptab-0.2.1.jar"
@@ -1989,8 +1993,8 @@ file = "mods/cmpveins-0.2.0.jar"
 hash = "a91da68b145f81d2b8534364d0c34b9fa65aee6317896080ea41089ee7b8007f"
 
 [[files]]
-file = "mods/cmpwar-0.30.0.jar"
-hash = "cf9addc043523e7caf1051bc6f9ca672ec4c381fb1ad772dbd8c63bd26d2a5c9"
+file = "mods/cmpwar-0.31.1.jar"
+hash = "a0b2bb451b1b0e20b2da32e50acabf4112e3c89e47972eb63c53160f99b919d5"
 
 [[files]]
 file = "mods/collective.pw.toml"
@@ -2189,7 +2193,7 @@ metafile = true
 
 [[files]]
 file = "mods/create-mobile-packages.pw.toml"
-hash = "3956311952e50e1b437d8e7c5af4537feebd3d95bd5435192b78b251cab38bf2"
+hash = "f341b8307a3a9efd08d777fb4e572351ca0dac96a280efbd6ecb0e838420f905"
 metafile = true
 
 [[files]]
@@ -2245,6 +2249,11 @@ metafile = true
 [[files]]
 file = "mods/createbetterfps.pw.toml"
 hash = "b6a535a801939a78f255203f7b28319773becca20cc88348f8764f4078816300"
+metafile = true
+
+[[files]]
+file = "mods/createfluidlogistic.pw.toml"
+hash = "f28b9eab124bcd1557942ffaf22a0ef23aafa697a5245c529f283af39d543aa3"
 metafile = true
 
 [[files]]

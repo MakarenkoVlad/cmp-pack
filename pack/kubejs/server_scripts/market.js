@@ -10,24 +10,32 @@
 //             for gold, and 12 spurs of gold leave nothing for the others. All the gold is on the far islands and
 //             recipes use little of it, so this gives those islands a worth. The metal is used up. The coins count
 //             as minted.
-//   Auction:  CMP_AUCTION_PRIZE spurs a UTC day, by maximum bids, as on eBay (Vlad, 2026-11-11: "players compete for
-//             those 2 cogs, but i want this competition to be fair and for everyone to take part in it who has those
-//             resources", and on this way of doing it: "YES, THAT's the best"). A crew puts in the most it would pay;
-//             its bids add up and can't be taken back before the end. Nobody else is shown the amount. The crew that
-//             put in the most leads, once that is at least the opening price of CMP_AUCTION_OPENING ingots (his number
-//             too, so that a crew bidding alone can't win for one ingot: 1024 on 2026-11-11, and on 2026-11-16 "lower
-//             metal auction starting metal from 1024 to 256"); among equal amounts the first to get there.
-//             The price is what the leader would pay right now: one ingot more than the next crew's amount, never
-//             under the opening price and never over the leader's own amount. The price and the leader's name are all
-//             anyone sees. At the end of the day the leader wins: the price is used up out of its metal (copper first,
-//             then iron, zinc and gold, the order of CMP_METALS) and the rest goes back to whoever bid it. All other
-//             metal goes back too, and waits at the block until it is collected. So a bid in the last second only wins
-//             by being the biggest, and the hour a crew plays at doesn't matter. With no bid at the opening price
-//             nobody wins. The prize waits for the crew at the block, and counts as minted when it's collected.
+//   Auction:  CMP_AUCTION_PRIZE spurs a UTC day, by secret bids (Vlad, 2026-11-11: "players compete for those 2 cogs,
+//             but i want this competition to be fair and for everyone to take part in it who has those resources").
+//             A crew's bids add up and can't be taken back before the end. The crew that put in the most wins, once
+//             that is at least the opening price of CMP_AUCTION_OPENING ingots (his number too, so that a crew bidding
+//             alone can't win for one ingot: 1024 on 2026-11-11, and on 2026-11-16 "lower metal auction starting
+//             metal from 1024 to 256"); among equal amounts the first to get there. The winner pays its whole bid
+//             (2026-11-22, Peterhun_: "remove the unused metals return policy", "its all in when won"; Vlad picked
+//             that, with the bids kept secret). Every other crew gets all of its metal back. From 2026-11-11 to then
+//             the winner paid one ingot more than the next crew, as on eBay, and got the rest back: a day that began
+//             before the update still ends that way (payAll below).
+//             Until the end nobody sees anything of the other crews: no amount, not who leads, not even which crews
+//             bid. A crew sees only its own bid. Vlad, 2026-11-17, on the screen showing who leads: "it allows for
+//             people to see whether they win or not, isn't this breaking concept of anonymous bid there", then "Yes,
+//             make it blind". Seeing who leads let a crew bid a little and top up only when passed, so whoever was
+//             online last before 00:00 UTC beat a crew that bid small (on 2026-11-21 a crew saw another pass it and
+//             topped up twice in the last ten minutes). With paying the whole bid it would be worse: everyone would
+//             wait for the last minute and add just enough. At the end of the day the winner's metal is used up and
+//             all other metal goes back, and waits at the block until it is collected. Everyone is told who won and
+//             what they paid. With no bid at the opening price nobody wins. The prize waits for the crew at the
+//             block, and counts as minted when it's collected.
 //
-// cmp_shop/market/<crew>: day, spurs (copper, iron and zinc), gold (the spurs gold made). cmp_shop/auction: day, bids/<crew>: name, total (the crew's maximum), at,
+// cmp_shop/market/<crew>: day, spurs (copper, iron and zinc), gold (the spurs gold made). cmp_shop/auction: day, payAll
+// (the day began with the winner paying its whole bid), bids/<crew>: name, total (the crew's bid), at,
 // players/<player>/<item>: count; back/<player>/<item>: count; prizes/<crew>: spurs; last: name, total (the last winner
-// and what they paid); price, leader (what anyone may see of today: cmpwar's Jade lines read these two and never a total).
+// and what they paid). Nothing of today's bids is kept where a player could see it: cmpwar's Jade lines read only the
+// looking player's own crew's total.
 const CMP_MARKET_INGOTS = 16
 const CMP_MARKET_DAILY = 8
 const CMP_MARKET_GOLD_INGOTS = 8
@@ -76,10 +84,8 @@ function cmpDeskOpen(player, kind, x, y, z) {
     if (kind == 'market') {
         cmpShopSay(source, Text.gold('Metal Market: ' + CMP_MARKET_INGOTS + ' ingots make 1 Spur, up to ' + CMP_MARKET_DAILY + ' Spur a day for a crew. Gold: ' + CMP_MARKET_GOLD_INGOTS + ' ingots a Spur, and with gold up to ' + CMP_MARKET_GOLD_DAILY + ' Spur a day in all. /shop market sell <' + metals + '> <ingots>'))
     } else {
-        cmpAuctionSettle(player.getServer())
-        let lead = cmpAuctionLead(cmpShopSub(cmpAuctionData(player.getServer()), 'bids'))
-        cmpShopSay(source, Text.gold('Metal Auction: put in the most you would pay for ' + cmpShopPrice(CMP_AUCTION_PRIZE) + ', from ' + CMP_AUCTION_OPENING + ' ingots. The highest at 00:00 UTC wins and pays 1 more than the next crew. Price now: ' + cmpAuctionPrice(lead) + ' ingots'
-            + (lead == null ? '' : ' (' + lead.name + ' leads)') + '. /shop auction bid <' + metals + '> <ingots>, /shop auction collect'))
+        cmpShopSay(source, Text.gold('Metal Auction: bid metal for ' + cmpShopPrice(CMP_AUCTION_PRIZE) + ', from ' + CMP_AUCTION_OPENING + ' ingots. Bids and who leads stay secret: at 00:00 UTC the highest bid wins and is used up, and every other bid comes back.'
+            + ' /shop auction bid <' + metals + '> <ingots>, /shop auction collect'))
     }
     return false
 }
@@ -175,9 +181,11 @@ function cmpDeskKeys(tag) {
     return out
 }
 
-// Who leads and at what price: {crew, name, max, at, price}, or null while no crew's amount has reached the opening
-// price. The leader is the crew that put in the most, among equal amounts the first to get there. The price is one ingot
-// more than the next crew's amount, never under the opening price and never over the leader's own amount.
+// Who would win now: {crew, name, max, at, price}, or null while no crew's bid has reached the opening price. The
+// leader is the crew that put in the most, among equal amounts the first to get there, and it pays all of it (max).
+// price is what a winner paid before 2026-11-22, for a day that began before then: one ingot more than the next crew's
+// amount, never under the opening price and never over the leader's own amount.
+// Only the end of the day and the server's log use this: none of it reaches a player before the end.
 function cmpAuctionLead(bids) {
     let top = null
     let second = 0
@@ -198,32 +206,25 @@ function cmpAuctionLead(bids) {
     return top
 }
 
-// The price: what the leader would pay now, or the opening price while nobody leads.
-function cmpAuctionPrice(lead) {
-    return lead == null ? CMP_AUCTION_OPENING : lead.price
-}
-
-// What anyone may see of today, kept beside the bids for cmpwar's Jade lines: the price and the leader's name.
-function cmpAuctionPublish(auction) {
-    const lead = cmpAuctionLead(cmpShopSub(auction, 'bids'))
-    auction.putInt('price', cmpAuctionPrice(lead))
-    auction.putString('leader', lead == null ? '' : lead.name)
-}
-
-// When the day has turned: the leader wins and pays the price out of its metal, and everything else goes back. Runs
-// from the tick below and before anything that reads the auction, so a bid can never land in a day that is over.
+// When the day has turned: the leader wins and its whole bid is used up, and everything else goes back. Runs from the
+// tick below and before anything that reads the auction, so a bid can never land in a day that is over.
 function cmpAuctionSettle(server) {
     const auction = cmpAuctionData(server)
     const today = cmpDeskToday()
     if (String(auction.getString('day')) == today) return
+    // A day that began before the winner paid its whole bid (the update after 2026-11-22) ends the old way, since its
+    // bids were made for that: one ingot more than the next crew, the rest back. Every day after it begins with payAll.
+    const payAll = auction.getBoolean('payAll')
     auction.putString('day', today)
+    auction.putBoolean('payAll', true)
     const bids = cmpShopSub(auction, 'bids')
     const crews = cmpDeskKeys(bids)
     const lead = cmpAuctionLead(bids)
     const back = cmpShopSub(auction, 'back')
     const metals = Object.keys(CMP_METALS).map(key => CMP_METALS[key])
+    const paid = lead == null ? 0 : payAll ? lead.max : lead.price
     // What the winner still has to pay while its metal is gone through: copper first, then iron, zinc and gold.
-    let owed = lead == null ? 0 : lead.price
+    let owed = paid
     crews.forEach(crew => {
         let wins = lead != null && crew == lead.crew
         let players = bids.getCompound(crew).getCompound('players')
@@ -251,16 +252,18 @@ function cmpAuctionSettle(server) {
         prize.putInt('spurs', prize.getInt('spurs') + CMP_AUCTION_PRIZE)
         let last = cmpShopSub(auction, 'last')
         last.putString('name', lead.name)
-        last.putInt('total', lead.price)
-        console.info('[shop] auction won by ' + cmpShopLogName(lead.name) + ' for ' + lead.price + ' of its ' + lead.max + ' ingots, ' + crews.length + ' bids')
-        server.getPlayerList().broadcastSystemMessage(Text.gold(lead.name + ' won the Metal Auction for ' + lead.price + ' ingots and takes ' + cmpShopPrice(CMP_AUCTION_PRIZE)
-            + (crews.length > 1 || lead.max > lead.price ? '. Metal that was not used can be collected at the block.' : '.')), false)
+        last.putInt('total', paid)
+        console.info('[shop] auction won by ' + cmpShopLogName(lead.name) + ' for ' + paid + ' of its ' + lead.max + ' ingots, ' + crews.length + ' bids' + (payAll ? '' : ', the old way'))
+        server.getPlayerList().broadcastSystemMessage(Text.gold(lead.name + ' won the Metal Auction for ' + paid + ' ingots and takes ' + cmpShopPrice(CMP_AUCTION_PRIZE)
+            + (lead.max > paid ? '. Metal that was not used can be collected at the block.' : crews.length > 1 ? '. The other crews can collect their metal at the block.' : '.')), false)
     } else if (crews.length > 0) {
         console.info('[shop] auction: no bid reached the opening price of ' + CMP_AUCTION_OPENING + ' ingots, ' + crews.length + ' bids go back')
         server.getPlayerList().broadcastSystemMessage(Text.gold('No bid reached the Metal Auction\'s opening price of ' + CMP_AUCTION_OPENING + ' ingots. Everyone can collect their metal at the block.'), false)
     }
     auction.remove('bids')
-    cmpAuctionPublish(auction)
+    // Today's price and leader, which the auction kept for cmpwar's Jade lines until it went blind on 2026-11-17.
+    auction.remove('price')
+    auction.remove('leader')
 }
 
 function cmpAuctionBid(source, metal, ingots) {
@@ -286,18 +289,14 @@ function cmpAuctionBid(source, metal, ingots) {
     entry.putLong('at', Date.now())
     const own = cmpShopSub(cmpShopSub(entry, 'players'), cmpDeskPlayerId(player))
     own.putInt(id, own.getInt(id) + ingots)
-    // What the bidder is told: where their own crew stands and the price, never another crew's amount.
+    // Where the auction stands goes to the server's log only. The bidder is told their own crew's bid and nothing of
+    // any other crew, not even whether one is ahead.
     const lead = cmpAuctionLead(bids)
-    const price = cmpAuctionPrice(lead)
-    const leads = lead != null && lead.crew == team.key
-    cmpAuctionPublish(cmpAuctionData(server))
-    console.info('[shop] auction bid ' + cmpShopName(player) + ' ' + cmpShopLogParty(team) + ' ' + ingots + ' ' + metal + ' (maximum ' + total + ', price ' + price + (leads ? ', leads' : '') + ')')
-    const mine = team.party ? "Your crew's maximum" : 'Your maximum'
-    let stands
-    if (leads) stands = (team.party ? 'Your crew leads' : 'You lead') + '. ' + mine + ' is ' + total + ' and the price is ' + price + '.'
-    else if (lead == null) stands = mine + ' is now ' + total + '. ' + (CMP_AUCTION_OPENING - total) + ' more to lead.'
-    else stands = mine + ' is now ' + total + '. Another crew is ahead, and the price is now ' + price + '.'
-    cmpShopSay(source, Text.green('You bid ' + ingots + ' ingots. ' + stands))
+    console.info('[shop] auction bid ' + cmpShopName(player) + ' ' + cmpShopLogParty(team) + ' ' + ingots + ' ' + metal + ' (total ' + total + (lead != null && lead.crew == team.key ? ', leads' : '') + ')')
+    const mine = (team.party ? "Your crew's bid" : 'Your bid') + ' is now ' + total
+    cmpShopSay(source, Text.green('You bid ' + ingots + ' ingots. ' + (total < CMP_AUCTION_OPENING
+        ? mine + ', ' + (CMP_AUCTION_OPENING - total) + ' short of the opening price of ' + CMP_AUCTION_OPENING + '.'
+        : mine + '. The winner is named at 00:00 UTC and pays its whole bid.')))
     return 1
 }
 
@@ -361,10 +360,9 @@ function cmpAuctionCollect(source) {
 // ---- what the screens show --------------------------------------------------------------------------------
 
 // The numbers of the block this player is at, or null when they aren't at one. Market: ingots to a spur, the day's cap
-// and what the crew sold. Auction: the prize, the opening price, the price, the leader's name and whether that is the
-// player's crew, the crew's own maximum, the crews that have bid (names only: no amount but the player's own crew's
-// ever leaves the server), seconds until the end, what waits here for the player and the crew, and the last winner
-// with what they paid.
+// and what the crew sold. Auction: the prize, the opening price, the crew's own bid, seconds until the end, what
+// waits here for the player and the crew, and the last winner with what they paid. Nothing of today's other bids
+// leaves the server: no amount, no price, not who leads or which crews bid.
 function cmpDeskSnapshot(player) {
     const kind = cmpDeskAt(player)
     if (kind == null) return null
@@ -378,22 +376,7 @@ function cmpDeskSnapshot(player) {
     cmpAuctionSettle(server)
     const auction = cmpAuctionData(server)
     const bids = cmpShopSub(auction, 'bids')
-    const lead = cmpAuctionLead(bids)
-    const bidders = []
-    let mine = 0
-    cmpDeskKeys(bids).forEach(crew => {
-        let entry = bids.getCompound(crew)
-        if (entry.getInt('total') <= 0) return
-        if (crew == team.key) mine = entry.getInt('total')
-        bidders.push({ name: cmpShopJsonText(entry.getString('name')), ours: crew == team.key, leads: lead != null && crew == lead.crew })
-    })
-    // The leader first, the rest by name: an order by amount would give away who is close.
-    bidders.sort((a, b) => {
-        if (a.leads != b.leads) return a.leads ? -1 : 1
-        let x = a.name.toLowerCase()
-        let y = b.name.toLowerCase()
-        return x < y ? -1 : x > y ? 1 : 0
-    })
+    const mine = bids.contains(team.key) ? Math.max(0, bids.getCompound(team.key).getInt('total')) : 0
     const backTag = cmpShopSub(auction, 'back')
     const id = cmpDeskPlayerId(player)
     let back = 0
@@ -404,10 +387,8 @@ function cmpDeskSnapshot(player) {
     const prizes = cmpShopSub(auction, 'prizes')
     const last = auction.contains('last') ? auction.getCompound('last') : null
     return {
-        kind: kind, metals: metals, prize: CMP_AUCTION_PRIZE, opening: CMP_AUCTION_OPENING, price: cmpAuctionPrice(lead), ends: 86400 - Math.floor(Date.now() / 1000) % 86400,
-        mine: mine, leading: lead != null && lead.crew == team.key, leader: lead == null ? null : cmpShopJsonText(lead.name),
-        bidders: bidders.slice(0, 10), crews: bidders.length,
-        back: back, won: prizes.contains(team.key) ? prizes.getCompound(team.key).getInt('spurs') : 0,
+        kind: kind, metals: metals, prize: CMP_AUCTION_PRIZE, opening: CMP_AUCTION_OPENING, ends: 86400 - Math.floor(Date.now() / 1000) % 86400,
+        mine: mine, back: back, won: prizes.contains(team.key) ? prizes.getCompound(team.key).getInt('spurs') : 0,
         last: last == null ? null : { name: cmpShopJsonText(last.getString('name')), amount: last.getInt('total') },
     }
 }
@@ -468,10 +449,7 @@ NativeEvents.onEvent($CmpDeskPriority.HIGH, 'net.neoforged.neoforge.event.entity
 
 ServerEvents.tick(event => {
     try {
-        if (event.server.getTickCount() % 400 == 0) {
-            cmpAuctionSettle(event.server)
-            cmpAuctionPublish(cmpAuctionData(event.server))
-        }
+        if (event.server.getTickCount() % 400 == 0) cmpAuctionSettle(event.server)
     } catch (err) {
         console.error('[shop] auction day: ' + err)
     }
