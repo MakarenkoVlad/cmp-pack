@@ -1969,8 +1969,8 @@ file = "mods/cmpcity-0.1.3.jar"
 hash = "a330848ba5fe6e5975ae157375f39c031471f0b0677fa28590bddec6cbb9fc4f"
 
 [[files]]
-file = "mods/cmpfixes-0.55.0.jar"
-hash = "032b843b51b5b4467a22f5b15a06ae038586d1cc1ff1f6bddb4602d44f239a9b"
+file = "mods/cmpfixes-0.57.0.jar"
+hash = "f71935f664a17e2c893099a0d217903acbd6ce87dd87690b0ccf0176a96602bd"
 
 [[files]]
 file = "mods/cmpguard-0.2.0.jar"
@@ -1993,8 +1993,8 @@ file = "mods/cmpveins-0.2.0.jar"
 hash = "a91da68b145f81d2b8534364d0c34b9fa65aee6317896080ea41089ee7b8007f"
 
 [[files]]
-file = "mods/cmpwar-0.31.1.jar"
-hash = "a0b2bb451b1b0e20b2da32e50acabf4112e3c89e47972eb63c53160f99b919d5"
+file = "mods/cmpwar-0.31.2.jar"
+hash = "37d8ebe37843064404e1cbe88af7309a7a4f358be7c947fd74b454a2afc0e0dc"
 
 [[files]]
 file = "mods/collective.pw.toml"
