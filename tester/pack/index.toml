@@ -1,20 +1,16 @@
 hash-format = "sha256"
 
 [[files]]
-file = "config/Advancedperipherals/metaphysics.toml"
-hash = "ae85f9c3ea4a18bb5c46e975b73a4a13888214abce571aafc33ed2f3f31b6e5a"
-
-[[files]]
-file = "config/Advancedperipherals/peripherals.toml"
-hash = "0b787d34b8e00f46ade7401d80ae6fbf9a21f4651fb6d23e4f5ddb971255dfed"
-
-[[files]]
-file = "config/Advancedperipherals/world.toml"
-hash = "ef2318cbc363eb6fce4fb69e5cd968f41d6cb60ec9a6e8111d78257074909bed"
-
-[[files]]
 file = "config/DistantHorizons.toml"
 hash = "ea071f9fddaa6b453d2475fb8bd908943b78ca9844b81b3ff7ead247b2c751a5"
+
+[[files]]
+file = "config/asyncparticles/asyncparticles.json"
+hash = "3b07346a33300bf763d6799fd7d1723eef7e112de7f1cdc74bdc4bd5abcd9613"
+
+[[files]]
+file = "config/cmpwar-common.toml"
+hash = "b7d0b12d7826e0224c71b97237aaebedeee41b13f106de92f2272cd2706d1250"
 
 [[files]]
 file = "config/create-addictives.toml"
@@ -82,7 +78,7 @@ hash = "4c68ab99c906dd487952f61bf33c0635039a8bbff3f02099e3cd8272fe51b4aa"
 
 [[files]]
 file = "config/fancymenu/customization/cmp_title.txt"
-hash = "0f863210ffa7b2bc8e4f2427fb8a385daffff2308645ae7a236047668ea340b0"
+hash = "64830660c628e270fdccb7a66558355f1e862b2cf0d10ee45689869571a35aa8"
 
 [[files]]
 file = "config/fancymenu/listener_instances.txt"
@@ -115,7 +111,7 @@ hash = "4a52c6ddd914d4243bf25f02e012edbe77e37bd9808fcac11e924ff91015e080"
 
 [[files]]
 file = "config/openpartiesandclaims-server.toml"
-hash = "e93728b3041fdd71d710f85f83ac816900ad81a5268f05953a384106873fd7ce"
+hash = "89dd5527fe7656a3eb5ec84a91671b9f69927d8623d1e594a287bc7c4146772d"
 
 [[files]]
 file = "config/ragdoll_reactions-server.toml"
@@ -131,7 +127,7 @@ hash = "94dac967fa1122991b30c5ae8f132268072b408b4d27f7ffb74a573b13b4b07d"
 
 [[files]]
 file = "defaultconfigs/openpartiesandclaims-default-player-config.toml"
-hash = "d395bba97eb286d93d46ec609ad838d27f7454b42ed87d48be8a25f2b32f8e71"
+hash = "37cd2ceb945b4c407673e1f7c0221611fd46f853e9d7bc95d2150877f0b5ee6f"
 
 [[files]]
 file = "kubejs/assets/addictives/models/item/cigar.json"
@@ -883,15 +879,19 @@ hash = "455b3def82697b6f3668ae3c22dc5cabdf30e1a3caf21dffb53fa6969c4d0e12"
 
 [[files]]
 file = "kubejs/client_scripts/coin_tooltip.js"
-hash = "2095349089c864e27ec718502d572513d28f219290cfeff5949103975a1b041b"
+hash = "6f45dfe56765eb29b34a4dfddd21b70d046be99db1a16333f23db33574a70ae2"
 
 [[files]]
 file = "kubejs/client_scripts/controls.js"
-hash = "d21381963ff595d56e5b00a3ba1cd83c635928e6df8ec09142c6671272015e7b"
+hash = "87da19794accfb665394ecb097f9c7f1e696f4e0d1516e66f4e58532e5bfe480"
+
+[[files]]
+file = "kubejs/client_scripts/dish_tooltips.js"
+hash = "b60d3c98404cbd8df2c87186ddca3ac55b9a45987bb065c8d00c81816a2cbec2"
 
 [[files]]
 file = "kubejs/client_scripts/graphics.js"
-hash = "b1405fe448498448b6e1943a84592cac78b7d8095f4da7ff51f4ac8abb237ae5"
+hash = "76c316c20f25125377e2965acb281efcfae9a23058d3a9a7e6da03707f02a0a9"
 
 [[files]]
 file = "kubejs/client_scripts/guns.js"
@@ -906,12 +906,84 @@ file = "kubejs/client_scripts/shaders.js"
 hash = "372954e21ab2014025c38e6e4b9229a14a804c2117ba7c9538e0219d4a304df2"
 
 [[files]]
-file = "kubejs/client_scripts/zz_cmp_glasses_redraw.js"
-hash = "8ee483f5cdfa9e0b79f754b72de1830ed2b3555e0bc22640b6ae31a92352aed4"
-
-[[files]]
 file = "kubejs/config/web_server.json"
 hash = "4a30c9be3f878a9b2ecf59f5e0ada934c9d7e390f09c232597a46d5b4e929a50"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/benadryl_mixing.json"
+hash = "65ea38642343c2584392628960abdea3c39c46d56696ceabea26cc3c1ece9699"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/big_vape.json"
+hash = "d9bd127660bf6b5c085c37ccc74922f59fa07d0c0407f4bed6283527d9ca7474"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/caffeine_compacting.json"
+hash = "204a09dc644b04d2748b037664b97d7dac4531edaf1245544111f753df2e02b6"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/cigar_compacting.json"
+hash = "8f93831c0160ce257c3226a5ba583b18dcfb85caddf82dd17b658b70aa8b2338"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/cigarette_compacting.json"
+hash = "56d2efa1578ffa65fa9991843709ba5f741c0d96fc4797add41363c465942d95"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/cocaine_mixing.json"
+hash = "fa1e47e0540710d4c1ee5c54f921dcc0d9fc853587a15d8dae482acccfc8e37d"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/crack_compacting.json"
+hash = "325120035bbd7e2359f0adfa573c651ba8b5588a53fee5a85ac3328f44afe195"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/crystal_shards_mixing.json"
+hash = "46358dcfd2a22b7eff9d2a887db04ca038681a33e6d376c1ccf516627d799531"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/dmt.json"
+hash = "a2d7576292bf1e86f2afea4a2a09757a36df32cdf0bd7b759b650e698ac32135"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/energydrink.json"
+hash = "2f04999a2391c979740d91afb5e4dbc6f23c8fdbea92c0fbbcf74d8a37c79eee"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/fentanyl_compacting.json"
+hash = "4ddc04c3ed27ac33c884b9812e28d3ba48e5dc10b779b151b964d3dbc9a51463"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/hash_compacting.json"
+hash = "fc3f70191ea7cea92d06b6df86ecba5fbc7fad9d806d52816bfab289ec158f41"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/kief_sifting.json"
+hash = "d0dd4cc9a91a251b82b75c882d20ff81bb1b5090a18f9cf0d7f2c52b761df8e1"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/lean_mixing.json"
+hash = "eefd97b8493707c7b2b4b1ed2aaa6e8dc0cd112e8f9e2f9b4da9cae9035d0bda"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/lsd_mixing.json"
+hash = "ed0c04177126256ca1a4193c5513b2640563ecd70cffc67b4988f0dc76a41bc5"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/makatussin_mixing.json"
+hash = "43b8562968209865ee4d8affaacc377dafe854d0599612e7f6b4696cd931fd9c"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/mdma.json"
+hash = "a014ca314ee6a8fca24e30e651bae242fa7291615a3f475e792713db838a912d"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/medium_vape.json"
+hash = "9b58c9f95dd6778b51c264419945ff2da5db9c3c411835837abf069df3a4fe5a"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/meth_compacting.json"
+hash = "4a71cb4d2264d66f2481466dd114b72c003f90e582a2bcc18523a8b5d06182ba"
 
 [[files]]
 file = "kubejs/data/addictives/recipe/mixing/nicotine_liquid_from_nicotine.json"
@@ -922,8 +994,36 @@ file = "kubejs/data/addictives/recipe/mixing/thc_oil_from_weed.json"
 hash = "f3ca3f533eb8dd4489a69a9f76316a977e3cf5ef314058a8ed564fe49272383d"
 
 [[files]]
+file = "kubejs/data/addictives/recipe/narcan.json"
+hash = "ad79ca4996897286924a87f72e81fbc49aacc3f7c4750927960d3f77b4eb81cd"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/narcan_powder_mixing.json"
+hash = "65e0b4c418fc30373c2d2074de2d13a498541800e39c976209ddd95c0760620a"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/nicotine_mixing.json"
+hash = "fbef330a6deeb4611128cf56e37bc678df5c22ac529e0f6996b60f5c408b9496"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/small_vape.json"
+hash = "fc3547f6084ea0e705b1d005889f1c230f0f0de9b528386408448f4f29d63f49"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/thc_cookie_mixing.json"
+hash = "c6aab7853c0306e42d7d439f1421aed5affe8d0a13808d386b3840112dae7bde"
+
+[[files]]
 file = "kubejs/data/addictives/recipe/tobacco_bulk_smoking.json"
 hash = "67813ffb633c5af3340a0bd9fef1963c117279231e5922fc6f17a17c9728d51f"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/unstable_mix_compacting.json"
+hash = "f7a3cd7ae8e07b97452bb4f374e4da17dfd3d14d7d02cce81e548f2cff8f494b"
+
+[[files]]
+file = "kubejs/data/addictives/recipe/yart.json"
+hash = "67cd51b4c5b8f386e54ea6956be96279b81fd57dc8f89c2fff96df22709dfb99"
 
 [[files]]
 file = "kubejs/data/cbc_at/recipe/cutting/twin_autocannon_barrel_cast_mould.json"
@@ -996,6 +1096,10 @@ hash = "10a86b9d723b961b13dd2b6128398016f16475ec3faa010939393e4da24ebea7"
 [[files]]
 file = "kubejs/data/crabbersdelight/loot_table/gameplay/fishing_bait_loot/salmon.json"
 hash = "826d253904aa795e6adf321c1bbe16fecce094e942916828ed0a19c1c561f619"
+
+[[files]]
+file = "kubejs/data/create/loot_table/blocks/zinc_ore.json"
+hash = "d10b6ab7aa3f9b32be0f2b496d8ae76f6c34d5e81ae8e5b6faf09524dc8a1201"
 
 [[files]]
 file = "kubejs/data/create/recipe/milling/tuff.json"
@@ -1542,8 +1646,24 @@ file = "kubejs/data/kaleidoscope_world_liquor/recipe/barrel/strongbow.json"
 hash = "6f5415f2c302842c4cad7cd66eb8f029a541f507641a97dd601553ea74fd2aba"
 
 [[files]]
-file = "kubejs/server_scripts/advanced_peripherals.js"
-hash = "c8692e56a2df8983660914c59bebed9300075dce85a6e993d9a6cb8b4737829e"
+file = "kubejs/data/minecraft/loot_table/blocks/copper_ore.json"
+hash = "d18b9f825f46607634c706f3dcec3b0c11e5824ba886f5041dc1168396c21740"
+
+[[files]]
+file = "kubejs/data/minecraft/loot_table/blocks/gold_ore.json"
+hash = "50880212ef92c251ebbed61423f8a4915c8e6f78bce73c117775a6a906f9f2de"
+
+[[files]]
+file = "kubejs/data/minecraft/loot_table/blocks/iron_ore.json"
+hash = "01468d546ed39c16dc299623a4ebb4d48d82b2149c43a3bc6adb96a5311df87e"
+
+[[files]]
+file = "kubejs/data/minecraft/loot_table/blocks/nether_quartz_ore.json"
+hash = "0b0af00904edc7ae7a1e57bea1e2e90dce5ebec4b33764e589576736fa2b50dc"
+
+[[files]]
+file = "kubejs/data/minecraft/loot_table/blocks/redstone_ore.json"
+hash = "2360bdb67314484eb0e4a4d72e3b273a811eeac2b6fa917e1f4d7a2d63c20f95"
 
 [[files]]
 file = "kubejs/server_scripts/artillery_mechanisms.js"
@@ -1554,16 +1674,32 @@ file = "kubejs/server_scripts/artillery_parts.js"
 hash = "6926a88c6f82080a4e13bd24313df25e70986ca0491d9bac810d962333fa1535"
 
 [[files]]
+file = "kubejs/server_scripts/autocannon_ammo.js"
+hash = "ad35afeaf2b41e827c1ce4121081e58fde197e5b640b217be8b4acf4beb17b13"
+
+[[files]]
 file = "kubejs/server_scripts/belts.js"
-hash = "4b199548265c300458828ecba653c5f79f4e20305be3cc95a4afc24d27891473"
+hash = "6974dd57c1c37a2c23811c015866a940b618a91a07226eab8bc4825b9549b5d0"
 
 [[files]]
 file = "kubejs/server_scripts/computercraft.js"
 hash = "a0e0f6a63d1bf2381366fc8683c6249bdf5d98dc1c7826c7e1bd5247a8bacf6c"
 
 [[files]]
+file = "kubejs/server_scripts/concrete_dyes.js"
+hash = "e4a60401c68ef87fe05f900604a0d4c12937de1e4d1ee8578a51b2225bbae5a3"
+
+[[files]]
 file = "kubejs/server_scripts/create_encased.js"
 hash = "2ebdc50d2628d12e5f8cd3830bfaa3c6468cf65fd4283367c65d3df63a8f79cf"
+
+[[files]]
+file = "kubejs/server_scripts/crew_board.js"
+hash = "3733c4d235d2bdfd1f53aef9cad69f15ad24181e36afd8d8243a77f2fa6b3af8"
+
+[[files]]
+file = "kubejs/server_scripts/dishes.js"
+hash = "cd6a8f6ee4cfac169f57cf8cc292712e3bc6cb32ca868281d9620e2bff457210"
 
 [[files]]
 file = "kubejs/server_scripts/dupe_guards.js"
@@ -1574,6 +1710,10 @@ file = "kubejs/server_scripts/end_crystals.js"
 hash = "7f6a51b08b4da18a8776f6e7ed606ee0c25b36f3a4b14b91ec25713d509e6934"
 
 [[files]]
+file = "kubejs/server_scripts/fluid_logistics.js"
+hash = "8470f8b1ff806da8e8f742da3bfbb3eaefe11ea3a510f35593d433d1d15fb276"
+
+[[files]]
 file = "kubejs/server_scripts/guns.js"
 hash = "503876a914c2d95f1b4e95c4b8b806fa460aa655ecfae808ce0fd27bfde3f2be"
 
@@ -1582,24 +1722,24 @@ file = "kubejs/server_scripts/honey_welder.js"
 hash = "9fc551bb10da46bac355b54567f454bd84cd63ef8b13a7752f17641f76cc6c24"
 
 [[files]]
+file = "kubejs/server_scripts/jobs.js"
+hash = "74bbb7c5ab6664ff68403df11b1610d6e1e7f3b4370c1e935764615727416ebb"
+
+[[files]]
 file = "kubejs/server_scripts/lootr_protection.js"
 hash = "7953e2d2527ebdb4b39ea3c8ddecb0e3ca66f334cce0262635061ae251af875b"
 
 [[files]]
 file = "kubejs/server_scripts/market.js"
-hash = "8b9d46a0dfa4f46f1d6ff2d0b55ac39ba94440f9da55e262c8f465fcd2dee352"
+hash = "27f1dcb118da1b405268ccea4278363eb7f6ebcf786f157f05cd042adb38ae46"
 
 [[files]]
 file = "kubejs/server_scripts/market_board.js"
-hash = "3c782183ec210b85b0f646c7d01f16d4f1caeef552c9d1c2366e90d47aee8cad"
+hash = "6c38192d28d7a5b618818abd8e7cb95f567c63942477a8214be6f37585129998"
 
 [[files]]
 file = "kubejs/server_scripts/numismatics.js"
 hash = "32040919e89c5aeb7b0e1fd1984c4a78ca917cfd259c78429e519ace36c392bb"
-
-[[files]]
-file = "kubejs/server_scripts/plot_rent.js"
-hash = "55dd387e2ba47a4afd8c27be2702f95886f10f6cacfd625ec927b493379e8d59"
 
 [[files]]
 file = "kubejs/server_scripts/radar_fire_arc.js"
@@ -1615,19 +1755,15 @@ hash = "f9ce021b3d67c690f4d338b0844265d34ac5506cdb9166ef10947d1498f7571e"
 
 [[files]]
 file = "kubejs/server_scripts/s2_deposits.js"
-hash = "dd495b2a655e68c5e63fff000cd94676506c3ba7eed63844b537278e8f338bcb"
+hash = "ac7555a23c8ccc0065728b0ab8102f49892f85f9aa48df4855c37393953a725a"
 
 [[files]]
 file = "kubejs/server_scripts/s2_drinks.js"
-hash = "1ca523f1419c3f59b948f428347de69e86aa447d576eda073b56c7144982fdd1"
-
-[[files]]
-file = "kubejs/server_scripts/s2_generators.js"
-hash = "f56ef159c242daf3d9856dcdb37cb1dc239c76086f949cc00b457ba43f9b0f91"
+hash = "4487caa247a764fe6b87a04c61fd1c0c19c1600bc1f23a9aabfc8b3554135c0f"
 
 [[files]]
 file = "kubejs/server_scripts/s2_recipes.js"
-hash = "8c8878578917da3d93fe62da234a17e1d2bb1214d538405266be3270b8ea0afc"
+hash = "52589133cb4d40f53fb2dd90a8d7b29c2d94af6dfa2dbd52d05582706283d9d1"
 
 [[files]]
 file = "kubejs/server_scripts/s2_ship_loot.js"
@@ -1635,7 +1771,7 @@ hash = "fde3263ff49de2a4b2cfff4cee458977bedfc291b65b89b5fa5155f70f5f7cf6"
 
 [[files]]
 file = "kubejs/server_scripts/s2_welcome.js"
-hash = "e50fb5d2c8b5072311982bcecd0be267ddb4056721418b6b85d82a343e10a56d"
+hash = "d34f5dbaab479fd970ab8414f28f4fa118122aa0abcfab279821884accbd6203"
 
 [[files]]
 file = "kubejs/server_scripts/season1.js"
@@ -1643,15 +1779,15 @@ hash = "ad0d8d6ef5550e32c2e59b54f87b49441b89b90839875c8ee25fb35f7d5f4731"
 
 [[files]]
 file = "kubejs/server_scripts/shop.js"
-hash = "8b5840e63fd51ac8785bcf90e5b632c7ead3bbca2f3eac098364cc0830c19e6c"
+hash = "d02bf3a31965fb67c93ca6521965be970dd90e4f7263359b663e648dfd9a7895"
 
 [[files]]
 file = "kubejs/server_scripts/smithing_templates.js"
-hash = "6918b9a29f770bc66a79906b7c02ad508d0d6fdb46029550de2a9f0afa70bcf5"
+hash = "6957fdc9c360f233d6c7c263cebffcbc0b806c5e12ef57474919a6a604a40f49"
 
 [[files]]
 file = "kubejs/server_scripts/starter_kit.js"
-hash = "1372d4d0b461721c2f93cfe91f71d7661fd19d1d1d7627336832166283c9b809"
+hash = "714ce963c6fc7ba6a5ebe2c968cc878921fcafb98c4de6e218f38aef14187102"
 
 [[files]]
 file = "kubejs/server_scripts/thruster_fuels.js"
@@ -1670,13 +1806,12 @@ file = "kubejs/startup_scripts/artillery_mechanisms.js"
 hash = "e0492739cf441e7756498daf472ac8e82ec46d57ae23a649a94e2f2cad33f482"
 
 [[files]]
-file = "mods/3dskinlayers.pw.toml"
-hash = "b3b67f83faf9dcc4985b7a13fa8affb71062461d271f80cc0958652df9f3126b"
-metafile = true
+file = "kubejs/startup_scripts/s3_ores.js"
+hash = "0d9fca3c75da29d66c0a6caf7eb7df0279af777ed29a27d9eb927eada7e3486f"
 
 [[files]]
-file = "mods/advancedperipherals.pw.toml"
-hash = "c18dcec1a4400520691d9efb52ac19427cd0d1a6e1b7278ae532aa18b6a08035"
+file = "mods/3dskinlayers.pw.toml"
+hash = "b3b67f83faf9dcc4985b7a13fa8affb71062461d271f80cc0958652df9f3126b"
 metafile = true
 
 [[files]]
@@ -1724,6 +1859,11 @@ hash = "187eafde5974beee1263538b462b7b8fe2fc8948c5d413980d9796d55928580b"
 metafile = true
 
 [[files]]
+file = "mods/asyncparticles.pw.toml"
+hash = "b86c701c96d16e44ac012f932ff3e1ff281248a9c4c5a0dc8d9b27804c982d77"
+metafile = true
+
+[[files]]
 file = "mods/athena-ctm.pw.toml"
 hash = "f54cf71372645810ce22b0ba68e706139565437150e4cfd22bde4c14606099c4"
 metafile = true
@@ -1749,11 +1889,6 @@ hash = "e1f1588b18947699ddc9b4f7c5b5406c5559155b8cb52dcd0f203c07c31cd0b8"
 metafile = true
 
 [[files]]
-file = "mods/carbons.pw.toml"
-hash = "af9fbcf3e6b3484ab0c209e1c1d884d4ccd532498e1ba35f843231c15e741262"
-metafile = true
-
-[[files]]
 file = "mods/cbc-advanced-technologies-crash-fix.pw.toml"
 hash = "82a755cc7393f20c64d3465813840b90dcccc94e067b2e72411ad973e91dd089"
 metafile = true
@@ -1766,11 +1901,6 @@ metafile = true
 [[files]]
 file = "mods/cbc-more-shells.pw.toml"
 hash = "9757f7d050adcb465f923e852b1e1e13aaaf8e58a2f611ce882ad80a2cb15c89"
-metafile = true
-
-[[files]]
-file = "mods/cc-cbc.pw.toml"
-hash = "df32f867e04ce60dfd13d2c5af9d90b58daccfce7b4c94e5dba2f4666ba38a89"
 metafile = true
 
 [[files]]
@@ -1841,40 +1971,40 @@ file = "mods/cmpauth-0.1.0.jar"
 hash = "300aed2badd7e02a5a4ed2e2fdc6478e3115860df764c40998c6503312c0b34e"
 
 [[files]]
-file = "mods/cmpball-0.1.0.jar"
-hash = "a0c283d258d59006cc846c9f55dffddc66d20fdf6aa90e5e639f2612e0622563"
+file = "mods/cmpball-0.2.0.jar"
+hash = "45e9b2d9f6360587f432effc60d457b3b181e3139996c92baaec27936413bb1e"
 
 [[files]]
-file = "mods/cmpcity-0.1.3.jar"
-hash = "a330848ba5fe6e5975ae157375f39c031471f0b0677fa28590bddec6cbb9fc4f"
+file = "mods/cmpcity-0.2.0.jar"
+hash = "96e045a40a0538147c248271f7ce18099623398cced7eba1baf25a9754df5a50"
 
 [[files]]
-file = "mods/cmpfixes-0.39.1.jar"
-hash = "9f63e5f12722ae5024b5b32f5df612a87115c3c40ce5b1291e36520aa91eaeb6"
+file = "mods/cmpfixes-0.58.0.jar"
+hash = "e39d7cec97d1307b68ea394a6c54e6ec95fbaabafae27fe7f5bd0fcd3595f7d7"
 
 [[files]]
 file = "mods/cmpguard-0.2.0.jar"
 hash = "7244e29ac8332b645ae3eb5f1b6560d30473e1a7da0ab6285dd4b38a9ec7dad0"
 
 [[files]]
-file = "mods/cmprubber-0.1.2.jar"
-hash = "4bdf5a6d43fb60bd8f84be92256300c6d9ac27965ddb35110c0ffef5905b92d8"
+file = "mods/cmprubber-0.1.3.jar"
+hash = "833585a6ad5e94c224a64236b3eff312cb6f72795693a4c363e9b2cbd9a9082c"
 
 [[files]]
-file = "mods/cmpshop-0.4.1.jar"
-hash = "08658f68a0a28ef795787c5ed69dc803b2c02e49bd060a64f835204673deafba"
+file = "mods/cmpshop-0.6.0.jar"
+hash = "b848d7a1aa287c6d0ca27d1a2cc30f7554b5682dfc0a05254dd2ba75443ba6bf"
 
 [[files]]
-file = "mods/cmptab-0.1.0.jar"
-hash = "dc00c08e7eaba431b7188a3b1e980aad2b30db1e2697dc85fd74612c856acd5b"
+file = "mods/cmptab-0.2.1.jar"
+hash = "1ac6650ff5db2bc377955f7087c16b0844938222ace267c2fc0cb0d03293748d"
 
 [[files]]
-file = "mods/cmpveins-0.2.0.jar"
-hash = "a91da68b145f81d2b8534364d0c34b9fa65aee6317896080ea41089ee7b8007f"
+file = "mods/cmpveins-0.3.0.jar"
+hash = "91b690eae69517f77b9d0c46480511d2b09f8cebe316cae17282cf740055af81"
 
 [[files]]
-file = "mods/cmpwar-0.27.24.jar"
-hash = "9bdaee87fc78e3c7def7569e96f13fe1071ea04f08bc4596272356c5cd8de679"
+file = "mods/cmpwar-0.33.0.jar"
+hash = "4b8d25b6f6b8b7ea8c544fe15dbe3095668c6e427b15d4c9cb805efdb3f19d60"
 
 [[files]]
 file = "mods/collective.pw.toml"
@@ -1929,6 +2059,11 @@ metafile = true
 [[files]]
 file = "mods/create-aeronautics-climbable-rope.pw.toml"
 hash = "74458a17668530918172dce94e2e2066f9e6dd128131d85c417e32ff892e1b62"
+metafile = true
+
+[[files]]
+file = "mods/create-aeronautics-encased-fluid-pipes.pw.toml"
+hash = "c43a63422172da82f7bf9331f54b298058df9fbef57cb32473de691ce91f580d"
 metafile = true
 
 [[files]]
@@ -2068,7 +2203,7 @@ metafile = true
 
 [[files]]
 file = "mods/create-mobile-packages.pw.toml"
-hash = "3956311952e50e1b437d8e7c5af4537feebd3d95bd5435192b78b251cab38bf2"
+hash = "f341b8307a3a9efd08d777fb4e572351ca0dac96a280efbd6ecb0e838420f905"
 metafile = true
 
 [[files]]
@@ -2124,6 +2259,11 @@ metafile = true
 [[files]]
 file = "mods/createbetterfps.pw.toml"
 hash = "b6a535a801939a78f255203f7b28319773becca20cc88348f8764f4078816300"
+metafile = true
+
+[[files]]
+file = "mods/createfluidlogistic.pw.toml"
+hash = "f28b9eab124bcd1557942ffaf22a0ef23aafa697a5245c529f283af39d543aa3"
 metafile = true
 
 [[files]]
@@ -2232,6 +2372,11 @@ hash = "d4dfbacb2e7b74ca70b6a9c1f2217ff082c853633e83c67569fe55541f6cf014"
 metafile = true
 
 [[files]]
+file = "mods/framedblocks.pw.toml"
+hash = "90da5ea8194a8a70330573260f4ddd9227d5f8a662cb5a9e930ce285ae9d91c5"
+metafile = true
+
+[[files]]
 file = "mods/frigulus-avatar-1.1.0.jar"
 hash = "a0338a23d6030430eba64b8bade48839de18a758f804c4db2daf03c501d50c4c"
 
@@ -2258,6 +2403,11 @@ metafile = true
 [[files]]
 file = "mods/full-brightness-toggle.pw.toml"
 hash = "01c1109f1cdfa54b618025c89862efc6cbcbdee2a5b050ec0cb3461816b76aa6"
+metafile = true
+
+[[files]]
+file = "mods/fusion-connected-textures.pw.toml"
+hash = "d5b4e0047a6bcc9ddf6dd950417f280770f63c62a1ff71852d5edcd256c8a483"
 metafile = true
 
 [[files]]
@@ -2528,6 +2678,11 @@ hash = "89bd0f15795c70a1e06074e22bc5d80969abd48e1f540c79e3023cf8be51bef9"
 metafile = true
 
 [[files]]
+file = "mods/rechiseled.pw.toml"
+hash = "acd18a5ceb8fabe2482b73206bccf6028ba50b5e72c9c04abd46f4cf260d8048"
+metafile = true
+
+[[files]]
 file = "mods/resourceful-lib.pw.toml"
 hash = "c0b066684294c33972d562e0cb08ea17b2d31bcf86cd1d6c63b8e968f0eac7a2"
 metafile = true
@@ -2608,7 +2763,7 @@ metafile = true
 
 [[files]]
 file = "mods/spark.pw.toml"
-hash = "5995decc8738d7ddccec218dfa1ed95db9eca5bb64c98fd2cede8bf9bbc837c2"
+hash = "593fa7b30ab016aa45be07bd6bef3a9f160ed0f24689850d60bf84995d69b843"
 metafile = true
 
 [[files]]
@@ -2628,6 +2783,16 @@ hash = "4f824d5aa902794b1df70e67d84739579f3cc4c8daa461899198b9dbeb166a40"
 [[files]]
 file = "mods/strut-your-stuff.pw.toml"
 hash = "aa89e067824ca42d818a81a6d02ce5296ce662d834c35dd2ff0d81189d3bc3f9"
+metafile = true
+
+[[files]]
+file = "mods/supermartijn642s-config-lib.pw.toml"
+hash = "f3b9139ea3ce9e8365ef2627c666550821834567fe615a1486abd5ded052668e"
+metafile = true
+
+[[files]]
+file = "mods/supermartijn642s-core-lib.pw.toml"
+hash = "492386098efc9079aa5562e2971f87f6a224a89721655221a449a8d42107ed46"
 metafile = true
 
 [[files]]
@@ -2698,6 +2863,11 @@ metafile = true
 [[files]]
 file = "resourcepacks/improved-create-32x.pw.toml"
 hash = "7105fd32911c437be089020d80fcef21c10e511e85acfd1b9a3f67ca53f0f49c"
+metafile = true
+
+[[files]]
+file = "resourcepacks/low-on-fire.pw.toml"
+hash = "c08873315e71e0a3c17121469321e107659311ec37ed66065202f1d8f8764348"
 metafile = true
 
 [[files]]

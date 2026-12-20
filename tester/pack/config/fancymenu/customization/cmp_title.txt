@@ -97,7 +97,7 @@ element {
 element {
   element_type = text_v2
   instance_identifier = cmp_title_tagline
-  source = §6§lCMP TESTER §r§8· §7SEASON II
+  source = §6§lCMP TESTER §r§8· §7SEASON III
   source_mode = direct
   shadow = true
   scale = 1.0
@@ -125,7 +125,7 @@ element {
   element_type = custom_button
   instance_identifier = cmp_title_join
   label = §lJOIN TEST SERVER
-  description = Season 2 survival test world%%!serialized_property_newline!%%Licensed Minecraft account linked to Discord%%!serialized_property_newline!%%Discord Testers role required%%!serialized_property_newline!%%After an update, close the game and relaunch this instance
+  description = Season 3 survival test world%%!serialized_property_newline!%%Licensed Minecraft account linked to Discord%%!serialized_property_newline!%%Discord Testers role required%%!serialized_property_newline!%%After an update, close the game and relaunch this instance
   button_element_executable_block_identifier = cmp_title_join_script
   [executable_block:cmp_title_join_script][type:generic] = [executables:cmp_title_join_action;]
   [executable_action_instance:cmp_title_join_action][action_type:joinserver] = 185.83.153.162:25566

@@ -1,4 +1,5 @@
-// /market: every player shop in the city, with what it sells, its price, whose it is and where it stands.
+// /market: every player shop there is, at home, in the harbour and on ships, with what it sells, its price, whose it is and
+// where it stands.
 // Frigulus, 2026-11-11: "a cool small ui showing all vendors in city w their location, content, and price ... I type
 // /market, I can browse and type diamonds". Vlad: "okay then we do this", vendors read from Create's own shops, on a
 // screen of its own.
@@ -8,19 +9,20 @@
 //
 // A shop is Create's own: a Table Cloth turned into a shop with a Shopping List and a price tag, tied to a Stock
 // Ticker. Numismatics vendors stay off (numismatics.js: they can make coins from nothing). Nothing is traded here and
-// no coin moves: the buyer walks to the shop. Only shops inside the safe square are listed, so /market never gives
-// away a base in No Man's Land.
+// no coin moves: the buyer goes to the shop. Every shop is listed, wherever it stands: putting up a shop is asking for
+// customers. Until Season 3 only the ones in the city were.
 //
-// How shops are found: every tick one player in the city has the loaded chunks around them looked through for Table
+// How shops are found: every tick one player has the loaded chunks around them looked through for Table
 // Cloths, so each player comes round once in 10 seconds and no chunk is ever loaded for it. A chunk looked through in
 // the last 10 seconds is skipped, which keeps players standing together and /market typed over and over cheap. What
 // is found is kept by chunk in the server's KubeJS persistent data, one short text per chunk (a single text for the
 // whole list would pass NBT's 65,535 bytes at a few hundred shops), so a shop nobody stands near stays listed as it
 // was last seen. A chunk that is looked through again replaces its own entries, which is how a removed or emptied shop
-// leaves the list.
+// leaves the list. A ship's blocks are in no chunk around a player, so cmpwar's ShipShops hands out the cloths on loaded ships,
+// every 10 seconds: a ship's shops are kept under the ship's id with the spot where it was last seen. They leave the list when
+// the ship isn't found while that spot is loaded, or when nobody has seen it for CMP_BOARD_SHIP_DAYS.
 // Rhino: a const inside a block (try, if, a loop) fails with "redeclaration of var" or keeps its first value, so
-// everything below a function's top level is let. Two overloads that take the same number of arguments can't be told
-// apart either (SafeZone.contains(level, BlockPos) against (level, Vec3)): the three-argument one is used.
+// everything below a function's top level is let.
 const CMP_BOARD_KEY = 'cmp_market_board'
 const CMP_BOARD_SCAN_TICKS = 200
 const CMP_BOARD_RADIUS = 4      // chunks around a player, each way
@@ -28,18 +30,17 @@ const CMP_BOARD_SEND = 400      // listings a screen gets at most, nearest first
 const CMP_BOARD_JSON = 200000   // characters of JSON a screen gets at most (the payload holds 262,144)
 const CMP_BOARD_CHAT = 8        // lines of the chat list
 const CMP_BOARD_ITEMS = 6       // items of one shop that are sent
+const CMP_BOARD_SHIP_DAYS = 3   // a ship's shops stay listed this long after the ship was last loaded
 
 let $CmpBoardCloth = null
-let $CmpBoardSafe = null
-let $CmpBoardLand = null
+let $CmpBoardShips = null // ShipShops.cloths(level), .worldPos(blockEntity) and .shipId(blockEntity); null without it
 let $CmpBoardNet = null
 try { $CmpBoardCloth = Java.loadClass('com.simibubi.create.content.logistics.tableCloth.TableClothBlockEntity') } catch (e) { $CmpBoardCloth = null }
-try { $CmpBoardSafe = Java.loadClass('dev.cmp.cmpwar.SafeZone') } catch (e) { $CmpBoardSafe = null }
-try { $CmpBoardLand = Java.loadClass('dev.cmp.cmpwar.CityLand') } catch (e) { $CmpBoardLand = null }
+try { $CmpBoardShips = Java.loadClass('dev.cmp.cmpwar.compat.ShipShops') } catch (e) { $CmpBoardShips = null }
 try { $CmpBoardNet = Java.loadClass('dev.cmp.shop.MarketNet') } catch (e) { $CmpBoardNet = null }
 const $CmpBoardText = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
 
-// "cx,cz" -> { "x,y,z": listing }. Read from the persistent data on first use; a chunk's text is written when it changes.
+// "cx,cz" or "ship:<id>" -> { "x,y,z": listing }. Read from the persistent data on first use; a chunk's text is written when it changes.
 let cmpBoard = null
 // "cx,cz" -> the tick the chunk was last looked through.
 let cmpBoardSeen = {}
@@ -62,15 +63,32 @@ function cmpBoardChunks(server) {
     return cmpBoard
 }
 
-// Every listing as "x,y,z" -> listing.
+// Every listing.
 function cmpBoardList(server) {
     const chunks = cmpBoardChunks(server)
-    const out = {}
+    const out = []
     for (let ck in chunks) {
         let entries = chunks[ck]
-        for (let key in entries) out[key] = entries[key]
+        for (let key in entries) out.push(entries[key])
     }
     return out
+}
+
+// Writes down what a chunk or a ship holds now ({} for nothing). True when that changed.
+function cmpBoardPut(server, place, found) {
+    const chunks = cmpBoardChunks(server)
+    const any = Object.keys(found).length > 0
+    const before = chunks[place] == null ? '' : JSON.stringify(chunks[place])
+    const now = any ? JSON.stringify(found) : ''
+    if (before == now) return false
+    if (any) {
+        chunks[place] = found
+        server.persistentData.putString(CMP_BOARD_KEY + ':' + place, now)
+    } else {
+        delete chunks[place]
+        server.persistentData.remove(CMP_BOARD_KEY + ':' + place)
+    }
+    return true
 }
 
 function cmpBoardItemId(stack) {
@@ -78,11 +96,9 @@ function cmpBoardItemId(stack) {
 }
 
 // A listing for a Table Cloth that is a shop with a price, or null.
-function cmpBoardEntry(server, level, be) {
+function cmpBoardEntry(server, be) {
     if (!be.isShop()) return null
     const pos = be.getBlockPos()
-    // Without cmpwar there is no city to tell from a base, so nothing is listed.
-    if ($CmpBoardSafe == null || !$CmpBoardSafe.contains(level, pos.getX(), pos.getZ())) return null
     const price = be.getPaymentItem()
     const amount = be.getPaymentAmount()
     if (price == null || price.isEmpty() || amount <= 0) return null
@@ -94,25 +110,9 @@ function cmpBoardEntry(server, level, be) {
         items.push({ id: cmpBoardItemId(big.stack), count: big.count, name: String(big.stack.getHoverName().getString()) })
     }
     if (items.length == 0) return null
-    // The seller's name: from the player list while they are online, else from the server's cache of names. A player who
-    // never logged in the usual way (the city test's players) is in no cache.
-    let seller = '?'
-    if (be.owner != null) {
-        let online = server.getPlayerList().getPlayer(be.owner)
-        if (online != null) seller = String(online.getGameProfile().getName())
-        else {
-            let cache = server.getProfileCache()
-            let profile = cache == null ? null : cache.get(be.owner)
-            if (profile != null && profile.isPresent()) seller = String(profile.get().getName())
-        }
-    }
-    let plot = 0
-    if ($CmpBoardLand != null) {
-        let found = $CmpBoardLand.plotAt(pos.getX(), pos.getZ())
-        if (found != null) plot = found.number()
-    }
+    const seller = be.owner == null ? '?' : cmpPlayerName(server, be.owner) + cmpJobTag(server, be.owner) // jobs.js
     return {
-        x: pos.getX(), y: pos.getY(), z: pos.getZ(), plot: plot, seller: seller, items: items,
+        x: pos.getX(), y: pos.getY(), z: pos.getZ(), seller: seller, items: items,
         price: { id: cmpBoardItemId(price), count: amount, name: String(price.getHoverName().getString()) },
     }
 }
@@ -127,7 +127,6 @@ function cmpBoardScan(server, player, force) {
     // server's, and the place from getBlockX and getBlockZ.
     const level = player.level
     if (level != server.overworld()) return false
-    const chunks = cmpBoardChunks(server)
     const tick = server.getTickCount()
     const pcx = player.getBlockX() >> 4
     const pcz = player.getBlockZ() >> 4
@@ -140,40 +139,61 @@ function cmpBoardScan(server, player, force) {
             if (chunk == null) continue
             cmpBoardSeen[ck] = tick
             let found = {}
-            let any = false
             let iterator = chunk.getBlockEntities().values().iterator()
             while (iterator.hasNext()) {
                 let be = iterator.next()
                 if (!(be instanceof $CmpBoardCloth)) continue
                 let entry = null
                 try {
-                    entry = cmpBoardEntry(server, level, be)
+                    entry = cmpBoardEntry(server, be)
                 } catch (err) {
                     console.error('[market] a Table Cloth at ' + be.getBlockPos().toShortString() + ' could not be read: ' + err)
                 }
-                if (entry != null) {
-                    found[entry.x + ',' + entry.y + ',' + entry.z] = entry
-                    any = true
-                }
+                if (entry != null) found[entry.x + ',' + entry.y + ',' + entry.z] = entry
             }
-            let before = chunks[ck] == null ? '' : JSON.stringify(chunks[ck])
-            let now = any ? JSON.stringify(found) : ''
-            if (before == now) continue
-            changed = true
-            if (any) {
-                chunks[ck] = found
-                server.persistentData.putString(CMP_BOARD_KEY + ':' + ck, now)
-            } else {
-                delete chunks[ck]
-                server.persistentData.remove(CMP_BOARD_KEY + ':' + ck)
-            }
+            if (cmpBoardPut(server, ck, found)) changed = true
         }
     }
     return changed
 }
 
-function cmpBoardInCity(player) {
-    return $CmpBoardSafe != null && $CmpBoardSafe.contains(player)
+// The shops on the ships that are loaded now.
+let cmpBoardShipTold = false
+function cmpBoardShips(server) {
+    if ($CmpBoardShips == null) return
+    try {
+        let now = Date.now()
+        let seen = {}
+        let cloths = $CmpBoardShips.cloths(server.overworld())
+        for (let i = 0; i < cloths.size(); i++) {
+            let be = cloths.get(i)
+            let place = 'ship:' + $CmpBoardShips.shipId(be)
+            if (seen[place] == null) seen[place] = {}
+            let entry = cmpBoardEntry(server, be)
+            if (entry == null) continue
+            let spot = $CmpBoardShips.worldPos(be)
+            // On a ship a block's own place is far away, in the ship's own yard. It only tells two cloths apart.
+            let key = entry.x + ',' + entry.y + ',' + entry.z
+            entry.x = Math.floor(spot.x())
+            entry.y = Math.floor(spot.y())
+            entry.z = Math.floor(spot.z())
+            entry.seller += ', ship'
+            entry.seen = now
+            seen[place][key] = entry
+        }
+        let chunks = cmpBoardChunks(server)
+        Object.keys(chunks).forEach(place => {
+            if (place.indexOf('ship:') != 0 || seen[place] != null) return
+            let last = chunks[place][Object.keys(chunks[place])[0]]
+            let loaded = server.overworld().getChunkSource().getChunkNow(last.x >> 4, last.z >> 4) != null
+            if (loaded || now - last.seen > CMP_BOARD_SHIP_DAYS * 24 * 60 * 60 * 1000) cmpBoardPut(server, place, {})
+        })
+        Object.keys(seen).forEach(place => cmpBoardPut(server, place, seen[place]))
+        cmpBoardShipTold = false
+    } catch (err) {
+        if (!cmpBoardShipTold) console.error('[market] the shops on ships could not be read: ' + err)
+        cmpBoardShipTold = true
+    }
 }
 
 // One player a tick: the player whose place in the list is the tick's place in the 10 seconds.
@@ -182,10 +202,10 @@ ServerEvents.tick(event => {
     if ($CmpBoardCloth == null) return
     const players = server.getPlayerList().getPlayers()
     const turn = server.getTickCount() % CMP_BOARD_SCAN_TICKS
+    if (turn == 0) cmpBoardShips(server)
     if (turn >= players.size()) return
     try {
-        let player = players.get(turn)
-        if (cmpBoardInCity(player)) cmpBoardScan(server, player, false)
+        cmpBoardScan(server, players.get(turn), false)
     } catch (err) {
         console.error('[market] scan failed: ' + err)
     }
@@ -194,7 +214,6 @@ ServerEvents.tick(event => {
 function cmpBoardWords(entry) {
     let text = entry.seller + ' ' + entry.price.name + ' ' + entry.price.id
     for (let i = 0; i < entry.items.length; i++) text += ' ' + entry.items[i].name + ' ' + entry.items[i].id
-    if (entry.plot > 0) text += ' #' + entry.plot
     return text.toLowerCase()
 }
 
@@ -203,8 +222,8 @@ function cmpBoardMatching(server, query, x, z) {
     const words = String(query).trim().toLowerCase().split(/\s+/)
     const list = cmpBoardList(server)
     const out = []
-    for (let key in list) {
-        let entry = list[key]
+    for (let n = 0; n < list.length; n++) {
+        let entry = list[n]
         let text = cmpBoardWords(entry)
         let all = true
         for (let i = 0; i < words.length; i++) if (words[i].length > 0 && text.indexOf(words[i]) < 0) all = false
@@ -217,7 +236,7 @@ function cmpBoardMatching(server, query, x, z) {
 function cmpBoardLine(entry) {
     const first = entry.items[0]
     return first.count + ' ' + first.name + (entry.items.length > 1 ? ' +' + (entry.items.length - 1) + ' more' : '') + ' for '
-        + entry.price.count + ' ' + entry.price.name + ' - ' + entry.seller + (entry.plot > 0 ? ', plot #' + entry.plot : '')
+        + entry.price.count + ' ' + entry.price.name + ' - ' + entry.seller
         + ' (' + entry.x + ' ' + entry.y + ' ' + entry.z + ')'
 }
 
@@ -232,7 +251,8 @@ function cmpBoardOpen(source, query) {
         player.tell(Text.red('The market needs Create, and this server has none.'))
         return 0
     }
-    if (cmpBoardInCity(player)) cmpBoardScan(server, player, true)
+    cmpBoardScan(server, player, true)
+    cmpBoardShips(server)
     const px = player.getBlockX()
     const pz = player.getBlockZ()
     // The screen gets every shop and searches by itself; chat gets what the words match.
@@ -249,7 +269,7 @@ function cmpBoardOpen(source, query) {
     }
     const found = String(query).trim().length == 0 ? all : cmpBoardMatching(server, query, px, pz)
     if (found.length == 0) {
-        player.tell(Text.yellow(all.length == 0 ? 'No shops in the city yet. A Table Cloth shop on your plot shows up here.' : 'No shop sells that.'))
+        player.tell(Text.yellow(all.length == 0 ? 'No shops yet. A Table Cloth shop shows up here, at home, in the harbour or on a ship.' : 'No shop sells that.'))
         return 1
     }
     player.tell(Text.gold('Market: ' + found.length + (found.length == 1 ? ' shop' : ' shops') + ', nearest first'))

@@ -474,7 +474,7 @@
 							Foxes = "N"
 
 						[playerConfig.claims.protection.exceptions.groups.block.interact]
-							#When a player group is chosen, claimed chunk protection makes an exception for interaction with the following blocks: minecraft:lever, #minecraft:buttons, if the interacting entity is a player in the group or is owned by one.
+							#When a player group is chosen, claimed chunk protection makes an exception for interaction with the following blocks: minecraft:lever, #minecraft:buttons, create:desk_bell, create:analog_lever, if the interacting entity is a player in the group or is owned by one.
 							#The built-in player groups are:
 							#
 							#(N) Nobody
@@ -489,7 +489,18 @@
 							#(P) Party - players or entities owned by players in the same party as you.
 							#(A) Allies - players or entities owned by players in parties that are allied by yours.
 							#(E) Every - all players/entities, even if not owned by anyone.
-							Doors = "N"
+							Doors = "E"
+							#Vlad, 2026-11-07: Contraption Controls, which Open Parties and Claims checks as a block click when a player picks a floor
+							#in a Create elevator or uses the controls on any moving contraption. Season 3: everyone, as with doors and seats, in a home too.
+							Elevators = "E"
+							#When a player group is chosen, claimed chunk protection makes an exception for interaction with the following blocks: create:*_seat, #another_furniture:seats, if the interacting entity is a player in the group or is owned by one.
+							#The built-in player groups are:
+							#
+							#(N) Nobody
+							#(P) Party - players or entities owned by players in the same party as you.
+							#(A) Allies - players or entities owned by players in parties that are allied by yours.
+							#(E) Every - all players/entities, even if not owned by anyone.
+							Seats = "E"
 							#When a player group is chosen, claimed chunk protection makes an exception for interaction with the following blocks: minecraft:chest, minecraft:trapped_chest, #forge:chests/wooden, if the interacting entity is a player in the group or is owned by one.
 							#The built-in player groups are:
 							#

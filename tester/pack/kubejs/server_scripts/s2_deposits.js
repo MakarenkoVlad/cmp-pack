@@ -1,72 +1,17 @@
-// Season 2 deposits (the blocks and items are the CMP Veins mod, cmpveins/).
+// Veins and what their materials make (the blocks and items are the CMP Veins mod, cmpveins/).
 //
-// Each deposit gives only its own output: one create_rns:mining recipe per deposit, one yield, no catalysts.
-// Veridium, Ochrum, Crimsite and Asurine give their Create stone, which crushes into copper, gold, iron and
-// zinc at plain Create amounts. Rock & Stone's own deposit blocks keep their recipes but never generate.
+// Season 3's veins are ore in the ground (worldgen/s3/veins.py), dug by hand or with the bore. Create: Rock & Stone stays installed because
+// its deposit blocks are the coloured rocks that mark the veins, but nothing mines them any more: every mining recipe and every recipe for
+// its machines is out, and its items are hidden.
 //
-// Deposits are fixed for the whole season, so they are protected the way lootr_protection.js protects Lootr
-// containers: no drill, saw or Big Cannons shot breaks them, nothing moves them, no airship assembles them,
-// and only a player in creative mode breaks one by hand. Rock & Stone itself already makes them blast-proof
-// (resistance 1200) and drop nothing. Staff restore a damaged site by re-running its line of the site
-// function (worldgen/s2/sites.py).
-const DEPOSITS = {
-    veridium: 'create:veridium',
-    ochrum: 'create:ochrum',
-    crimsite: 'create:crimsite',
-    asurine: 'create:asurine',
-    bone_meal: 'minecraft:bone_meal',
-    sulfur: 'cmpveins:sulfur',
-    oil: 'cmpveins:oil_sand',
-    latex: 'cmprubber:latex',
-    amethyst: 'minecraft:amethyst_shard',
-    diamond: 'minecraft:diamond',
-    netherite: 'minecraft:ancient_debris'
-}
-// The share of a drill's operations that give an item, per material (Vlad, 2026-11-06). At miningSpeed 4 and 256 RPM a small vein does 108
-// operations an hour, a medium 400, a rich 500. Metals come out at about twice what one player's City Generator gives an hour (crushing
-// gives 0.889 copper, 0.444 iron, 0.333 zinc and 0.222 gold a stone): a small vein makes 48 iron or 48 copper an hour.
-// Zinc and gold were halved on 2026-11-13 (Vlad: "yes cut it"): the map has no small zinc or gold veins, only 8 medium and 6 rich
-// zinc and 12 rich gold, so at 0.75 and 0.5 it made 37,200 zinc and 16,000 gold a day against 20,600 each of iron and copper, while
-// recipes use far less of both. Now a medium zinc vein gives 50 an hour, a rich one 62, a rich gold vein 28: 18,600 and 8,000 a day.
-// Oil follows Vlad's rule that a small vein feeds 1 gasoline chunk loader, a medium 2, a big one 3: one oil sand is 125 mB of gasoline, and
-// 1, 2, 3 and 4 loaders of a crew burn 10.7, 26.7, 48 and 74.7 oil sand an hour, so 0.11 gives 12, 44 and 55 an hour.
-const CMP_DEPOSIT_RATE = {
-    crimsite: 1.0,
-    asurine: 0.375,
-    veridium: 0.5,
-    ochrum: 0.25,
-    sulfur: 0.5,
-    bone_meal: 0.5,
-    latex: 0.375,
-    amethyst: 0.25,
-    oil: 0.11,
-    // Diamonds and netherite (Vlad, 2026-11-13): four small diamond veins and two small netherite veins on far islands, so territory
-    // decides who gets the gear. A small vein does 108 operations an hour: 0.01 is about 1 diamond an hour (26 a day on a chunk
-    // loader, so a full armour set is about a day of one vein), 0.0025 about one ancient debris in four hours (6.5 a day: 1.6
-    // ingots, each from 4 debris smelted to scrap and 4 gold). Both are half of what was first set here: the balance study of
-    // 2026-11-13 starts them low, since what is mined can't be taken back, and they can go up in week two.
-    diamond: 0.01,
-    netherite: 0.0025
-}
-
-const CMP_RNS_UNUSED = ['create_rns:deposit_scanner', 'create_rns:resonator', 'create_rns:shattering_resonator',
-    'create_rns:stabilizing_resonator', 'create_rns:resonance_buffer', 'create_rns:resonant_amethyst',
-    'create_rns:polished_resonant_amethyst', 'create_rns:redstone_small_dust']
-
+// The marker rocks are protected the way lootr_protection.js protects Lootr containers: no drill, saw, bore or Big Cannons shot breaks them,
+// nothing moves them, no airship assembles them, and only a player in creative mode breaks one by hand. Rock & Stone itself already makes
+// them blast-proof (resistance 1200) and drop nothing. Vein ore refuses cannon shots too; its other rules are in cmpveins (the tag
+// cmpveins:vein_ores) and startup_scripts/s3_ores.js.
 ServerEvents.recipes(event => {
-    Object.keys(DEPOSITS).forEach(type => {
-        event.custom({
-            type: 'create_rns:mining',
-            deposit_block: 'cmpveins:' + type + '_deposit',
-            yields: [{ chance: CMP_DEPOSIT_RATE[type], items: [{ item: DEPOSITS[type] }] }]
-        }).id('cmp:s2/mining/' + type)
-    })
-
-    // Rock & Stone's own deposits never generate, so their mining recipes would only tell players about veins that aren't
-    // there, with diamonds and emeralds in them. Its scanner only finds those deposits, and its resonators only change their
-    // yields: the season's veins have one yield and no catalysts.
-    event.remove({ id: /^create_rns:.*_deposit_block$/ })
-    CMP_RNS_UNUSED.forEach(id => event.remove({ output: id }))
+    event.remove({ type: 'create_rns:mining' })
+    event.remove({ mod: 'create_rns' })
+    event.remove({ output: /^create_rns:/ })
 
     // Latex mixes into rubber (belts.js makes belts from rubber).
     event.custom({
@@ -107,12 +52,12 @@ ServerEvents.recipes(event => {
 const CmpDepositTagKey = Java.loadClass('net.minecraft.tags.TagKey')
 const CmpDepositRegistries = Java.loadClass('net.minecraft.core.registries.Registries')
 const CmpDepositId = Java.loadClass('net.minecraft.resources.ResourceLocation')
-const CMP_DEPOSIT_BLOCKS = CmpDepositTagKey.create(CmpDepositRegistries.BLOCK, CmpDepositId.parse('create_rns:deposit_blocks'))
+const CMP_SHOT_PROOF = ['create_rns:deposit_blocks', 'cmpveins:vein_ores']
+    .map(tag => CmpDepositTagKey.create(CmpDepositRegistries.BLOCK, CmpDepositId.parse(tag)))
 
-// The recipe viewers show the season's veins and nothing of Rock & Stone's that isn't in the game.
 ServerEvents.tags('item', event => {
-    event.add('c:hidden_from_recipe_viewers', CMP_RNS_UNUSED)
-    event.add('c:hidden_from_recipe_viewers', /^create_rns:.*_deposit_block$/)
+    event.add('c:hidden_from_recipe_viewers', /^create_rns:/)
+    event.add('c:hidden_from_recipe_viewers', /^cmpveins:.*_deposit$/)
 })
 
 ServerEvents.tags('block', event => {
@@ -124,7 +69,8 @@ ServerEvents.tags('block', event => {
 NativeEvents.onEvent('rbasamoyai.createbigcannons.events.ProjectileDamageEvent', event => {
     // An error thrown from a NativeEvents handler is not caught by KubeJS: it would crash the server.
     try {
-        if (event.getLevel().getBlockState(event.getPos())['is(net.minecraft.tags.TagKey)'](CMP_DEPOSIT_BLOCKS)) event.setCanceled(true)
+        let state = event.getLevel().getBlockState(event.getPos())
+        if (CMP_SHOT_PROOF.some(tag => state['is(net.minecraft.tags.TagKey)'](tag))) event.setCanceled(true)
     } catch (err) {
         console.error('deposit protection (Big Cannons shot): ' + err)
     }

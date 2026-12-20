@@ -1,0 +1,9 @@
+# cmpwar's settings a player's game reads for tooltips and Ponder scenes; nothing sends them from the server.
+# Keep them the same as in server/config/cmpwar-common.toml (scripts/test_cmpwar_config.py compares the two).
+[rules]
+	homeRaids = false
+	homesMustTouch = true
+	homesOnLandOnly = true
+	blocksPerTeam = 0
+	blocksPerMember = 1
+	coreSpacingChunks = 7

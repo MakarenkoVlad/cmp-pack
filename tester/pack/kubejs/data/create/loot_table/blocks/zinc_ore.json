@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "create:raw_zinc"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "create:blocks/zinc_ore"
+}

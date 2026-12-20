@@ -1,12 +1,12 @@
 name = "CMP Tester Pack"
 author = "MakarenkoVlad"
-version = "test-live-9dc173971040"
+version = "test-live-ec9e89a5090a"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "46badbe358336272baab552c1a60541e6aafee14a6ae80206c3540c5fe2c0ee4"
+hash = "2965613283e818759e3b3f7991bfb1319a2f9548f4644e0610c6c08ea6843948"
 
 [versions]
 minecraft = "1.21.1"

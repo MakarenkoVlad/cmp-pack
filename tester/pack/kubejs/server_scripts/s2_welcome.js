@@ -1,21 +1,20 @@
-// The first-join welcome and the Quest Book. In the beta 27 players joined, half played under an hour and only 2 placed a
-// core; the chat was full of "how to buy a plot" and "where do you get lava". Nothing in the game said /kit, /money or
-// /plot, and in the city a block can only be placed on a plot, so a new player could do nothing.
+// The first-join welcome and the Quest Book. In Season 2's beta 27 players joined, half played under an hour, and the chat was
+// full of questions nothing in the game answered.
 // The guide lives in the quest book (FTB Quests), as its first page, written by scripts/questbook.py with the rest of the
 // book (Vlad, 2026-11-11: "they should open in questbook and guide should be in questbook too"). Players open the book
 // with FTB Quests' own item, the Quest Book: a right-click opens the quest window on the player's own game, with no
 // permission needed. So a player's first login gives them one, and one short line says what is in it. Open Parties and
-// Claims refuses most items used in a claim that isn't the player's, the city's included, with a "not allowed" line in
+// Claims refuses most items used in a claim that isn't the player's, the harbour's included, with a "not allowed" line in
 // chat; the book is on its itemUseProtectionExceptionList (pack/config/openpartiesandclaims-server.toml), since on the
 // server its use does nothing.
-// The book is given 5 seconds after the first login, so the line lands under the join messages. Whether a player has had
-// it is kept in their KubeJS persistent data, like /kit's timer. The key is new with the book, so a player who only saw
-// the old chat guide (beta, test server) still gets a book once.
+// The book is given 5 seconds after the first login, so the line lands under the join messages, and then the starter kit
+// (starter_kit.js) and the crews that want people (crew_board.js). Whether a player has had the book is kept in their KubeJS
+// persistent data; the key is new with the season, so a player of Season 2 gets a book and a kit too.
 // /quests and /guide give a new book to a player who has none, and tell a player who has one to right-click it. FTB
 // Quests keeps the book through death by itself (drop_book_on_death, which data.snbt leaves off; it takes the book out of
-// the drops before the Corpse mod gathers them), so a lost book is one thrown away, put in a chest or burnt. Its own recipe, a book and a stone block (#c:stones: stone, andesite, diorite,
-// granite, deepslate, tuff), can be made in Season 2: the paper from /kit2's sugar cane, the leather from its cows.
-const CMP_QUEST_BOOK_GIVEN = 'cmp_s2_quest_book'
+// the drops before the Corpse mod gathers them), so a lost book is one thrown away, put in a chest or burnt. Its own recipe is a
+// book and a stone block (#c:stones: stone, andesite, diorite, granite, deepslate, tuff).
+const CMP_QUEST_BOOK_GIVEN = 'cmp_s3_quest_book'
 const CMP_QUEST_BOOK = 'ftbquests:book'
 const CmpQuestBookStack = Java.loadClass('net.minecraft.world.item.ItemStack')
 
@@ -32,15 +31,15 @@ function cmpQuestBooks(player) {
 }
 
 // Puts one Quest Book in a free main slot. False, and nothing given, when no slot is free: give() would drop it at the
-// player's feet, which on an island edge or an airship is the void.
+// player's feet, which on a ship or a beach is the sea.
 function cmpQuestBookGive(player) {
     return player.inventory.add(Item.of(CMP_QUEST_BOOK))
 }
 
 function cmpQuestBookWelcome(player) {
-    player.tell(Text.gold('Welcome to CMP Season 2.'))
+    player.tell(Text.gold('Welcome to CMP Season 3.'))
     if (cmpQuestBooks(player) > 0 || cmpQuestBookGive(player)) {
-        player.tell(Text.yellow('The guide and the quests are in your Quest Book. Hold it, right-click and open "Welcome to the city". Lost it? /quests gives a new one.'))
+        player.tell(Text.yellow('The guide and the quests are in your Quest Book. Hold it and right-click to open it. Lost it? /quests gives a new one.'))
     } else {
         player.tell(Text.red('Your inventory is full, so you got no Quest Book. It holds the guide and the quests: make room and type /quests.'))
     }
@@ -61,6 +60,8 @@ function cmpQuestBookLogin(server, player) {
             if (now.persistentData.getBoolean(CMP_QUEST_BOOK_GIVEN)) return
             now.persistentData.putBoolean(CMP_QUEST_BOOK_GIVEN, true)
             cmpQuestBookWelcome(now)
+            cmpKitGive(now)
+            cmpCrewsHello(now)
         } catch (err) {
             console.error('[guide] could not give ' + name + ' a quest book: ' + err)
         }
@@ -72,8 +73,8 @@ PlayerEvents.loggedIn(event => {
     cmpQuestCrewCheck(event.player)
 })
 
-// Quests that tick themselves when the player does the thing (Vlad, 2026-11-13: "completes after person types /money",
-// and the same for /kit, a crew, a plot, a generator bundle and a visit to the Metal Market and the Metal Auction).
+// Quests that tick themselves when the player does the thing (Vlad, 2026-11-13: "completes after person types /money"): the
+// kit, a crew, and metal sold to the server.
 // Each is a hidden advancement, cmp:quest/<name>, with a criterion nothing in the game meets; scripts/questbook.py
 // writes it into the cmp_s2_sites datapack and gives the quest an advancement task that FTB Quests checks by itself
 // four times a second. So all a script does is grant the advancement: cmpQuestDone(player, name). It belongs to the
