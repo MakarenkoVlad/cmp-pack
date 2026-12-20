@@ -1723,7 +1723,7 @@ hash = "9fc551bb10da46bac355b54567f454bd84cd63ef8b13a7752f17641f76cc6c24"
 
 [[files]]
 file = "kubejs/server_scripts/jobs.js"
-hash = "74bbb7c5ab6664ff68403df11b1610d6e1e7f3b4370c1e935764615727416ebb"
+hash = "3b6c7ff2f64bfe1cfad2dfc3134598f173376c19d00e2734182e90408f082460"
 
 [[files]]
 file = "kubejs/server_scripts/lootr_protection.js"
@@ -1731,7 +1731,7 @@ hash = "7953e2d2527ebdb4b39ea3c8ddecb0e3ca66f334cce0262635061ae251af875b"
 
 [[files]]
 file = "kubejs/server_scripts/market.js"
-hash = "27f1dcb118da1b405268ccea4278363eb7f6ebcf786f157f05cd042adb38ae46"
+hash = "ae87864552183b6116708e10a50295b70d8caf854ac4f627fb0a00445bcdc172"
 
 [[files]]
 file = "kubejs/server_scripts/market_board.js"

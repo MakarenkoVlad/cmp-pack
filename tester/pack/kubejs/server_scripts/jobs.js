@@ -21,7 +21,8 @@ const CMP_JOBS = {
     builder: { name: 'Builder', color: 'green', does: 'homes, hulls, shop fronts', extra: [['create:empty_schematic', 4]] },
     cook: { name: 'Cook', color: 'gold', does: 'five hard dishes that give a one-minute boost', extra: [['farmersdelight:cooking_pot', 1]] },
     dj: { name: 'DJ', color: 'lightPurple', does: 'music, parties, a bar at home',
-        extra: [['minecraft:jukebox', 1], ['minecraft:music_disc_cat', 1], ['minecraft:music_disc_blocks', 1], ['minecraft:music_disc_chirp', 1]] },
+        extra: [['minecraft:jukebox', 1], ['minecraft:music_disc_cat', 1, 'Music Disc (Cat)'],
+            ['minecraft:music_disc_blocks', 1, 'Music Disc (Blocks)'], ['minecraft:music_disc_chirp', 1, 'Music Disc (Chirp)']] },
 }
 const $CmpJobCompound = Java.loadClass('net.minecraft.nbt.CompoundTag')
 
@@ -85,7 +86,8 @@ function cmpJobSet(source, key) {
         return 1
     }
     player.persistentData.putBoolean(CMP_JOB_EXTRA, true)
-    const words = stacks.map(stack => stack.getCount() + ' ' + stack.getHoverName().getString()).join(', ')
+    // Every disc is called "Music Disc", so those bring their own name.
+    const words = stacks.map((stack, i) => stack.getCount() + ' ' + (CMP_JOBS[key].extra[i][2] || stack.getHoverName().getString())).join(', ')
     stacks.forEach(stack => player.give(stack))
     player.tell(Text.green('Your extra: ' + words + '.'))
     return 1

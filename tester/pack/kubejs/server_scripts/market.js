@@ -1,7 +1,7 @@
 // Selling metal to the server: CMP_MARKET_INGOTS ingots of copper, iron or zinc make 1 spur, and CMP_MARKET_GOLD_INGOTS of gold,
 // the money metal. A crew can make CMP_MARKET_DAILY spurs a UTC day, every metal together. The metal is used up, and the coins
-// count as minted. A sale counts for the crew and for everybody in it, and the highest of their counts decides: who leaves a crew,
-// makes a new one or joins one takes the day's count along.
+// count as minted. A sale counts for the crew and for everybody in it, and the higher count decides: who leaves a crew or makes a
+// new one takes the day's count along. What somebody sold before they joined binds them alone, or one recruit could use up a crew's day.
 //
 //   /sell                      the screen (cmpshop's MetalMarketScreen), from anywhere, or the prices in chat
 //   /sell <metal> <ingots>     sells them, from anywhere; the screen's button runs it
@@ -60,9 +60,10 @@ function cmpMarketSold(server, crew, gold) {
     return String(entry.getString('day')) == cmpDeskToday() ? entry.getInt(gold ? 'gold' : 'spurs') : 0
 }
 
-// What the crew has sold today: its own count, or that of the member who has sold the most.
-function cmpMarketToday(server, team) {
-    return Math.max.apply(null, [team.key].concat(team.members).map(id => cmpMarketSold(server, id, false) + cmpMarketSold(server, id, true)))
+// What counts today for this player: the crew's total, or their own when that is higher.
+function cmpMarketToday(server, team, player) {
+    const own = String(player.getGameProfile().getId())
+    return Math.max.apply(null, [team.key, own].map(id => cmpMarketSold(server, id, false) + cmpMarketSold(server, id, true)))
 }
 
 function cmpMarketCount(server, id, gold, spurs) {
@@ -86,10 +87,11 @@ function cmpMarketSell(source, metal, ingots) {
     const team = cmpShopTeam(player)
     const gold = String(metal) == 'gold'
     const per = gold ? CMP_MARKET_GOLD_INGOTS : CMP_MARKET_INGOTS
-    const total = cmpMarketToday(server, team)
+    const total = cmpMarketToday(server, team, player)
     const left = CMP_MARKET_DAILY - total
+    const crews = cmpMarketSold(server, team.key, false) + cmpMarketSold(server, team.key, true)
     if (left <= 0) {
-        return cmpShopFail(source, (team.party ? 'Your crew has' : 'You have') + " sold today's " + CMP_MARKET_DAILY + ' Spur. More tomorrow (the day turns at 00:00 UTC).')
+        return cmpShopFail(source, (team.party && crews >= CMP_MARKET_DAILY ? 'Your crew has' : 'You have') + " sold today's " + CMP_MARKET_DAILY + ' Spur. More tomorrow (the day turns at 00:00 UTC).')
     }
     const spurs = Math.min(left, Math.floor(Math.min(ingots, cmpDeskHas(player, id)) / per))
     if (spurs <= 0) return cmpShopFail(source, 'It takes ' + per + (gold ? ' gold' : '') + ' ingots to make 1 Spur.')
@@ -119,7 +121,7 @@ function cmpDeskJson(player, mode, result) {
         v: 1, mode: mode, kind: 'market',
         metals: Object.keys(CMP_METALS).map(key => ({ key: key, item: CMP_METALS[key] })),
         ingots: CMP_MARKET_INGOTS, goldIngots: CMP_MARKET_GOLD_INGOTS, cap: CMP_MARKET_DAILY,
-        sold: Math.min(CMP_MARKET_DAILY, cmpMarketToday(server, team)),
+        sold: Math.min(CMP_MARKET_DAILY, cmpMarketToday(server, team, player)),
         open: cmpShopOpen(server), hurt: Math.max(0, Math.ceil(cmpShopHurtWait(player) / 1000)), party: team.party,
         result: result == null ? null : { ok: result.ok, text: cmpShopJsonText(result.text) },
     })
