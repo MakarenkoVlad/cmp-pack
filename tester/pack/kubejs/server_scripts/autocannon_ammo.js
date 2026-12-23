@@ -1,9 +1,10 @@
 // Autocannon rounds take less gunpowder (Peterhun_ asked, Vlad picked the numbers, 2026-11-16).
 // A round took one whole gunpowder to fill, so a rich sulfur vein (125 gunpowder an hour) fed about 25 seconds of
 // fire. Filling now takes 3 Pinches of Gunpowder, a third of one (Big Cannons: 1 gunpowder = 9 pinches, both ways),
-// in 3 Deployer passes. The rounds that take gunpowder themselves give 4 a craft, not 2: a quarter gunpowder each.
-// Left alone: the AP round (no gunpowder), machine gun rounds (1 pinch on a Deployer already), the heavy autocannon's
-// cartridge (Advanced Technologies counts its gunpowder in code) and every big cannon charge.
+// in 3 Deployer passes. The flak round, which takes gunpowder itself, gives 4 a craft, not 2: a quarter gunpowder each.
+// Left alone: the AP round (no gunpowder), the heavy autocannon's cartridge (Advanced Technologies counts its gunpowder
+// in code) and every big cannon charge.
+// HE and HE-I had their recipes here too until 2026-12-22. Only AP and flak are left for the small autocannon (CMP_S3_GONE in s2_recipes.js).
 ServerEvents.recipes(event => {
     const partlyFilled = 'createbigcannons:partially_filled_autocannon_cartridge'
 
@@ -21,23 +22,13 @@ ServerEvents.recipes(event => {
         results: [{ id: 'createbigcannons:filled_autocannon_cartridge' }]
     }).id('cmp:autocannon/filling_cartridge')
 
-    // The same shapes as the mods' own recipes, 4 out. HE-I takes sulfur where the mod writes blaze powder, like every
-    // other blaze powder recipe this season (s2_recipes.js, #33): written out here so it does not hang on script order.
-    function rounds(removed, output, pattern, key) {
-        event.remove({ id: removed })
-        event.custom({
-            type: 'minecraft:crafting_shaped',
-            category: 'misc',
-            pattern: pattern,
-            key: key,
-            result: { id: output, count: 4 }
-        }).id('cmp:autocannon/' + output.split(':')[1])
-    }
-    const gunpowder = { tag: 'createbigcannons:gunpowder' }
-    const ironSheet = { tag: 'c:plates/iron' }
-    rounds('createbigcannons:flak_autocannon_round', 'createbigcannons:flak_autocannon_round', ['S', 'G', 'C'],
-        { S: { item: 'createbigcannons:shot_balls' }, G: gunpowder, C: ironSheet })
-    rounds('cbc_at:munition/autocannon/he_item', 'cbc_at:he_item', ['G', 'C'], { G: gunpowder, C: ironSheet })
-    rounds('cbc_at:munition/autocannon/hei_item', 'cbc_at:hei_item', ['B', 'G', 'C'],
-        { B: { item: 'cmpveins:sulfur' }, G: gunpowder, C: ironSheet })
+    // The same shape as the mod's own recipe, 4 out.
+    event.remove({ id: 'createbigcannons:flak_autocannon_round' })
+    event.custom({
+        type: 'minecraft:crafting_shaped',
+        category: 'misc',
+        pattern: ['S', 'G', 'C'],
+        key: { S: { item: 'createbigcannons:shot_balls' }, G: { tag: 'createbigcannons:gunpowder' }, C: { tag: 'c:plates/iron' } },
+        result: { id: 'createbigcannons:flak_autocannon_round', count: 4 }
+    }).id('cmp:autocannon/flak_autocannon_round')
 })

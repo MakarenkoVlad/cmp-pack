@@ -23,8 +23,7 @@ ServerEvents.recipes(event => {
     // Oil sand melts into crude oil in a heated mixer (#5): a Create Propulsion solid burner on charcoal heats it, no
     // blaze needed. The Diesel Generators tower then splits 100 mB crude into 50 mB diesel and 50 mB gasoline on
     // ordinary heat (the mod's own crude_oil distillation), so one oil sand gives 125 mB of each and 4 oil sand a
-    // bucket of fuel. Playtest number: a thruster at full throttle burns a bucket in about 42 minutes
-    // (thruster_fuels.js), so 16 oil sand (a canister) runs four thrusters for a trip of about 40 minutes.
+    // bucket of fuel. Nothing gives oil sand in Season 3; its crude oil comes from the wells.
     event.custom({
         type: 'create:mixing',
         ingredients: [{ item: 'cmpveins:oil_sand' }],

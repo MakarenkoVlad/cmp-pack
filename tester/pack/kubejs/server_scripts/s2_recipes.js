@@ -50,10 +50,66 @@ const CMP_S2_BANNED = [
 const CMP_S3_DRILLS = ['create:mechanical_drill'].concat(
     ['brass', 'copper', 'creative', 'industrial_iron', 'railway', 'refined_radiance', 'shadow_steel', 'weathered_iron']
         .map(casing => 'createcasing:' + casing + '_mechanical_drill'))
+// Thrusters come from the oil wells and guns are worked by people (Vlad, 2026-12-22: "Put it on test"; docs/design/s3-build.md, "Step
+// one of the plan"). Nobody crafts these any more and the recipe viewer hides them. What somebody owns already keeps working.
+// The plain thruster is not in here: it loses its recipe below and keeps showing, so people see what the wells are for.
+const CMP_S3_GONE = [
+    'createpropulsion:solid_fuel_thruster', 'createpropulsion:liquid_vector_thruster', 'createpropulsion:ion_thruster', 'createpropulsion:vector_thruster',
+    // The radar mod's robot gun finds, leads, turns and fires with nobody near, and the plane radar needs nobody to turn it. The radar
+    // bearing and its screen stay, and with them the Network Controller (create_radar:network_filterer) and the three filters in its
+    // recipe: a monitor gets its radar only through it.
+    'create_radar:plane_radar', 'create_radar:auto_yaw_controller', 'create_radar:auto_pitch_controller', 'create_radar:fire_controller',
+    'create_radar:binoculars', 'create_radar:radar_safe_zone_designator', 'create_radar_firearc:yaw_fire_arc_filter',
+    'create_radar_firearc:pitch_fire_arc_filter', 'createdieselgenerators:chemical_turret',
+    // Big rockets are the one thing that hits from 3.6 km. The medium rail has no rocket of its own, it was only a part of the big one.
+    'cbcatfix:big_ap_rocket', 'cbcatfix:big_he_rocket', 'cbcatfix:big_heat_rocket', 'cbcatfix:big_rocket_rail', 'cbcatfix:big_rocket_rail_breech',
+    'cbc_at:wrought_iron_medium_rocket_rail', 'cbc_at:wrought_iron_medium_rocket_rail_breech',
+    // 12 of the 15 big shells: solid shot, AP shot and the HE shell stay. The drop mortar fires nothing but its own shell.
+    'createbigcannons:ap_shell', 'createbigcannons:shrapnel_shell', 'createbigcannons:smoke_shell', 'createbigcannons:fluid_shell',
+    'createbigcannons:bag_of_grapeshot', 'createbigcannons:mortar_stone', 'createbigcannons:drop_mortar_shell',
+    'createbigcannons:wrought_iron_drop_mortar_end', 'cbcatfix:flak_shell', 'cbcatfix:heat_shell', 'cbcatfix:heavy_he_shell', 'cbcatfix:hesh_shell',
+    // 5 of the 7 autocannon rounds: AP and flak stay (autocannon_ammo.js).
+    'cbc_at:he_item', 'cbc_at:hei_item', 'cbc_at:apds_item', 'cbc_at:apdsfs_item', 'createbigcannons:machine_gun_round', 'createbigcannons:empty_machine_gun_round',
+    // 6 of the heavy autocannon's 7: AP stays, as for the small one. Its HE rounds burst hard enough to beat a Protection Block in seconds.
+    'cbc_at:ha_apds_item', 'cbc_at:ha_apdsfs_item', 'cbc_at:ha_he_item', 'cbc_at:ha_heat_item', 'cbc_at:ha_hef_item', 'cbc_at:ha_smoke_item',
+    // 6 of the 8 fuzes: impact and proximity stay.
+    'createbigcannons:delayed_impact_fuze', 'createbigcannons:inertia_fuze', 'createbigcannons:delayed_inertia_fuze', 'createbigcannons:timed_fuze',
+    'createbigcannons:wired_fuze', 'create_radar:guided_fuze',
+    // Shells with the charge built in, and the cluster shell, which is the twelfth. Two special recipes make most of them
+    // (CMP_S3_GONE_RECIPES), so there is no output to remove by.
+    'cbc_at:cluster', 'cbc_at:grapeshot_cartridge', 'cbc_at:grapeshot_caseless',
+].concat(['solid', 'armor_piercing', 'armor_piercing_shell', 'high_explosive', 'shrapnel', 'smoke', 'fluid_shell', 'cluster']
+    .reduce((all, shell) => all.concat(['cbc_at:' + shell + '_cartridge', 'cbc_at:' + shell + '_caseless']), []))
+const CMP_S3_GONE_RECIPES = ['cbc_at:munition/cluster_munition_assembly', 'cbc_at:munition/caseless_munition_assembly']
 
 ServerEvents.recipes(event => {
     CMP_S2_BANNED.forEach(output => event.remove({ output: output }))
     CMP_S3_DRILLS.forEach(output => event.remove({ output: output }))
+    CMP_S3_GONE.forEach(output => event.remove({ output: output }))
+    CMP_S3_GONE_RECIPES.forEach(id => event.remove({ id: id }))
+    event.remove({ output: 'createpropulsion:thruster' })
+    // Three recipes cost beginners whole evenings (Fort_SouZa, laptoppunk and bLoHa, December 2026), so each is short now. The Precision
+    // Mechanism is in 68 other recipes: the same parts, but once round instead of five times, and it never fails (1 in 5 did).
+    event.remove({ id: 'create:sequenced_assembly/precision_mechanism' })
+    const halfMechanism = 'create:incomplete_precision_mechanism'
+    event.custom({
+        type: 'create:sequenced_assembly',
+        ingredient: { tag: 'c:plates/gold' },
+        transitional_item: { id: halfMechanism },
+        loops: 1,
+        sequence: [{ item: 'create:cogwheel' }, { item: 'create:large_cogwheel' }, { tag: 'c:nuggets/iron' }].map(part => ({
+            type: 'create:deploying', ingredients: [{ item: halfMechanism }, part], results: [{ id: halfMechanism }]
+        })),
+        results: [{ id: 'create:precision_mechanism' }]
+    }).id('cmp:s3/sequenced_assembly/precision_mechanism')
+    // Every hand gun's Firing Mechanism took a Deployer and a Rotation Speed Controller in Mechanical Crafters: iron, on a crafting table.
+    event.remove({ id: 'createimmersivetacz:firing_mechanism' })
+    event.shaped('createimmersivetacz:firing_mechanism', ['FIL', ' CI'], { F: 'minecraft:flint_and_steel', I: '#c:ingots/iron', L: 'create:large_cogwheel', C: 'create:cogwheel' })
+        .id('cmp:s3/crafting/firing_mechanism')
+    // The HE shell took Packed Guncotton and Mechanical Crafters. The same 5 iron and 2 gunpowder, on a crafting table. Shaped, or a
+    // Mixer over iron and gunpowder would make shells.
+    event.remove({ id: 'createbigcannons:he_shell' })
+    event.shaped('createbigcannons:he_shell', [' I ', 'IGI', 'IGI'], { I: '#c:ingots/iron', G: '#createbigcannons:gunpowder' }).id('cmp:s3/crafting/he_shell')
     // The cobblestone generator is the one recipe that took a drill.
     event.replaceInput({ id: 'createcobblestone:mechanical_generator' }, 'create:mechanical_drill', 'create:mechanical_saw')
     // A faster start (Season 3). The bore's cutting wheel took a crushing wheel, which needs 21 mechanical crafters first. The
@@ -229,7 +285,7 @@ ServerEvents.recipes(event => {
 })
 
 ServerEvents.tags('item', event => {
-    event.add('c:hidden_from_recipe_viewers', CMP_S2_BANNED.concat(CMP_S3_DRILLS))
+    event.add('c:hidden_from_recipe_viewers', CMP_S2_BANNED.concat(CMP_S3_DRILLS, CMP_S3_GONE))
     // Nothing makes these shells in Season 2 (same audit): 294 items that only fill the recipe viewers.
     event.add('c:hidden_from_recipe_viewers', /^cbcmoreshells:/)
 })

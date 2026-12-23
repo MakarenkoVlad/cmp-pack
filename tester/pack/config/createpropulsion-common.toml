@@ -1,0 +1,28 @@
+# Create Propulsion's numbers a player's game reads for the tooltip of a fuel bucket; nothing sends them from the server.
+# Keep them the same as in server/config/createpropulsion-common.toml (scripts/test_propulsion_config.py compares the two).
+
+[thruster]
+	# 25 times the mod's 1.0. A bucket of diesel or gasoline pushes one thruster at full for 100 s (41 min 40 s before): this number times
+	# the 0.02 mB a tick of pack/kubejs/server_scripts/thruster_fuels.js. The Liquid Burner reads only the script's number, so it stays as it was.
+	fuelMbPerTickAtFullThrottle = 25.0
+
+[liquidVectorThruster]
+	# Out of crafting (s2_recipes.js), kept in step for one that somebody owns.
+	liquidVectorThrusterFuelMbPerTickAtFullThrottle = 25.0
+
+# Only diesel and gasoline push, and both come from the oil wells. These five still burn, with no push at all: otherwise a farm or a
+# lava pool would fly what the wells are for.
+["Fuel Configuration".fuelProperties.minecraft_lava]
+	efficiency = 0
+
+["Fuel Configuration".fuelProperties.createdieselgenerators_biodiesel]
+	efficiency = 0
+
+["Fuel Configuration".fuelProperties.createdieselgenerators_plant_oil]
+	efficiency = 0
+
+["Fuel Configuration".fuelProperties.createdieselgenerators_ethanol]
+	efficiency = 0
+
+["Fuel Configuration".fuelProperties.createpropulsion_turpentine]
+	efficiency = 0

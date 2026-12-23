@@ -1,17 +1,57 @@
-// The one kit of Season 3: the machines, the boat and the two protection blocks (one for the home, one for the first ship) that
-// make a first evening possible. Every player gets it once, with the Quest Book at the first login (s2_welcome.js). With no room
+// The one kit of Season 3: the machines, the boat, the two protection blocks (one for the home, one for the first ship) and a barrel
+// with the parts of a first ship that flies and carries a gun. Every player gets it once, with the Quest Book at the first login (s2_welcome.js). With no room
 // then, nothing is given and /kit gives it later. That it was given is kept in the player's KubeJS persistent data, which is
 // saved with the player and kept through death. To give everybody a new kit, change the key: the old one is then never read.
 // Season 2's kit every 24 hours and the weekly /kit2 are gone: animals, seeds, trees and flowers stand in this world, and
 // netherrack and soul sand are mixed from sulfur (s2_recipes.js).
-const CMP_KIT_GIVEN = 'cmp_s3_kit'
+const CMP_KIT_GIVEN = 'cmp_s3_kit_first_ship'
 const CMP_KIT_ITEMS = [
     ['create:mechanical_press', 1], ['create:mechanical_mixer', 1], ['create:mechanical_saw', 1], ['create:hand_crank', 2],
-    ['createpropulsion:solid_burner', 1], ['offroad:tire', 4], ['aeronautics:propeller_bearing', 1],
-    ['minecraft:gunpowder', 16], ['createbigcannons:powder_charge', 8], ['minecraft:coal', 16], ['minecraft:bread', 16],
+    ['createpropulsion:solid_burner', 1], ['offroad:tire', 4], ['minecraft:gunpowder', 16], ['minecraft:bread', 16],
     ['minecraft:oak_boat', 1], ['cmpwar:protection_block', 2],
 ]
+// The first ship (2026-12-22): 221 blocks, flown in the lab with these parts. The player adds 78 planks, about 20 logs, and the second
+// Protection Block. Everything else is in one barrel with its slots in the order of building, so it takes one slot of the inventory and
+// stands next to the ship. A third thing in an entry is the item's data:
+//   - The plan is a Create schematic. Held in the main hand it shows where every block goes, once the player has put the picture down. The
+//     game reads it from schematics/First ship.nbt in the player's own game folder (pack/schematics/), so without that file there is no
+//     picture. A Schematicannon reads it from the server and finds nothing there.
+//   - The Hot Air Burner stands on 120. A new one stands on 500, and with that the ship shoots up at the first step of the throttle lever.
+//   - Engines and gun parts know their direction, bow to the north as the plan appears, so they go down right from wherever the player
+//     stands. By his look alone half of them went wrong in the lab (2026-12-22). Taken off and put down again they are ordinary parts.
+//   - The gun mount is turned so that the lever behind the gun fires and the one under the barrel puts it together, in the plan too:
+//     whoever fires stands behind the gun. From before the muzzle nobody reaches that lever (lab).
+// The iron pickaxe takes a wrong part off again: without one, engines, Solid Burners and gun parts break into nothing.
+const CMP_FIRST_SHIP = [
+    ['create:schematic', 1, {
+        'create:schematic_file': 'First ship.nbt', 'create:schematic_owner': 'CMP', 'create:schematic_deployed': false,
+        'create:schematic_anchor': [0, 0, 0], 'create:schematic_rotation': 'none', 'create:schematic_mirror': 'none', 'create:schematic_bounds': [7, 7, 11],
+    }],
+    ['minecraft:iron_pickaxe', 1], ['aeronautics:white_envelope', 64], ['aeronautics:white_envelope', 64],
+    ['aeronautics:adjustable_burner', 1, { 'minecraft:block_entity_data': { id: 'aeronautics:adjustable_burner', ScrollValue: 120 } }],
+    ['simulated:throttle_lever', 1], ['create:white_seat', 1], ['createpropulsion:solid_burner', 2],
+    ['createpropulsion:stirling_engine', 2, { 'minecraft:block_state': { facing: 'south' } }],
+    ['aeronautics:andesite_propeller', 2], ['minecraft:lever', 4], ['simulated:physics_assembler', 1], ['create:super_glue', 1], ['minecraft:coal', 64],
+    ['createbigcannons:fixed_cannon_mount', 1, { 'minecraft:block_state': { facing: 'up', rotation: 'north' } }],
+    ['createbigcannons:wrought_iron_cannon_end', 1, { 'minecraft:block_state': { facing: 'south' } }],
+    ['createbigcannons:wrought_iron_cannon_chamber', 2, { 'minecraft:block_state': { facing: 'north' } }],
+    ['createbigcannons:powder_charge', 8], ['createbigcannons:solid_shot', 4], ['createbigcannons:ram_rod', 1],
+]
 const CmpKitStack = Java.loadClass('net.minecraft.world.item.ItemStack')
+const CmpKitTagParser = Java.loadClass('net.minecraft.nbt.TagParser')
+
+// The barrel with the parts, read the way the game reads a saved item. The name and the grey line belong to the item only: once it
+// stands it is an ordinary barrel.
+function cmpKitShipBarrel(server) {
+    const data = {
+        id: 'minecraft:barrel', count: 1, components: {
+            'minecraft:item_name': JSON.stringify({ text: 'First Ship' }),
+            'minecraft:lore': [JSON.stringify({ text: 'Put it down where you want to build. The plan is inside.', color: 'gray', italic: false })],
+            'minecraft:container': CMP_FIRST_SHIP.map((part, slot) => ({ slot: slot, item: { id: part[0], count: part[1], components: part[2] || {} } })),
+        }
+    }
+    return CmpKitStack.parseOptional(server.registryAccess(), CmpKitTagParser.parseTag(JSON.stringify(data)))
+}
 
 // Room in the 36 main slots, where give() puts things, for all the stacks at once; whatever does not
 // fit would drop at the player's feet, which on a ship or a beach is the sea. Each stack
@@ -41,7 +81,13 @@ function cmpKitGive(player) {
         return false
     }
     if (!player.isAlive()) return false
-    const stacks = CMP_KIT_ITEMS.map(entry => Item.of(entry[0], entry[1]))
+    const barrel = cmpKitShipBarrel(player.getServer())
+    if (barrel.isEmpty()) { // a part an update renamed: the log has the game's own line about it, and nobody loses the kit
+        console.error('[kit] the barrel with the first ship could not be made')
+        player.tell(Text.red('Your starter kit is broken right now. Tell the staff, and type /kit later.'))
+        return false
+    }
+    const stacks = CMP_KIT_ITEMS.map(entry => Item.of(entry[0], entry[1])).concat([barrel])
     // A boat and a tire may not stack, so count what really goes into a slot of its own.
     const slots = stacks.reduce((sum, stack) => sum + Math.ceil(stack.getCount() / stack.getMaxStackSize()), 0)
     if (!cmpKitHasRoom(player, stacks)) {
@@ -52,6 +98,7 @@ function cmpKitGive(player) {
     stacks.forEach(stack => player.give(stack))
     player.tell(Text.gold('Your starter kit: ' + stacks.map(stack => stack.getCount() + ' ' + stack.getHoverName().getString()).join(', ')
         + '. One Protection Block is for your home, the other for your first ship.'))
+    player.tell(Text.yellow('The First Ship barrel holds the parts of a small airship with a gun. You only need about 20 logs. Put it down where you want to build, take the plan out and right-click the ground with it: then you see where every block goes.'))
     cmpQuestDone(player, 'kit') // the Quest Book's kit quest
     return true
 }

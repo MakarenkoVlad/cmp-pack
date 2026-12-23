@@ -17,6 +17,10 @@ file = "config/create-addictives.toml"
 hash = "1dbdcd5611465dedbe4a82f80ffc89916c1db28a51ee44c994d343bf3b7ba414"
 
 [[files]]
+file = "config/createpropulsion-common.toml"
+hash = "f5eb86a7a23b61c8628e616f4e474b2244212cf1dc2c29a5642fd2b584954a78"
+
+[[files]]
 file = "config/euphoria_patcher/settings.toml"
 hash = "67a67f36821cca5d9cb8d6e4b15cf64c189c8b6a722eb41a9c2b3c0f060ca950"
 
@@ -1675,7 +1679,7 @@ hash = "6926a88c6f82080a4e13bd24313df25e70986ca0491d9bac810d962333fa1535"
 
 [[files]]
 file = "kubejs/server_scripts/autocannon_ammo.js"
-hash = "ad35afeaf2b41e827c1ce4121081e58fde197e5b640b217be8b4acf4beb17b13"
+hash = "cb0308f8522a5ff5f7a3634c47c2d6df58eb6617ba206676c4d1f7eb8b112f0a"
 
 [[files]]
 file = "kubejs/server_scripts/belts.js"
@@ -1743,7 +1747,7 @@ hash = "32040919e89c5aeb7b0e1fd1984c4a78ca917cfd259c78429e519ace36c392bb"
 
 [[files]]
 file = "kubejs/server_scripts/radar_fire_arc.js"
-hash = "711b14c9c98ed24aec67bc72be5fee1e583afcf8d97407cf3a429f5a45a3286a"
+hash = "ab4d12d3abec6d8272f218e5277e4814a59ade6d9100d8fb7a76cc8538389a5d"
 
 [[files]]
 file = "kubejs/server_scripts/ragdoll_damage.js"
@@ -1755,7 +1759,7 @@ hash = "f9ce021b3d67c690f4d338b0844265d34ac5506cdb9166ef10947d1498f7571e"
 
 [[files]]
 file = "kubejs/server_scripts/s2_deposits.js"
-hash = "ac7555a23c8ccc0065728b0ab8102f49892f85f9aa48df4855c37393953a725a"
+hash = "d8f3fbff6b13f76faba18639b026e37a7ee920053e047fff441be76ae6109c38"
 
 [[files]]
 file = "kubejs/server_scripts/s2_drinks.js"
@@ -1763,7 +1767,7 @@ hash = "4487caa247a764fe6b87a04c61fd1c0c19c1600bc1f23a9aabfc8b3554135c0f"
 
 [[files]]
 file = "kubejs/server_scripts/s2_recipes.js"
-hash = "52589133cb4d40f53fb2dd90a8d7b29c2d94af6dfa2dbd52d05582706283d9d1"
+hash = "b0c784416c46795ba4ff6d89d1e9c26f70e7a5e239fd5861a32e5273c77b446b"
 
 [[files]]
 file = "kubejs/server_scripts/s2_ship_loot.js"
@@ -1787,11 +1791,11 @@ hash = "6957fdc9c360f233d6c7c263cebffcbc0b806c5e12ef57474919a6a604a40f49"
 
 [[files]]
 file = "kubejs/server_scripts/starter_kit.js"
-hash = "714ce963c6fc7ba6a5ebe2c968cc878921fcafb98c4de6e218f38aef14187102"
+hash = "78651d8b21f6bc741cce4ee078582432f49a6cdbe92101b9403f0ec49c85d328"
 
 [[files]]
 file = "kubejs/server_scripts/thruster_fuels.js"
-hash = "b4850e194160932f3f32eb17a3cbace629815fac8b2d9191f7306d60328906d2"
+hash = "aac48707933b8e3dafcec020e0ca93b9bf605d2552040198d901b543f4ff4db9"
 
 [[files]]
 file = "kubejs/server_scripts/toolgun.js"
@@ -2874,6 +2878,10 @@ metafile = true
 file = "resourcepacks/universal-bushy-leaves.pw.toml"
 hash = "30edef17ac2615dbbad050f5116b9e6f93d6adf1d06c2d10bfa66ba7aaaeeae9"
 metafile = true
+
+[[files]]
+file = "schematics/First ship.nbt"
+hash = "dc09cd5c0800068d1fa2bcd5938e06ac2ef53dfc64537954dfc7af9cb593bbd9"
 
 [[files]]
 file = "servers.dat"
