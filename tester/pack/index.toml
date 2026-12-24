@@ -1062,6 +1062,10 @@ file = "kubejs/data/cmp/physics_block_properties/no_fragile_coin_piles.json"
 hash = "88e0d70caa94393580a4790cbb9fcad6ada8b84cf6206b375879222f325f5a72"
 
 [[files]]
+file = "kubejs/data/cmp/structure/first_ship.nbt"
+hash = "6414e0d4395067da19f5ec9c039731a4a364ef4b71ecbc9091c7558331faf430"
+
+[[files]]
 file = "kubejs/data/cmp/tags/block/armor/ancient_debris.json"
 hash = "d3b530a604d6d7c3339d8f25890c875f2f9edc628229ab320e4c3b4e20e65cdb"
 
@@ -1767,7 +1771,7 @@ hash = "4487caa247a764fe6b87a04c61fd1c0c19c1600bc1f23a9aabfc8b3554135c0f"
 
 [[files]]
 file = "kubejs/server_scripts/s2_recipes.js"
-hash = "b0c784416c46795ba4ff6d89d1e9c26f70e7a5e239fd5861a32e5273c77b446b"
+hash = "76ff13985e6a9ed3d4792a2b4466f57207218c80605d926720c0f4fb919051d0"
 
 [[files]]
 file = "kubejs/server_scripts/s2_ship_loot.js"
@@ -1782,6 +1786,10 @@ file = "kubejs/server_scripts/season1.js"
 hash = "ad0d8d6ef5550e32c2e59b54f87b49441b89b90839875c8ee25fb35f7d5f4731"
 
 [[files]]
+file = "kubejs/server_scripts/ship_levers.js"
+hash = "6d767971ea8c384c8edbeb8e451a31bd4d0c09caf0f5651bcb9735f41e1dba11"
+
+[[files]]
 file = "kubejs/server_scripts/shop.js"
 hash = "d02bf3a31965fb67c93ca6521965be970dd90e4f7263359b663e648dfd9a7895"
 
@@ -1791,7 +1799,7 @@ hash = "6957fdc9c360f233d6c7c263cebffcbc0b806c5e12ef57474919a6a604a40f49"
 
 [[files]]
 file = "kubejs/server_scripts/starter_kit.js"
-hash = "78651d8b21f6bc741cce4ee078582432f49a6cdbe92101b9403f0ec49c85d328"
+hash = "f3b0704588e13e591a1254c9f690599a55af000f58eac78c7efdc482fd093771"
 
 [[files]]
 file = "kubejs/server_scripts/thruster_fuels.js"
@@ -2881,7 +2889,7 @@ metafile = true
 
 [[files]]
 file = "schematics/First ship.nbt"
-hash = "dc09cd5c0800068d1fa2bcd5938e06ac2ef53dfc64537954dfc7af9cb593bbd9"
+hash = "6414e0d4395067da19f5ec9c039731a4a364ef4b71ecbc9091c7558331faf430"
 
 [[files]]
 file = "servers.dat"

@@ -288,4 +288,7 @@ ServerEvents.tags('item', event => {
     event.add('c:hidden_from_recipe_viewers', CMP_S2_BANNED.concat(CMP_S3_DRILLS, CMP_S3_GONE))
     // Nothing makes these shells in Season 2 (same audit): 294 items that only fill the recipe viewers.
     event.add('c:hidden_from_recipe_viewers', /^cbcmoreshells:/)
+    // Thrusters only come from the wells, so they are cargo like the oil: when their carrier dies, or logs out in a fight, they fall on
+    // the ground (cmpwar's Cargo) and don't lie in a corpse that he alone can open for an hour.
+    event.add('cmpwar:drops_on_death', /^createpropulsion:(\w+_)?thruster$/)
 })
