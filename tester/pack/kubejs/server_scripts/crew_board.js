@@ -1,3 +1,5 @@
+// ignored: true
+// Off while the new land is only looked at (look_around.js, 2026-12-24): it belongs to the island map or to a player's first start. KubeJS skips the file.
 // The crew board: which crews want people, and who is in them. Of 26 Season 2 newcomers without a crew none was left after a
 // week, so a new player sees this first.
 //

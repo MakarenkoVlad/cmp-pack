@@ -1,3 +1,5 @@
+// ignored: true
+// Off while the new land is only looked at (look_around.js, 2026-12-24): it belongs to the island map or to a player's first start. KubeJS skips the file.
 // /job: one word for what a player does (Season 3). It stands in brackets behind their name in chat, in the Tab list and in
 // Discord, on the crew board (crew_board.js) and on their shops (market_board.js). It locks nothing, everybody can still craft
 // everything, and it can be changed at any time. With the first pick comes one small extra, once.

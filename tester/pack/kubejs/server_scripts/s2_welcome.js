@@ -1,3 +1,5 @@
+// ignored: true
+// Off while the new land is only looked at (look_around.js, 2026-12-24): it belongs to the island map or to a player's first start. KubeJS skips the file.
 // The first-join welcome and the Quest Book. In Season 2's beta 27 players joined, half played under an hour, and the chat was
 // full of questions nothing in the game answered.
 // The guide lives in the quest book (FTB Quests), as its first page, written by scripts/questbook.py with the rest of the

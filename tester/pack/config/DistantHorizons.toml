@@ -6,9 +6,13 @@
 _version = 5
 
 [server]
-	# Use DH's default LOD upload budget of 500 KB/s per player (0 removes the limit).
-	# Clients can request a lower limit if distant-terrain downloads delay gameplay on their connection.
-	playerBandwidthLimit = 500
+	# While the new land is only looked at (2026-12-24): no limit, so the far land comes in fast for one or two people on the
+	# test server. The season goes back to DH's default of 500 KB/s per player. Clients can request a lower limit if
+	# distant-terrain downloads delay gameplay on their connection.
+	playerBandwidthLimit = 0
+	# How many pieces of far land a player's game may ask for in a second (DH's defaults are 20 and 50).
+	generationRequestRateLimit = 50
+	syncOnLoadRateLimit = 100
 	# DH 3.3.2's client-side adaptive controller counts received bytes without normalizing elapsed
 	# time and increases its request by 50 KB/s at once. Use the fixed budget above.
 	enableAdaptiveTransferSpeed = false
@@ -38,7 +42,8 @@ _version = 5
 	# Distant Horizons settings. SSRD's airship slider (Physics Render Distance) only goes as high as this
 	# number, but airships stay visible as far as the server allows (gamerule ssrdMaxRenderDistance, 128)
 	# until a player moves that slider.
-	lodChunkRenderDistanceRadius = 32
+	# 256 again while the new land is only looked at (2026-12-24): its mountains are 1 to 4 km away, and with 32 nobody sees them.
+	lodChunkRenderDistanceRadius = 256
 	# Blends the normal chunks into the far terrain in one pass instead of the default two.
 	vanillaFadeMode = "SINGLE_PASS"
 

@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "ea071f9fddaa6b453d2475fb8bd908943b78ca9844b81b3ff7ead247b2c751a5"
+hash = "f90230870114ec7c14af4d8cc5ba0b1f47246f26649613cc9d15958513a6c3ea"
 
 [[files]]
 file = "config/asyncparticles/asyncparticles.json"
@@ -1703,7 +1703,7 @@ hash = "2ebdc50d2628d12e5f8cd3830bfaa3c6468cf65fd4283367c65d3df63a8f79cf"
 
 [[files]]
 file = "kubejs/server_scripts/crew_board.js"
-hash = "3733c4d235d2bdfd1f53aef9cad69f15ad24181e36afd8d8243a77f2fa6b3af8"
+hash = "50b0418c14b4e9bc4536bd4753be3b8ecb80221ff234babddd1d6da4e650addb"
 
 [[files]]
 file = "kubejs/server_scripts/dishes.js"
@@ -1731,7 +1731,11 @@ hash = "9fc551bb10da46bac355b54567f454bd84cd63ef8b13a7752f17641f76cc6c24"
 
 [[files]]
 file = "kubejs/server_scripts/jobs.js"
-hash = "3b6c7ff2f64bfe1cfad2dfc3134598f173376c19d00e2734182e90408f082460"
+hash = "d38f9a7d4a32df3f969514ccdc48c46ba8faaba2e0623467b66bc65b6687e3c0"
+
+[[files]]
+file = "kubejs/server_scripts/look_around.js"
+hash = "60c001a4cc9028ff2ad6585ce55c9165416ac87394bdaa2cd6018180f2019758"
 
 [[files]]
 file = "kubejs/server_scripts/lootr_protection.js"
@@ -1743,7 +1747,7 @@ hash = "ae87864552183b6116708e10a50295b70d8caf854ac4f627fb0a00445bcdc172"
 
 [[files]]
 file = "kubejs/server_scripts/market_board.js"
-hash = "6c38192d28d7a5b618818abd8e7cb95f567c63942477a8214be6f37585129998"
+hash = "6a5976535e9aaf31b63848bc1f5772c4489ffeb6dfc5e25abb8eca4233fe5119"
 
 [[files]]
 file = "kubejs/server_scripts/numismatics.js"
@@ -1763,7 +1767,7 @@ hash = "f9ce021b3d67c690f4d338b0844265d34ac5506cdb9166ef10947d1498f7571e"
 
 [[files]]
 file = "kubejs/server_scripts/s2_deposits.js"
-hash = "d8f3fbff6b13f76faba18639b026e37a7ee920053e047fff441be76ae6109c38"
+hash = "0b70ba8a9aa1f085594e17987dc8c7c93ef51be47af4ac7ccd9c06c78e52e4c9"
 
 [[files]]
 file = "kubejs/server_scripts/s2_drinks.js"
@@ -1775,11 +1779,11 @@ hash = "76ff13985e6a9ed3d4792a2b4466f57207218c80605d926720c0f4fb919051d0"
 
 [[files]]
 file = "kubejs/server_scripts/s2_ship_loot.js"
-hash = "fde3263ff49de2a4b2cfff4cee458977bedfc291b65b89b5fa5155f70f5f7cf6"
+hash = "267170d0b13ccc8184f0bebd069987c608dfb3bc4991706b4f37e91f4c87f900"
 
 [[files]]
 file = "kubejs/server_scripts/s2_welcome.js"
-hash = "d34f5dbaab479fd970ab8414f28f4fa118122aa0abcfab279821884accbd6203"
+hash = "8a9f85a55a9df51a341f71620139e325fff3b8211a6dceec0d81bcce77e2ac8d"
 
 [[files]]
 file = "kubejs/server_scripts/season1.js"
@@ -1799,7 +1803,7 @@ hash = "6957fdc9c360f233d6c7c263cebffcbc0b806c5e12ef57474919a6a604a40f49"
 
 [[files]]
 file = "kubejs/server_scripts/starter_kit.js"
-hash = "f3b0704588e13e591a1254c9f690599a55af000f58eac78c7efdc482fd093771"
+hash = "5921c8ffcee5a1086059ea4eaf5c3778b5051fce1221fad2b7e971ab7691435b"
 
 [[files]]
 file = "kubejs/server_scripts/thruster_fuels.js"

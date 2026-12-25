@@ -1,3 +1,5 @@
+// ignored: true
+// Off while the new land is only looked at (look_around.js, 2026-12-24): it belongs to the island map or to a player's first start. KubeJS skips the file.
 // /market: every player shop there is, at home, in the harbour and on ships, with what it sells, its price, whose it is and
 // where it stands.
 // Frigulus, 2026-11-11: "a cool small ui showing all vendors in city w their location, content, and price ... I type

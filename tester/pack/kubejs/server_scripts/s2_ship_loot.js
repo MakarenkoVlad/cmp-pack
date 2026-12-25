@@ -1,3 +1,5 @@
+// ignored: true
+// Off while the new land is only looked at (look_around.js, 2026-12-24): it belongs to the island map or to a player's first start. KubeJS skips the file.
 // Season 2 ships at sea (When Dungeons Arise: Seven Seas, placed by worldgen/s2/ships.py). Their own chests hold vanilla loot, diamonds
 // and all, so every roll here throws that away and gives working parts: a side reward for exploring that never beats a vein (Frigulus,
 // 2026-11-06: "more advanced tech, not as op as giving thrusters"). Further out the ships are bigger and have more treasure rooms.

@@ -1,3 +1,5 @@
+// ignored: true
+// Off while the new land is only looked at (look_around.js, 2026-12-24): it belongs to the island map or to a player's first start. KubeJS skips the file.
 // Veins and what their materials make (the blocks and items are the CMP Veins mod, cmpveins/).
 //
 // Season 3's veins are ore in the ground (worldgen/s3/veins.py), dug by hand or with the bore. Create: Rock & Stone stays installed because

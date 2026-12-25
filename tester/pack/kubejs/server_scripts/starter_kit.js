@@ -1,3 +1,5 @@
+// ignored: true
+// Off while the new land is only looked at (look_around.js, 2026-12-24): it belongs to the island map or to a player's first start. KubeJS skips the file.
 // The one kit of Season 3: the machines, the boat, the two protection blocks (one for the home, one for the first ship) and a barrel
 // with the parts of a first ship that flies and carries a gun. Every player gets it once, with the Quest Book at the first login (s2_welcome.js). With no room
 // then, nothing is given and /kit gives it later. That it was given is kept in the player's KubeJS persistent data, which is
