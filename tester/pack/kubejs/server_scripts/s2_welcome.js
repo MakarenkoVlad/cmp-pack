@@ -1,18 +1,17 @@
-// ignored: true
-// Off while the new land is only looked at (look_around.js, 2026-12-24): it belongs to the island map or to a player's first start. KubeJS skips the file.
 // The first-join welcome and the Quest Book. In Season 2's beta 27 players joined, half played under an hour, and the chat was
-// full of questions nothing in the game answered.
-// The guide lives in the quest book (FTB Quests), as its first page, written by scripts/questbook.py with the rest of the
-// book (Vlad, 2026-11-11: "they should open in questbook and guide should be in questbook too"). Players open the book
-// with FTB Quests' own item, the Quest Book: a right-click opens the quest window on the player's own game, with no
-// permission needed. So a player's first login gives them one, and one short line says what is in it. Open Parties and
-// Claims refuses most items used in a claim that isn't the player's, the harbour's included, with a "not allowed" line in
+// full of questions nothing in the game answered. Season 3 first answered them all at once, with a dozen lines of chat at the first login
+// (Vlad, 2026-12-24: "bc i just start and what...."). Now a new player reads one short line in the Station: the bar of next_step.js says
+// what is next, and the book is in the bag. A second one only when a crew looks for people (crew_board.js). The kit comes later, when
+// they first stand in a land (starter_kit.js).
+// The book is FTB Quests' own, written by scripts/questbook.py: three pages with pictures.
+// Players open it with FTB Quests' own item, the Quest Book: a right-click opens the quest window on the player's own game, with no
+// permission needed. So a player's first login gives them one. Open Parties and
+// Claims refuses most items used in a claim that isn't the player's, the Station's included, with a "not allowed" line in
 // chat; the book is on its itemUseProtectionExceptionList (pack/config/openpartiesandclaims-server.toml), since on the
 // server its use does nothing.
-// The book is given 5 seconds after the first login, so the line lands under the join messages, and then the starter kit
-// (starter_kit.js) and the crews that want people (crew_board.js). Whether a player has had the book is kept in their KubeJS
-// persistent data; the key is new with the season, so a player of Season 2 gets a book and a kit too.
-// /quests and /guide give a new book to a player who has none, and tell a player who has one to right-click it. FTB
+// The book is given 5 seconds after the first login, so the line lands under the join messages. Whether a player has had
+// it is kept in their KubeJS persistent data; the key is new with the season, so a player of Season 2 gets one too.
+// /quests and /guide open it too, item or not, and give a new book to a player who has none. FTB
 // Quests keeps the book through death by itself (drop_book_on_death, which data.snbt leaves off; it takes the book out of
 // the drops before the Corpse mod gathers them), so a lost book is one thrown away, put in a chest or burnt. Its own recipe is a
 // book and a stone block (#c:stones: stone, andesite, diorite, granite, deepslate, tuff).
@@ -33,18 +32,14 @@ function cmpQuestBooks(player) {
 }
 
 // Puts one Quest Book in a free main slot. False, and nothing given, when no slot is free: give() would drop it at the
-// player's feet, which on a ship or a beach is the sea.
+// player's feet, which on a ship is the way down.
 function cmpQuestBookGive(player) {
     return player.inventory.add(Item.of(CMP_QUEST_BOOK))
 }
 
 function cmpQuestBookWelcome(player) {
-    player.tell(Text.gold('Welcome to CMP Season 3.'))
-    if (cmpQuestBooks(player) > 0 || cmpQuestBookGive(player)) {
-        player.tell(Text.yellow('The guide and the quests are in your Quest Book. Hold it and right-click to open it. Lost it? /quests gives a new one.'))
-    } else {
-        player.tell(Text.red('Your inventory is full, so you got no Quest Book. It holds the guide and the quests: make room and type /quests.'))
-    }
+    const has = cmpQuestBooks(player) > 0 || cmpQuestBookGive(player)
+    player.tell(Text.gold('Welcome to CMP Season 3. The bar at the top shows your next step (/next hides it). ' + (has ? 'The map is in your Quest Book.' : 'Type /quests for the map.')))
 }
 
 // Every login of a player who has had no book sets up a call 5 seconds later. The call finds the player by id, so a
@@ -62,7 +57,6 @@ function cmpQuestBookLogin(server, player) {
             if (now.persistentData.getBoolean(CMP_QUEST_BOOK_GIVEN)) return
             now.persistentData.putBoolean(CMP_QUEST_BOOK_GIVEN, true)
             cmpQuestBookWelcome(now)
-            cmpKitGive(now)
             cmpCrewsHello(now)
         } catch (err) {
             console.error('[guide] could not give ' + name + ' a quest book: ' + err)
@@ -75,13 +69,13 @@ PlayerEvents.loggedIn(event => {
     cmpQuestCrewCheck(event.player)
 })
 
-// Quests that tick themselves when the player does the thing (Vlad, 2026-11-13: "completes after person types /money"): the
-// kit, a crew, and metal sold to the server.
+// Quests that tick themselves when the player does the thing (Vlad, 2026-11-13: "completes after person types /money"): the first
+// evening's steps (next_step.js), the kit, metal sold to the server, and what cmpQuestLooks() sees below.
 // Each is a hidden advancement, cmp:quest/<name>, with a criterion nothing in the game meets; scripts/questbook.py
 // writes it into the cmp_s2_sites datapack and gives the quest an advancement task that FTB Quests checks by itself
 // four times a second. So all a script does is grant the advancement: cmpQuestDone(player, name). It belongs to the
-// player, so it stays through crew changes, and FTB Quests ticks the quest for the crew the player is in once the
-// quests before it are done. The names are the done() tasks in questbook.py.
+// player, so it stays through crew changes, and FTB Quests ticks the quest for the whole crew the player is in.
+// The names are the tick() tasks in questbook.py.
 // Called from commands and click handlers that must keep working whatever happens here, so nothing is thrown.
 const $CmpQuestRL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const $CmpQuestFake = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer')
@@ -105,7 +99,7 @@ function cmpQuestDone(player, name) {
     }
 }
 
-// "Make a crew": a player who is in a party has done it. Checked when they join one (making a party joins it) and at
+// "A crew": a player who is in a party has done it. Checked when they join one (making a party joins it) and at
 // login, for crews older than this quest.
 function cmpQuestCrewCheck(player) {
     try {
@@ -118,6 +112,63 @@ function cmpQuestCrewCheck(player) {
     }
 }
 
+// What a look at a player tells about the quests further on in the book: a job, a tunnel round them, a train of their crew with oil on board.
+// Every ten seconds; a quest that is ticked already stays as it is.
+const $CmpQuestClaims = Java.loadClass('dev.cmp.cmpwar.ClaimService')
+const $CmpQuestRails = Java.loadClass('com.simibubi.create.Create')
+const $CmpQuestLevel = Java.loadClass('net.minecraft.world.level.Level')
+const $CmpQuestRegs = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
+function cmpQuestLooks(server) {
+    const oil = cmpQuestOilCrews(server)
+    server.getPlayerList().getPlayers().forEach(player => {
+        let id = player.getGameProfile().getId()
+        if (cmpJobOf(server, id) != null) cmpQuestDone(player, 'job')
+        if (cmpQuestInTunnel(player)) cmpQuestDone(player, 'tunnel')
+        if (oil[String($CmpQuestClaims.teamOf(server, id))]) cmpQuestDone(player, 'oil_train')
+    })
+}
+
+// The mountains have no caves, and only a bore digs their rock (worldgen/s3/land, cmpveins). So whoever is deep in them and has it close
+// overhead is in a tunnel. In the passes something else can be overhead: the wrecks.
+function cmpQuestInTunnel(player) {
+    const level = player.level
+    const at = $CmpNextPos.containing($CmpNextWorld.worldPosition(level, player.position()))
+    if (cmpNextLandAt(at.getX(), at.getZ()) != 'MOUNTAIN' || level.getHeight($CmpNextHeight.MOTION_BLOCKING, at.getX(), at.getZ()) < at.getY() + 10) return false
+    for (let up = 2; up <= 8; up++) {
+        let over = level.getBlockState(at.above(up))
+        if (!over.isAir()) return ['cmpveins:hard_rock', 'cmpveins:summit_rock'].indexOf(cmpNextBlockId(over)) >= 0
+    }
+    return false
+}
+
+// The crews that have a train with crude oil on board in one of the three lands: the oil lies in the middle, behind the mountains.
+function cmpQuestOilCrews(server) {
+    const crews = {}
+    $CmpQuestRails.RAILWAYS.trains.values().forEach(train => {
+        if (train.owner == null) return
+        train.carriages.forEach(carriage => {
+            let at = carriage.getPositionInDimension($CmpQuestLevel.OVERWORLD)
+            if (carriage.storage == null || !at.isPresent()) return
+            if (['ICE', 'CANYONS', 'JUNGLE'].indexOf(cmpNextLandAt(at.get().getX(), at.get().getZ())) < 0) return
+            let tanks = carriage.storage.getFluids()
+            for (let i = 0; i < tanks.getTanks(); i++) {
+                if (String($CmpQuestRegs.FLUID.getKey(tanks.getFluidInTank(i).getFluid())) == 'createdieselgenerators:crude_oil') crews[String($CmpQuestClaims.teamOf(server, train.owner))] = true
+            }
+        })
+    })
+    return crews
+}
+
+ServerEvents.tick(event => {
+    const server = event.getServer()
+    if (server.getTickCount() % 200 != 0) return
+    try {
+        cmpQuestLooks(server)
+    } catch (err) {
+        console.error('[quests] looks: ' + err)
+    }
+})
+
 // FTB Teams' own KubeJS event (FTB XMod Compat). Without it the login check above still ticks the quest.
 if (typeof FTBTeamsEvents !== 'undefined') {
     FTBTeamsEvents.playerJoinedParty(event => {
@@ -127,23 +178,19 @@ if (typeof FTBTeamsEvents !== 'undefined') {
     console.warn('[quests] no FTBTeamsEvents: the crew quest ticks at the next login instead of at once')
 }
 
-// /quests and /guide: a new Quest Book for a player who has none. Nothing opens the book from a command any more.
+// /quests and /guide open the book at its map with FTB Quests' own command, which anybody may use and which asks for no item (the links in
+// the chat run it too: jobs.js, next_step.js). Whoever has no Quest Book gets a new one with it, if there is room.
+// The book keeps the place where it was closed, and a link to a quest puts that quest in the middle: then half the map lies outside the
+// window. Only the way from one page to another centres a page (QuestScreen.selectChapter), so another page comes first, too short to see.
+const CMP_QUEST_BOOK_WAY = ['0E2BEC555FB029D1', '2E69C80588460265'] // First evening, The map
 function cmpQuestBookCommand(ctx, name) {
     const player = ctx.source.player
     if (!player) {
         ctx.source.sendFailure(Text.of('Only players can use /' + name + '.'))
         return 0
     }
-    if (cmpQuestBooks(player) > 0) {
-        player.tell(Text.yellow('Your Quest Book is in your inventory. Hold it and right-click to open it.'))
-        return 1
-    }
-    if (!player.isAlive()) return 0
-    if (!cmpQuestBookGive(player)) {
-        player.tell(Text.red('Your inventory is full. Make some room and try /' + name + ' again.'))
-        return 0
-    }
-    player.tell(Text.gold("Here's a new Quest Book. Hold it and right-click to open it."))
+    CMP_QUEST_BOOK_WAY.forEach(page => player.runCommandSilent('ftbquests open_book ' + page))
+    if (player.isAlive() && cmpQuestBooks(player) == 0 && cmpQuestBookGive(player)) player.tell(Text.gold('A new Quest Book is in your bag.'))
     return 1
 }
 

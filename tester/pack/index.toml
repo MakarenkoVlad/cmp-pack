@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "f90230870114ec7c14af4d8cc5ba0b1f47246f26649613cc9d15958513a6c3ea"
+hash = "9a235cabc57392b4d09408f1ba65779487c42e64885777c07960463a079e20af"
 
 [[files]]
 file = "config/asyncparticles/asyncparticles.json"
@@ -10,15 +10,19 @@ hash = "3b07346a33300bf763d6799fd7d1723eef7e112de7f1cdc74bdc4bd5abcd9613"
 
 [[files]]
 file = "config/cmpwar-common.toml"
-hash = "b7d0b12d7826e0224c71b97237aaebedeee41b13f106de92f2272cd2706d1250"
+hash = "7b47ddd3f86876079ea53ff1eb1907b578e3f5a76ffcf35868b843fd50e10ba7"
 
 [[files]]
 file = "config/create-addictives.toml"
 hash = "1dbdcd5611465dedbe4a82f80ffc89916c1db28a51ee44c994d343bf3b7ba414"
 
 [[files]]
+file = "config/create_dragons_plus-common.toml"
+hash = "26c218b20bf344e6f35f3b3fdaea89ae64648dac0b217d8b84a28a7119bd7f18"
+
+[[files]]
 file = "config/createpropulsion-common.toml"
-hash = "f5eb86a7a23b61c8628e616f4e474b2244212cf1dc2c29a5642fd2b584954a78"
+hash = "89f2ef85c96ccb6c555f4cd0fecf2c60a77aad96f53152d674649ec9cd32a25c"
 
 [[files]]
 file = "config/euphoria_patcher/settings.toml"
@@ -107,15 +111,15 @@ preserve = true
 
 [[files]]
 file = "config/lootr-common.toml"
-hash = "649661e8b4bed77101d54de9933e0b088d75202f9f4164a6c93c74ddeeff6bff"
+hash = "397827bacd9c12c8063003afa4aa9d8d7bb4225acf9197cb030d4980f93a47d5"
 
 [[files]]
 file = "config/nuit-interop.json"
-hash = "4a52c6ddd914d4243bf25f02e012edbe77e37bd9808fcac11e924ff91015e080"
+hash = "b62e7466c278cdf7e2e52bc76b7c3bc275f469b9fc0234061e07a56f5acb8cf7"
 
 [[files]]
 file = "config/openpartiesandclaims-server.toml"
-hash = "89dd5527fe7656a3eb5ec84a91671b9f69927d8623d1e594a287bc7c4146772d"
+hash = "8952186af420b5c1f108065fd47d341af8292eebc35b6afebe8ebddf775c2fe5"
 
 [[files]]
 file = "config/ragdoll_reactions-server.toml"
@@ -126,12 +130,16 @@ file = "config/sable_player_ragdoll-server.toml"
 hash = "9501a8e28fe5d295c7151ea2073357adf298dda572cad75c25cd943b4d764d26"
 
 [[files]]
+file = "config/shulkerboxtooltip.json5"
+hash = "88e1690ae2193b4f6a67be2327c5c24342dd403f7670bd7a5e807897b56dd49f"
+
+[[files]]
 file = "config/tacz-common.toml"
 hash = "94dac967fa1122991b30c5ae8f132268072b408b4d27f7ffb74a573b13b4b07d"
 
 [[files]]
 file = "defaultconfigs/openpartiesandclaims-default-player-config.toml"
-hash = "37cd2ceb945b4c407673e1f7c0221611fd46f853e9d7bc95d2150877f0b5ee6f"
+hash = "6b308ff6e228eb7a0809a57ec8e69a787935b4364c3b3494aae6caedc7b19620"
 
 [[files]]
 file = "kubejs/assets/addictives/models/item/cigar.json"
@@ -300,6 +308,126 @@ hash = "b7282b9baecc02132204d2db7c89f53452ab086416f2470d15acb406d731286a"
 [[files]]
 file = "kubejs/assets/addictives/shaders/program/weed.json"
 hash = "abd3beeef1efbd7b0a87b6227ad399feca57e74fa0599a25508b7ba738cc2f1a"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/item/airship_rib.png"
+hash = "294460043f288620df3d6ee77dab6c3cc14f7bb329f2482010b151db608796b7"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/item/barometer.png"
+hash = "7ae7b53cd8389a5e678c581dc8f2a8b8a8fee3e97f805312a3170915be5a0d3f"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/item/compressor.png"
+hash = "2209b68d423843101747fe5db1e0264e8b48872fd595a9166a994b53626e9e1c"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/item/detonator.png"
+hash = "f6ce60d92e85844060e6c9e6940095d676c57980cf55239727755d8064f32166"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/item/floating_stone.png"
+hash = "757bc5542a0fb0b13eeb6fdb625f9051dd1988f0c668ef562786017b5b95f1cd"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/item/gun_body.png"
+hash = "5e93914bce04ff550e71501dbb721f8d480f2f0fd5d1c1e395b0b03c30c4f7d3"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/item/heat_shield.png"
+hash = "c7b563d15065f77cbd6dfa2d418bf7bc0bb0fd3bd8de21193fe9ed7b7443351e"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/item/lens.png"
+hash = "296fb765c708bacffe4c246eef5b7f3e6ca556729dc0c6c80603fd01e22e0ddd"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/item/medicine.png"
+hash = "43a7ae873946c2d96a821a6db8fa6d8897163a6092dfa230bb764d9acd87863f"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/item/rocket_nozzle.png"
+hash = "f7dfd788c13570d5da6023bdf7e664ec7104aaf79aa06f45a9ae4c006a494867"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/item/shock_absorber.png"
+hash = "f4ae240782a7d2956697b78db75e4cca0f5b8cd8972a00d7c4217a5a6ab785a6"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/item/unfinished_thruster.png"
+hash = "b70a75bf150843bf67da10f77fddf88a69662c6cc38b4f9e03ba8167517172dc"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/evening.png"
+hash = "8b04234d462e33d23591af4f68ec55459458ca60dacd87ecc77fadd879cff6ba"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/evening.png.mcmeta"
+hash = "bdbbf7400771a8c80815e7e2496b7083b2ed6de642bfb36962e8576262f2df36"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/evening_way.png"
+hash = "5df16eb9a8c2472a296f71d6dd725cb44ef9baea46b1a3d306b6d096b494e2d9"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/evening_way.png.mcmeta"
+hash = "bdbbf7400771a8c80815e7e2496b7083b2ed6de642bfb36962e8576262f2df36"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/machine_bore.png"
+hash = "569be8b75394704503f8b7e4614b8ffd6f6d37307ab6e4c1c7434f584ba1342e"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/machine_bore.png.mcmeta"
+hash = "bdbbf7400771a8c80815e7e2496b7083b2ed6de642bfb36962e8576262f2df36"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/machine_gun.png"
+hash = "3ff685417044d84e734fe3f6ca516764ab58b873a5216a722773f60796e5a7a0"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/machine_gun.png.mcmeta"
+hash = "bdbbf7400771a8c80815e7e2496b7083b2ed6de642bfb36962e8576262f2df36"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/machine_plane.png"
+hash = "1e471961c7beae04731f690a6ef39fc2711a00c4cbb71b7a96d7114803286bf3"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/machine_plane.png.mcmeta"
+hash = "bdbbf7400771a8c80815e7e2496b7083b2ed6de642bfb36962e8576262f2df36"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/machine_ship.png"
+hash = "793f04c2b15fce91fe970c3770032ff4b80a55bd00aa213bce38bb12b207064b"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/machine_ship.png.mcmeta"
+hash = "bdbbf7400771a8c80815e7e2496b7083b2ed6de642bfb36962e8576262f2df36"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/machine_still.png"
+hash = "45f9c43e88a10677edd52751e3adc151840068ee7e7b47c4ba217da69e4d96fc"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/machine_still.png.mcmeta"
+hash = "bdbbf7400771a8c80815e7e2496b7083b2ed6de642bfb36962e8576262f2df36"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/machine_wagon.png"
+hash = "4c2fc45c64d4115c9d7e4b2669621ac7a2111636bc9566ba40e93a03e2352955"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/machine_wagon.png.mcmeta"
+hash = "bdbbf7400771a8c80815e7e2496b7083b2ed6de642bfb36962e8576262f2df36"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/map.png"
+hash = "2582dcde92e68919e41f638a53629eabcfd89557544315276599398dd86415c6"
+
+[[files]]
+file = "kubejs/assets/cmp/textures/questbook/map.png.mcmeta"
+hash = "bdbbf7400771a8c80815e7e2496b7083b2ed6de642bfb36962e8576262f2df36"
 
 [[files]]
 file = "kubejs/assets/cmpfixes/drugfx/looks/adderall.json"
@@ -878,28 +1006,100 @@ file = "kubejs/assets/cmpfixes/textures/particle/drugfx/wisp_b3.png"
 hash = "2cc53a88ab26fcfb4d10b9ba5956825f386e5cb78c909a1f291db2261ad1936d"
 
 [[files]]
+file = "kubejs/assets/ftbquests/ftb_quests_theme.txt"
+hash = "bdc712fd304315277ac7bace68b97028a3f6eb5f9b5a5d744b66048be6c975a9"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/en_us.json"
+hash = "d283398f817259feff9c4ad5ee8e95a7c629e6c71deaeffaa9590d9aa3f37abe"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/es_es.json"
+hash = "7ec0b10929f4dcb31be00715113176d13e4bb7256c1a5bc2a9c4e831bc4223eb"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/es_mx.json"
+hash = "7ec0b10929f4dcb31be00715113176d13e4bb7256c1a5bc2a9c4e831bc4223eb"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/fr_fr.json"
+hash = "7ec0b10929f4dcb31be00715113176d13e4bb7256c1a5bc2a9c4e831bc4223eb"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/id_id.json"
+hash = "7ec0b10929f4dcb31be00715113176d13e4bb7256c1a5bc2a9c4e831bc4223eb"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/ja_jp.json"
+hash = "7ec0b10929f4dcb31be00715113176d13e4bb7256c1a5bc2a9c4e831bc4223eb"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/ko_kr.json"
+hash = "7ec0b10929f4dcb31be00715113176d13e4bb7256c1a5bc2a9c4e831bc4223eb"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/pt_br.json"
+hash = "7ec0b10929f4dcb31be00715113176d13e4bb7256c1a5bc2a9c4e831bc4223eb"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/ru_ru.json"
+hash = "7ec0b10929f4dcb31be00715113176d13e4bb7256c1a5bc2a9c4e831bc4223eb"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/tr_tr.json"
+hash = "7ec0b10929f4dcb31be00715113176d13e4bb7256c1a5bc2a9c4e831bc4223eb"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/uk_ua.json"
+hash = "7ec0b10929f4dcb31be00715113176d13e4bb7256c1a5bc2a9c4e831bc4223eb"
+
+[[files]]
+file = "kubejs/assets/ftbteams/sidebar_buttons/my_team.json"
+hash = "39555b7e256c27710d7174d2f8e239645273d2b12427fc98d280bdc93ecfc8dc"
+
+[[files]]
 file = "kubejs/assets/minecraft/shaders/include/cmpfixes_drugfx.glsl"
 hash = "455b3def82697b6f3668ae3c22dc5cabdf30e1a3caf21dffb53fa6969c4d0e12"
 
 [[files]]
+file = "kubejs/assets/minecraft/textures/block/shulker_box.png"
+hash = "8b437b9ebc65b357712215c0c0148f97a3036ff18c0ba7fe31f20ac5a11f7e49"
+
+[[files]]
+file = "kubejs/assets/minecraft/textures/entity/shulker/shulker.png"
+hash = "46041c381af95babab0d217bae9a83a5ea5d4d2649aa5c77c1e576f67327b528"
+
+[[files]]
+file = "kubejs/assets/openpartiesandclaims/lang/en_us.json"
+hash = "73142cfb7c0c02bdc7e2952d34195a3e6bac338eddebda08344ef3076d6f5a52"
+
+[[files]]
+file = "kubejs/client_scripts/beginner_hints.js"
+hash = "378db8c9250b75ba17a51035d3be5ea5f7e60406a709761948e1b5b04eb467f2"
+
+[[files]]
 file = "kubejs/client_scripts/coin_tooltip.js"
-hash = "6f45dfe56765eb29b34a4dfddd21b70d046be99db1a16333f23db33574a70ae2"
+hash = "0d68b5175f607dd94d7066569da7960c2d371a75d8ec1bdc280e1e1ad2456d82"
 
 [[files]]
 file = "kubejs/client_scripts/controls.js"
-hash = "87da19794accfb665394ecb097f9c7f1e696f4e0d1516e66f4e58532e5bfe480"
+hash = "a7692aaf80077bd9d5af31901143ae39fb0fbc38f9896e11fb0145e8d3303882"
 
 [[files]]
 file = "kubejs/client_scripts/dish_tooltips.js"
-hash = "b60d3c98404cbd8df2c87186ddca3ac55b9a45987bb065c8d00c81816a2cbec2"
+hash = "0777c517826ce908468d76b3cecb388d21486a42995c66c982ad62902f1b7f3a"
 
 [[files]]
 file = "kubejs/client_scripts/graphics.js"
-hash = "76c316c20f25125377e2965acb281efcfae9a23058d3a9a7e6da03707f02a0a9"
+hash = "1bfbc548f4ec13c4391a8e0ba1069d3ce6b407ac7a9e34dc6a3351aa0428273b"
 
 [[files]]
 file = "kubejs/client_scripts/guns.js"
-hash = "a7ae310ece726b71d4477e2c97783aa958d4e68318022aa15cc5abcd908395ee"
+hash = "b03359416b8633f60ca35008b78ad37286c4443173b998eb9f916ca9dece5f97"
+
+[[files]]
+file = "kubejs/client_scripts/season_tooltips.js"
+hash = "011d28ef8c6bfc59860c3dd9c0f17c79d7109bbc930f274424eb8f66a447831f"
 
 [[files]]
 file = "kubejs/client_scripts/server_address.js"
@@ -908,6 +1108,14 @@ hash = "ed82de888eeb08b9fcbeaa55b09a712b75624ac6c07a6e2ddca26a6abb643c23"
 [[files]]
 file = "kubejs/client_scripts/shaders.js"
 hash = "372954e21ab2014025c38e6e4b9229a14a804c2117ba7c9538e0219d4a304df2"
+
+[[files]]
+file = "kubejs/client_scripts/wreck_parts.js"
+hash = "4a12038520e4ade4d6361ff6d1802ba9ec3f890b88307b8ec4771b8b39f33418"
+
+[[files]]
+file = "kubejs/client_scripts/wreck_words.js"
+hash = "49771c8f91cdd10c01bd7999dd1270f1e29ac327ee9daea472e969e6670c5200"
 
 [[files]]
 file = "kubejs/config/web_server.json"
@@ -1034,6 +1242,14 @@ file = "kubejs/data/cbc_at/recipe/cutting/twin_autocannon_barrel_cast_mould.json
 hash = "42f3dd8f314d3722a1b6cd02ada831cc338d8726be9f693035dea0bf8380a762"
 
 [[files]]
+file = "kubejs/data/cbcmoreshells/munition_properties/projectiles/he_bomb.json"
+hash = "110a47c644a153e52809556f327fa0296ca1512b7a68266a7aa9056891bc89da"
+
+[[files]]
+file = "kubejs/data/cbcmoreshells/munition_properties/projectiles/he_rocket.json"
+hash = "f93074fcbb9f4a0949d0bf931a593578cd1df69193318ea4ca53a205407c0479"
+
+[[files]]
 file = "kubejs/data/cmp/block_armor/tags/armor/ancient_debris.json"
 hash = "d527c8061a1bcbb8dfd20b2017b8986d2d01b9f7230d96af10c47bfb7245f407"
 
@@ -1054,6 +1270,30 @@ file = "kubejs/data/cmp/end_sea/overworld.json"
 hash = "ff93c45a71499d1f15d79a5ce3b348b4b40fb07d9bf6bbeef3ae4b7a0808252a"
 
 [[files]]
+file = "kubejs/data/cmp/loot_table/crates/canyons.json"
+hash = "0ac4a83c86bf728ccdb3d36b3888a22d059134ded2f14256691173ae9e7ab266"
+
+[[files]]
+file = "kubejs/data/cmp/loot_table/crates/ice.json"
+hash = "e2e3aea7340a1c274c19ac6687e05850e139e9958d275e270f48a6debe2d432a"
+
+[[files]]
+file = "kubejs/data/cmp/loot_table/crates/jungle.json"
+hash = "0600f94e5d834cd759866a404b5d0fdb1af5462c7b654f1ee103c5c78d38e9ae"
+
+[[files]]
+file = "kubejs/data/cmp/loot_table/crates/part/canyons.json"
+hash = "fac76444fb88165a883fbff128bc5babfad0cb5112cf7500111b5ef9a9218bca"
+
+[[files]]
+file = "kubejs/data/cmp/loot_table/crates/part/ice.json"
+hash = "4c4ec0e68cc81e25919ff902513661d7f4d7381eb5f8bbb37e04b754660c94ab"
+
+[[files]]
+file = "kubejs/data/cmp/loot_table/crates/part/jungle.json"
+hash = "32e446c0064ecde74201181d11c2fcf107919f0796d94a51bbed5ac696e50509"
+
+[[files]]
 file = "kubejs/data/cmp/physics_block_properties/no_fragile_blocks.json"
 hash = "1848b2e137932d9cfdd07168ddb89c57240f27944dae94978ebd939bffcffa58"
 
@@ -1062,8 +1302,32 @@ file = "kubejs/data/cmp/physics_block_properties/no_fragile_coin_piles.json"
 hash = "88e0d70caa94393580a4790cbb9fcad6ada8b84cf6206b375879222f325f5a72"
 
 [[files]]
+file = "kubejs/data/cmp/predicate/big_wreck.json"
+hash = "9992120cf113101fcafd8625b09d03ea363214f0527814e22529d35eeba48fe0"
+
+[[files]]
+file = "kubejs/data/cmp/structure/bore_cart.nbt"
+hash = "9f3c1bff9ceef700572ac42734a3f4935696e7d8adc115a2fe16a3a369e0f7e8"
+
+[[files]]
 file = "kubejs/data/cmp/structure/first_ship.nbt"
-hash = "6414e0d4395067da19f5ec9c039731a4a364ef4b71ecbc9091c7558331faf430"
+hash = "775f94c1c9347d41fc810c36ef1b418aec21245c3a9e2ca3785cc38301f7efd8"
+
+[[files]]
+file = "kubejs/data/cmp/structure/gun.nbt"
+hash = "f2fdf24c8f9fa9a229be847f42b1678bf7a6c3ddca08670f1036c318b6689c33"
+
+[[files]]
+file = "kubejs/data/cmp/structure/small_plane.nbt"
+hash = "82ef99ba98d3757e29ce5371b4558a6e4fb79dafea36c67c12d567e0df857925"
+
+[[files]]
+file = "kubejs/data/cmp/structure/still.nbt"
+hash = "81ce470e8af762721b0acbbc6b51cb8d3e3f22bc9fa75d2dcf9b74037569cbb5"
+
+[[files]]
+file = "kubejs/data/cmp/structure/tank_wagon.nbt"
+hash = "98e8acacc1ffcdf38472c87d2a9aa4e31ef1975ec7139a10f05a1661041d3260"
 
 [[files]]
 file = "kubejs/data/cmp/tags/block/armor/ancient_debris.json"
@@ -1080,6 +1344,26 @@ hash = "5ee6169fc2d48ca146f246b51e478c9c7c61a4ff68f0490da5d077b271943891"
 [[files]]
 file = "kubejs/data/cmp/tags/block/armor/obsidian.json"
 hash = "d31bea16e72bea39c412585aaa6ddec3a7457d03332ced342ce027265d1e30a5"
+
+[[files]]
+file = "kubejs/data/cmp_once/loot_table/crates/canyons.json"
+hash = "3bba613fef324ab7ae42cc6eda1fffb756d132daa54b5ac86afa1c97eef00444"
+
+[[files]]
+file = "kubejs/data/cmp_once/loot_table/crates/ice.json"
+hash = "ab83cf100843f80dd45e4e229a78f07205f3afe52720ee46bd6957035641cbf5"
+
+[[files]]
+file = "kubejs/data/cmp_once/loot_table/crates/jungle.json"
+hash = "cd6d53e9b2802620bb6fd387f9f8050154ad25ffd187912edf69afe7abca1c75"
+
+[[files]]
+file = "kubejs/data/computercraft/lua/rom/autorun/cmp.lua"
+hash = "01075535af9f4ce928693120f4c50edffde064293bd2498f04cc3ce355e417f2"
+
+[[files]]
+file = "kubejs/data/computercraft/lua/rom/help/cmp.txt"
+hash = "f28c119f93cbb95c8d8ed837dc95fe9926ff560fa22aab79c2c904700a3094a0"
 
 [[files]]
 file = "kubejs/data/copycats/block_armor/copycat_half_layer.json"
@@ -1104,10 +1388,6 @@ hash = "10a86b9d723b961b13dd2b6128398016f16475ec3faa010939393e4da24ebea7"
 [[files]]
 file = "kubejs/data/crabbersdelight/loot_table/gameplay/fishing_bait_loot/salmon.json"
 hash = "826d253904aa795e6adf321c1bbe16fecce094e942916828ed0a19c1c561f619"
-
-[[files]]
-file = "kubejs/data/create/loot_table/blocks/zinc_ore.json"
-hash = "d10b6ab7aa3f9b32be0f2b496d8ae76f6c34d5e81ae8e5b6faf09524dc8a1201"
 
 [[files]]
 file = "kubejs/data/create/recipe/milling/tuff.json"
@@ -1199,19 +1479,19 @@ hash = "c84b73e7f47b51e3f1729e9949c7161702a83eb4d2570f56b10758b23871f6be"
 
 [[files]]
 file = "kubejs/data/createimmersivetacz/recipe/ammo/pneumatic_pistol_casing_fill.json"
-hash = "e0a1e45cb888d6287652dfe4987b0bb5b55a77d15f132ba41d2cf4aaede7661b"
+hash = "8b09404be8d6de6bc1e350b72a3ab3304bf0e0b7a59698519b31f3fe3ab9ff7c"
 
 [[files]]
 file = "kubejs/data/createimmersivetacz/recipe/ammo/rimmed_blunt_ap_casing_fill.json"
-hash = "283b60faaa5d1beb5dee6de00e9987070050375fc1eab8f9522d3ba5fddbde25"
+hash = "6336e61aaae94d66e7048de9a16fd1fb27e5fb9c93face64c6d8edb4c7ece733"
 
 [[files]]
 file = "kubejs/data/createimmersivetacz/recipe/ammo/slap_casing_fill.json"
-hash = "a1e0eb2893d7af7a966147abdc78a792a020f6378c5ba274442ad7c27a621980"
+hash = "c2a97b4e777ab52746a7ed4f177c78f3ae31513e0607521ab745a934d91d0ab7"
 
 [[files]]
 file = "kubejs/data/createimmersivetacz/recipe/ammo/twelve_gauge_shell_fill.json"
-hash = "d8556e24b2879260c51256fc9f8512c001a8885ba5b1ca01fdd418eaceb9fdc3"
+hash = "082ac02bfd2d798ade3fe72269e5726ecc5d8f6a259bca894b2186db8dec1f89"
 
 [[files]]
 file = "kubejs/data/createimmersivetacz/recipe/primer.json"
@@ -1220,6 +1500,10 @@ hash = "21fd7fa0836d3bafc5d87d9629360e3cdb1d3ed606bc3d5ed88159e5b9b4e828"
 [[files]]
 file = "kubejs/data/createimmersivetacz/recipe/primer_from_nitropowder.json"
 hash = "dbb2512b277212b962355adc7486d9f560e33274c96606ffc5deac070fbc20f6"
+
+[[files]]
+file = "kubejs/data/farmersdelight/tags/block/heat_sources.json"
+hash = "f535ec7148fb74055da0770d01e216efe0d27cff6b126c4b91ff0cd8d8a0f4db"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_tavern/datamap/drink_effect/bloody_mary.json"
@@ -1423,7 +1707,7 @@ hash = "1d16ebdd14c80d58b262001500e39c834aad6a5d0ccab4b4412af20d24d1b0f8"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_tavern/recipe/barrel/sunset_glow.json"
-hash = "f3c3d785e6ae975014f6577349eda3255967408fd481711fd99b805083e46a0f"
+hash = "00ee0b102d786f387c33ee7145e09d21bba984174c880d0433290cc377dd1f9a"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_tavern/recipe/barrel/sweet_berry_wine.json"
@@ -1591,7 +1875,7 @@ hash = "0e59cea7429fe3d035e8fef81bf34d2dc7f8301b1853a69253579c0a296df2b4"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/recipe/barrel/cool_tea.json"
-hash = "0f166ac134cd90551e934e755ac1b380e91fb35c15356c7e7b2cfa004c9239de"
+hash = "fd37028e404df55aac204c3f9c44dff6eb3e7bd5e7298075367c0f1a199b2708"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/recipe/barrel/dassai.json"
@@ -1603,7 +1887,7 @@ hash = "eb3fb2117100b0196dbd690ae435860756b37d25ae00b78a3268d2cff7073232"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/recipe/barrel/ice_tea.json"
-hash = "ce587d38b43bebc2ec6b9f6ddb9e1fcc2cdc4b32aeadfa68cb9fcbbaa94a2fab"
+hash = "7fca749b369786b0a70041b94b367caa21676c6fb67521993a8c3ccf5995cf63"
 
 [[files]]
 file = "kubejs/data/kaleidoscope_world_liquor/recipe/barrel/jack_daniel.json"
@@ -1654,40 +1938,60 @@ file = "kubejs/data/kaleidoscope_world_liquor/recipe/barrel/strongbow.json"
 hash = "6f5415f2c302842c4cad7cd66eb8f029a541f507641a97dd601553ea74fd2aba"
 
 [[files]]
-file = "kubejs/data/minecraft/loot_table/blocks/copper_ore.json"
-hash = "d18b9f825f46607634c706f3dcec3b0c11e5824ba886f5041dc1168396c21740"
+file = "kubejs/data/lootr/advancement/100loot.json"
+hash = "23b97053c3c06e531b203c68d3d3931542a7e7587f1159314b328f30abb207d5"
 
 [[files]]
-file = "kubejs/data/minecraft/loot_table/blocks/gold_ore.json"
-hash = "50880212ef92c251ebbed61423f8a4915c8e6f78bce73c117775a6a906f9f2de"
+file = "kubejs/data/lootr/advancement/10loot.json"
+hash = "23b97053c3c06e531b203c68d3d3931542a7e7587f1159314b328f30abb207d5"
 
 [[files]]
-file = "kubejs/data/minecraft/loot_table/blocks/iron_ore.json"
-hash = "01468d546ed39c16dc299623a4ebb4d48d82b2149c43a3bc6adb96a5311df87e"
+file = "kubejs/data/lootr/advancement/1barrel.json"
+hash = "23b97053c3c06e531b203c68d3d3931542a7e7587f1159314b328f30abb207d5"
 
 [[files]]
-file = "kubejs/data/minecraft/loot_table/blocks/nether_quartz_ore.json"
-hash = "0b0af00904edc7ae7a1e57bea1e2e90dce5ebec4b33764e589576736fa2b50dc"
+file = "kubejs/data/lootr/advancement/25loot.json"
+hash = "23b97053c3c06e531b203c68d3d3931542a7e7587f1159314b328f30abb207d5"
 
 [[files]]
-file = "kubejs/data/minecraft/loot_table/blocks/redstone_ore.json"
-hash = "2360bdb67314484eb0e4a4d72e3b273a811eeac2b6fa917e1f4d7a2d63c20f95"
+file = "kubejs/data/lootr/advancement/50loot.json"
+hash = "23b97053c3c06e531b203c68d3d3931542a7e7587f1159314b328f30abb207d5"
+
+[[files]]
+file = "kubejs/data/lootr/advancement/root.json"
+hash = "23b97053c3c06e531b203c68d3d3931542a7e7587f1159314b328f30abb207d5"
+
+[[files]]
+file = "kubejs/data/sable/floating_materials/end_stone.json"
+hash = "9a74140ae318c30366612797cf660ceb8df9cbe650cb433e4768984d9618d996"
+
+[[files]]
+file = "kubejs/data/tacz/data/guns/db_short_data.json"
+hash = "dc2faf983e3876dcafe0864fe46bc5ba4bc0c0da382b674f6c6817437c626a82"
+
+[[files]]
+file = "kubejs/data/tacz/data/guns/kar98_data.json"
+hash = "3c5b4be37167385cc9d895d9c628d80fabd1f94b11f4faa5148111eb15207c4b"
+
+[[files]]
+file = "kubejs/data/tacz/data/guns/m1911_data.json"
+hash = "a41023710f28d43dcb74a828b33a2004f4ea234093d760c1dd2b4c16f95aad40"
 
 [[files]]
 file = "kubejs/server_scripts/artillery_mechanisms.js"
-hash = "c049070ef7fb04a75507ea82fa284b4b73d2857674d02111513826d708c97394"
+hash = "8bc591c3567e0263f18fc986b593f8af63eb29b6ca45ebd2de9a10f6c9c66e80"
 
 [[files]]
 file = "kubejs/server_scripts/artillery_parts.js"
-hash = "6926a88c6f82080a4e13bd24313df25e70986ca0491d9bac810d962333fa1535"
+hash = "7facbc8044f54fe6538d41652f419c8c31054d31b9035a8c5d0019240fd28ad1"
 
 [[files]]
 file = "kubejs/server_scripts/autocannon_ammo.js"
-hash = "cb0308f8522a5ff5f7a3634c47c2d6df58eb6617ba206676c4d1f7eb8b112f0a"
+hash = "15cbb092a1d9f7e89174782e58bfd49002aaa6c561fe305c629fe4dee54734b6"
 
 [[files]]
 file = "kubejs/server_scripts/belts.js"
-hash = "6974dd57c1c37a2c23811c015866a940b618a91a07226eab8bc4825b9549b5d0"
+hash = "1b68de384170cab55d39de4ffac0ea503ac7f7eb2b663b40f757b2a4fec54fcc"
 
 [[files]]
 file = "kubejs/server_scripts/computercraft.js"
@@ -1699,19 +2003,19 @@ hash = "e4a60401c68ef87fe05f900604a0d4c12937de1e4d1ee8578a51b2225bbae5a3"
 
 [[files]]
 file = "kubejs/server_scripts/create_encased.js"
-hash = "2ebdc50d2628d12e5f8cd3830bfaa3c6468cf65fd4283367c65d3df63a8f79cf"
+hash = "593263f2098d8b5880122c6affdce7c277de0f3f51aaf4ad37982166ca1cb1b3"
 
 [[files]]
 file = "kubejs/server_scripts/crew_board.js"
-hash = "50b0418c14b4e9bc4536bd4753be3b8ecb80221ff234babddd1d6da4e650addb"
+hash = "67eab71a28bf87bc920bb6d2c39302782a61fa0d208a3dba38d5c42a254e1556"
 
 [[files]]
 file = "kubejs/server_scripts/dishes.js"
-hash = "cd6a8f6ee4cfac169f57cf8cc292712e3bc6cb32ca868281d9620e2bff457210"
+hash = "05e4b273b4598126acb79d876988fed4d9b40bc2cc53976e48dad8ad86b83a4a"
 
 [[files]]
 file = "kubejs/server_scripts/dupe_guards.js"
-hash = "1a037af0c88e94f07bcc6dc9b598b9e48e379b59d39b921ec88b06b463861200"
+hash = "37050c3844562316794b2d2152c5e594144e876a90b20145ab7b562fb08a0f10"
 
 [[files]]
 file = "kubejs/server_scripts/end_crystals.js"
@@ -1719,11 +2023,11 @@ hash = "7f6a51b08b4da18a8776f6e7ed606ee0c25b36f3a4b14b91ec25713d509e6934"
 
 [[files]]
 file = "kubejs/server_scripts/fluid_logistics.js"
-hash = "8470f8b1ff806da8e8f742da3bfbb3eaefe11ea3a510f35593d433d1d15fb276"
+hash = "20fd4e65720d1f64c5fbb903a3b070797c3d3061b4af04ee18e3c1d2f1560d3f"
 
 [[files]]
 file = "kubejs/server_scripts/guns.js"
-hash = "503876a914c2d95f1b4e95c4b8b806fa460aa655ecfae808ce0fd27bfde3f2be"
+hash = "278cb92e85140df39ab77bd92e10450dcd9ba2e6f2ab3486d6d53c5b792de59f"
 
 [[files]]
 file = "kubejs/server_scripts/honey_welder.js"
@@ -1731,11 +2035,11 @@ hash = "9fc551bb10da46bac355b54567f454bd84cd63ef8b13a7752f17641f76cc6c24"
 
 [[files]]
 file = "kubejs/server_scripts/jobs.js"
-hash = "d38f9a7d4a32df3f969514ccdc48c46ba8faaba2e0623467b66bc65b6687e3c0"
+hash = "acf1ffa7d2eaac834c521bc6dbaae3149ed6b6514b7be2778fd08e13979f71ff"
 
 [[files]]
 file = "kubejs/server_scripts/look_around.js"
-hash = "60c001a4cc9028ff2ad6585ce55c9165416ac87394bdaa2cd6018180f2019758"
+hash = "696dca46a034adc764294f4428a8a7225e91ebacc8b0894489593f4ee4055c27"
 
 [[files]]
 file = "kubejs/server_scripts/lootr_protection.js"
@@ -1743,19 +2047,27 @@ hash = "7953e2d2527ebdb4b39ea3c8ddecb0e3ca66f334cce0262635061ae251af875b"
 
 [[files]]
 file = "kubejs/server_scripts/market.js"
-hash = "ae87864552183b6116708e10a50295b70d8caf854ac4f627fb0a00445bcdc172"
+hash = "45cdf3b637d8685f4b9b8a47483c1bb30a554350486afe54e45c281dcf875d05"
 
 [[files]]
 file = "kubejs/server_scripts/market_board.js"
-hash = "6a5976535e9aaf31b63848bc1f5772c4489ffeb6dfc5e25abb8eca4233fe5119"
+hash = "9bca186a13b2b9583eb91e5c0d58d4dcbb60e957d719b1bdf05e3511d95d5b6d"
+
+[[files]]
+file = "kubejs/server_scripts/next_step.js"
+hash = "b78d9bb8553db22fe0f3fd3d96870353df7857ba14d65aad52775c77a806707e"
 
 [[files]]
 file = "kubejs/server_scripts/numismatics.js"
-hash = "32040919e89c5aeb7b0e1fd1984c4a78ca917cfd259c78429e519ace36c392bb"
+hash = "7bda736310b86d02b0d048270f684fbb95b7e0274b3edf884f68a12e38443f44"
+
+[[files]]
+file = "kubejs/server_scripts/plans.js"
+hash = "3c885ae17fb70ff11b9dbe93079f169852483040083d68a2d12bd6ba59033934"
 
 [[files]]
 file = "kubejs/server_scripts/radar_fire_arc.js"
-hash = "ab4d12d3abec6d8272f218e5277e4814a59ade6d9100d8fb7a76cc8538389a5d"
+hash = "8aa0154b57fe1412c634f5b4f37e6da750db6b85d6185ea0082d43e6d523221f"
 
 [[files]]
 file = "kubejs/server_scripts/ragdoll_damage.js"
@@ -1763,11 +2075,11 @@ hash = "f9649030b5351b143b5c12a873643106859c522acd6f4845b85c55f068dc6f5d"
 
 [[files]]
 file = "kubejs/server_scripts/ragdoll_knockdowns.js"
-hash = "f9ce021b3d67c690f4d338b0844265d34ac5506cdb9166ef10947d1498f7571e"
+hash = "66ae2140a25b56b312cb85222c4cd56d2f33718c906bcb9d97eeb611cac57909"
 
 [[files]]
 file = "kubejs/server_scripts/s2_deposits.js"
-hash = "0b70ba8a9aa1f085594e17987dc8c7c93ef51be47af4ac7ccd9c06c78e52e4c9"
+hash = "c244f37b617cce7ed425563f1648ff3597c26cbb0138b1bc497ee10a141acb7b"
 
 [[files]]
 file = "kubejs/server_scripts/s2_drinks.js"
@@ -1775,27 +2087,31 @@ hash = "4487caa247a764fe6b87a04c61fd1c0c19c1600bc1f23a9aabfc8b3554135c0f"
 
 [[files]]
 file = "kubejs/server_scripts/s2_recipes.js"
-hash = "76ff13985e6a9ed3d4792a2b4466f57207218c80605d926720c0f4fb919051d0"
-
-[[files]]
-file = "kubejs/server_scripts/s2_ship_loot.js"
-hash = "267170d0b13ccc8184f0bebd069987c608dfb3bc4991706b4f37e91f4c87f900"
+hash = "cb4361d470eb53f894c611534cedd3d463261712a67dd19ab1154df4f85b4abf"
 
 [[files]]
 file = "kubejs/server_scripts/s2_welcome.js"
-hash = "8a9f85a55a9df51a341f71620139e325fff3b8211a6dceec0d81bcce77e2ac8d"
+hash = "32f214d0bfa926528abf333328794d1c7b5ed47252000e6eee1f7ebf8a2f0908"
 
 [[files]]
-file = "kubejs/server_scripts/season1.js"
-hash = "ad0d8d6ef5550e32c2e59b54f87b49441b89b90839875c8ee25fb35f7d5f4731"
+file = "kubejs/server_scripts/s3_first_pieces.js"
+hash = "0820bfceca8ff81bc4510243e2013b5d3cefe3178ea1d7fc8b2ebfdea56b6d42"
+
+[[files]]
+file = "kubejs/server_scripts/s3_not_here.js"
+hash = "223538bf8ff41f2f1a4ed150cb01a64854737dee7565b008ee0f19c200395310"
 
 [[files]]
 file = "kubejs/server_scripts/ship_levers.js"
-hash = "6d767971ea8c384c8edbeb8e451a31bd4d0c09caf0f5651bcb9735f41e1dba11"
+hash = "07417f0f1587265432deaad1c476042fd1de1a4160eeb3c1ad3aa5cefc84d33e"
+
+[[files]]
+file = "kubejs/server_scripts/ship_where.js"
+hash = "03c55a5999c06107c935d305db109677d2edb11ad10ab72eb7cfc86df57fbecc"
 
 [[files]]
 file = "kubejs/server_scripts/shop.js"
-hash = "d02bf3a31965fb67c93ca6521965be970dd90e4f7263359b663e648dfd9a7895"
+hash = "354132692f0f00dd444489e24dd23dc58300ea2c47b9019b1b66a7a5bc7aae5d"
 
 [[files]]
 file = "kubejs/server_scripts/smithing_templates.js"
@@ -1803,15 +2119,23 @@ hash = "6957fdc9c360f233d6c7c263cebffcbc0b806c5e12ef57474919a6a604a40f49"
 
 [[files]]
 file = "kubejs/server_scripts/starter_kit.js"
-hash = "5921c8ffcee5a1086059ea4eaf5c3778b5051fce1221fad2b7e971ab7691435b"
+hash = "dc56c95da7729c78b96b6b598a2ab372f277bf082737097d55d9e8afc5b8205b"
 
 [[files]]
 file = "kubejs/server_scripts/thruster_fuels.js"
-hash = "aac48707933b8e3dafcec020e0ca93b9bf605d2552040198d901b543f4ff4db9"
+hash = "f7028117cfae26e6a2e27594c9087afd4b317078f64a13d297183ada2e5b9f34"
 
 [[files]]
 file = "kubejs/server_scripts/toolgun.js"
 hash = "868b48e7f383b12dace04234f89fd22c4ebcf5d5608f2dea2b8be62bb99c17e1"
+
+[[files]]
+file = "kubejs/server_scripts/world_rules.js"
+hash = "4b7aae364d9963757adc1ae90dc8f6b33b572348aaf086faa53dec4d20d6ad54"
+
+[[files]]
+file = "kubejs/server_scripts/wreck_parts.js"
+hash = "50f9f6a4532666b9560abf992894ae8fb5b5df95fff7085f5cc336906b013c06"
 
 [[files]]
 file = "kubejs/server_scripts/wrench_pickup.js"
@@ -1822,8 +2146,8 @@ file = "kubejs/startup_scripts/artillery_mechanisms.js"
 hash = "e0492739cf441e7756498daf472ac8e82ec46d57ae23a649a94e2f2cad33f482"
 
 [[files]]
-file = "kubejs/startup_scripts/s3_ores.js"
-hash = "0d9fca3c75da29d66c0a6caf7eb7df0279af777ed29a27d9eb927eada7e3486f"
+file = "kubejs/startup_scripts/wreck_parts.js"
+hash = "ba5aac130220bda31df9fc69d65d838d1bcc1cda5c977a6d18843a34879cf1ee"
 
 [[files]]
 file = "mods/3dskinlayers.pw.toml"
@@ -1991,36 +2315,36 @@ file = "mods/cmpball-0.2.0.jar"
 hash = "45e9b2d9f6360587f432effc60d457b3b181e3139996c92baaec27936413bb1e"
 
 [[files]]
-file = "mods/cmpcity-0.2.0.jar"
-hash = "96e045a40a0538147c248271f7ce18099623398cced7eba1baf25a9754df5a50"
+file = "mods/cmpcity-0.2.1.jar"
+hash = "ef531480b9d4016c630c338c8bbfae5e0670b6ca6ff32b649aaa4e953dcc0343"
 
 [[files]]
-file = "mods/cmpfixes-0.58.0.jar"
-hash = "e39d7cec97d1307b68ea394a6c54e6ec95fbaabafae27fe7f5bd0fcd3595f7d7"
+file = "mods/cmpfixes-0.65.0.jar"
+hash = "d08e234cb672d19f163977c58d79a322243bc642a9705b3b31c8dfdb6cd0e5d2"
 
 [[files]]
 file = "mods/cmpguard-0.2.0.jar"
 hash = "7244e29ac8332b645ae3eb5f1b6560d30473e1a7da0ab6285dd4b38a9ec7dad0"
 
 [[files]]
-file = "mods/cmprubber-0.1.3.jar"
-hash = "833585a6ad5e94c224a64236b3eff312cb6f72795693a4c363e9b2cbd9a9082c"
+file = "mods/cmprubber-0.1.4.jar"
+hash = "967abb0652594b2f08aeec64e92dc1d6b283dad94fae9c67ece71fdf2286e489"
 
 [[files]]
-file = "mods/cmpshop-0.6.0.jar"
-hash = "b848d7a1aa287c6d0ca27d1a2cc30f7554b5682dfc0a05254dd2ba75443ba6bf"
+file = "mods/cmpshop-0.7.2.jar"
+hash = "36a5c8fc64b440ea324e114ee719daf763b871834255a1efec0b9756c97dd534"
 
 [[files]]
 file = "mods/cmptab-0.2.1.jar"
 hash = "1ac6650ff5db2bc377955f7087c16b0844938222ace267c2fc0cb0d03293748d"
 
 [[files]]
-file = "mods/cmpveins-0.3.0.jar"
-hash = "91b690eae69517f77b9d0c46480511d2b09f8cebe316cae17282cf740055af81"
+file = "mods/cmpveins-0.4.1.jar"
+hash = "1496d914ae55f1316bd8f7b884307e94764a9fd56bca466c11157679d6e263ad"
 
 [[files]]
-file = "mods/cmpwar-0.33.0.jar"
-hash = "4b8d25b6f6b8b7ea8c544fe15dbe3095668c6e427b15d4c9cb805efdb3f19d60"
+file = "mods/cmpwar-0.36.1.jar"
+hash = "8878de9e1162e68a114fe68caf10dd4c9bd68b26d817013792268babcc6ca815"
 
 [[files]]
 file = "mods/collective.pw.toml"
@@ -2892,8 +3216,28 @@ hash = "30edef17ac2615dbbad050f5116b9e6f93d6adf1d06c2d10bfa66ba7aaaeeae9"
 metafile = true
 
 [[files]]
+file = "schematics/Bore cart.nbt"
+hash = "9f3c1bff9ceef700572ac42734a3f4935696e7d8adc115a2fe16a3a369e0f7e8"
+
+[[files]]
 file = "schematics/First ship.nbt"
-hash = "6414e0d4395067da19f5ec9c039731a4a364ef4b71ecbc9091c7558331faf430"
+hash = "775f94c1c9347d41fc810c36ef1b418aec21245c3a9e2ca3785cc38301f7efd8"
+
+[[files]]
+file = "schematics/Gun.nbt"
+hash = "f2fdf24c8f9fa9a229be847f42b1678bf7a6c3ddca08670f1036c318b6689c33"
+
+[[files]]
+file = "schematics/Small plane.nbt"
+hash = "82ef99ba98d3757e29ce5371b4558a6e4fb79dafea36c67c12d567e0df857925"
+
+[[files]]
+file = "schematics/Still.nbt"
+hash = "81ce470e8af762721b0acbbc6b51cb8d3e3f22bc9fa75d2dcf9b74037569cbb5"
+
+[[files]]
+file = "schematics/Tank wagon.nbt"
+hash = "98e8acacc1ffcdf38472c87d2a9aa4e31ef1975ec7139a10f05a1661041d3260"
 
 [[files]]
 file = "servers.dat"

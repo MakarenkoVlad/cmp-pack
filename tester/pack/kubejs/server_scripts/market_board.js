@@ -1,13 +1,11 @@
-// ignored: true
-// Off while the new land is only looked at (look_around.js, 2026-12-24): it belongs to the island map or to a player's first start. KubeJS skips the file.
-// /market: every player shop there is, at home, in the harbour and on ships, with what it sells, its price, whose it is and
-// where it stands.
+// /market: every player shop there is, at home and on ships, with what it sells, its price, whose it is and where it stands.
 // Frigulus, 2026-11-11: "a cool small ui showing all vendors in city w their location, content, and price ... I type
 // /market, I can browse and type diamonds". Vlad: "okay then we do this", vendors read from Create's own shops, on a
 // screen of its own.
 //
 //   /market              the screen (cmpshop's MarketScreen), or the first shops in chat for a game without it
 //   /market <words>      the same, already searched
+//   /market buying       the shops that give coins for something
 //
 // A shop is Create's own: a Table Cloth turned into a shop with a Shopping List and a price tag, tied to a Stock
 // Ticker. Numismatics vendors stay off (numismatics.js: they can make coins from nothing). Nothing is traded here and
@@ -97,6 +95,21 @@ function cmpBoardItemId(stack) {
     return String(stack.getItem().builtInRegistryHolder().key().location())
 }
 
+// A gun, its rounds and its sights are one item each, and what each is called stands in files that only players load: the server says
+// "item.tacz.modern_kinetic_gun". The ones of the wrecks are called what players read (client_scripts/wreck_parts.js), Create Armorer's
+// rounds what its pack says, the rest goes by its id, "Shotgun Pump Bearing".
+const CMP_BOARD_GUNS = {
+    m1911: 'Old Pistol', db_short: 'Old Shotgun', kar98: 'Old Rifle', '45acp': 'Pistol Rounds', '12g': 'Shotgun Rounds', '792x57': 'Rifle Rounds',
+    slap: 'SLAP Ammo', rbapb: 'Rimmed Blunt AP Ammo', gernade: 'Pneumatic Grenade', '40mmhe': '40mm HE',
+}
+function cmpBoardName(stack) {
+    const name = String(stack.getHoverName().getString())
+    const data = name.indexOf('item.tacz.') == 0 ? stack.get(CmpGunsDataComponents.CUSTOM_DATA) : null // guns.js
+    if (data == null) return name
+    const id = ['GunId', 'AmmoId', 'AttachmentId'].map(key => String(data.copyTag().getString(key))).join('').replace(/^.*:/, '')
+    return CMP_BOARD_GUNS[id] || id.split('_').map(word => word.charAt(0).toUpperCase() + word.substring(1)).join(' ') || name
+}
+
 // A listing for a Table Cloth that is a shop with a price, or null.
 function cmpBoardEntry(server, be) {
     if (!be.isShop()) return null
@@ -109,13 +122,15 @@ function cmpBoardEntry(server, be) {
     for (let i = 0; i < stacks.size() && items.length < CMP_BOARD_ITEMS; i++) {
         let big = stacks.get(i) // let: Rhino keeps the first value of a const declared in a loop
         if (big.stack.isEmpty() || big.count <= 0) continue
-        items.push({ id: cmpBoardItemId(big.stack), count: big.count, name: String(big.stack.getHoverName().getString()) })
+        items.push({ id: cmpBoardItemId(big.stack), count: big.count, name: cmpBoardName(big.stack) })
     }
     if (items.length == 0) return null
-    const seller = be.owner == null ? '?' : cmpPlayerName(server, be.owner) + cmpJobTag(server, be.owner) // jobs.js
+    // A shop that hands out coins and takes something else buys. The word is in the seller's name, so /market buying finds every one.
+    const buys = items.every(item => item.id.indexOf('numismatics:') == 0) && String(cmpBoardItemId(price)).indexOf('numismatics:') != 0
+    const seller = (be.owner == null ? '?' : cmpPlayerName(server, be.owner) + cmpJobTag(server, be.owner)) + (buys ? ', buying' : '') // jobs.js
     return {
         x: pos.getX(), y: pos.getY(), z: pos.getZ(), seller: seller, items: items,
-        price: { id: cmpBoardItemId(price), count: amount, name: String(price.getHoverName().getString()) },
+        price: { id: cmpBoardItemId(price), count: amount, name: cmpBoardName(price) },
     }
 }
 
@@ -271,7 +286,7 @@ function cmpBoardOpen(source, query) {
     }
     const found = String(query).trim().length == 0 ? all : cmpBoardMatching(server, query, px, pz)
     if (found.length == 0) {
-        player.tell(Text.yellow(all.length == 0 ? 'No shops yet. A Table Cloth shop shows up here, at home, in the harbour or on a ship.' : 'No shop sells that.'))
+        player.tell(Text.yellow(all.length == 0 ? 'No shops yet. A Table Cloth shop shows up here, at home or on a ship.' : 'No shop sells that.'))
         return 1
     }
     player.tell(Text.gold('Market: ' + found.length + (found.length == 1 ? ' shop' : ' shops') + ', nearest first'))

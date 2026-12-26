@@ -7,7 +7,7 @@
   "results": [
     {
       "id": "tacz:ammo",
-      "count": 1,
+      "count": 4,
       "components": {
         "minecraft:custom_data": {
           "AmmoId": "create_armorer:rbapb"

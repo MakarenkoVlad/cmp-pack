@@ -1,8 +1,6 @@
-// ignored: true
-// Off while the new land is only looked at (look_around.js, 2026-12-24): it belongs to the island map or to a player's first start. KubeJS skips the file.
 // /job: one word for what a player does (Season 3). It stands in brackets behind their name in chat, in the Tab list and in
 // Discord, on the crew board (crew_board.js) and on their shops (market_board.js). It locks nothing, everybody can still craft
-// everything, and it can be changed at any time. With the first pick comes one small extra, once.
+// everything, and it can be changed at any time. With the first pick comes one small extra, once, and every pick says where to start.
 //
 //   /job          the list, each one with a button
 //   /job <job>    pick or change it
@@ -13,19 +11,29 @@
 // it, but Lootr takes one scoreboard team for one looter.
 const CMP_JOB_DATA = 'cmp_jobs'
 const CMP_JOB_EXTRA = 'cmp_s3_job_extra'
+// first: what to do first, and the quest its button opens (the ids as in next_step.js) or the command it runs.
 const CMP_JOBS = {
-    digger: { name: 'Digger', color: 'yellow', does: 'builds bores and empties veins', extra: [['offroad:rockcutting_wheel', 1]] },
+    digger: { name: 'Digger', color: 'yellow', does: 'digs tunnels, finds netherite', extra: [['offroad:rockcutting_wheel', 1]],
+        first: ['First a bore cart. Nothing else gets through the rock of the mountains.', 'machines/bore'] },
     engineer: { name: 'Engineer', color: 'aqua', does: 'makes engines, shells and parts, prints ships to sell',
-        extra: [['create:wrench', 1], ['create:goggles', 1], ['create:rotation_speed_controller', 1]] },
-    pilot: { name: 'Pilot', color: 'blue', does: 'hauls oil, scouts, escorts', extra: [['simulated:steering_wheel', 1]] },
-    gunner: { name: 'Gunner', color: 'red', does: 'holds a place or takes it',
-        extra: [['createbigcannons:cannon_mount', 1], ['createbigcannons:solid_shot', 4]] },
-    builder: { name: 'Builder', color: 'green', does: 'homes, hulls, shop fronts', extra: [['create:empty_schematic', 4]] },
-    cook: { name: 'Cook', color: 'gold', does: 'five hard dishes that give a one-minute boost', extra: [['farmersdelight:cooking_pot', 1]] },
+        extra: [['create:wrench', 1], ['create:goggles', 1], ['create:rotation_speed_controller', 1]],
+        first: ['First brass, then a Schematicannon: it prints a ship or a house from a plan, block by block.', '/plan'] },
+    pilot: { name: 'Pilot', color: 'blue', does: 'flies to the wrecks, scouts, escorts', extra: [['simulated:steering_wheel', 1]],
+        first: ['First the four small wrecks of your land. What hangs on wrecks and lies in their crates makes thrusters, gyroscopes and floating blocks.', '/next wreck'] },
+    gunner: { name: 'Gunner', color: 'red', does: 'takes a pass and holds it',
+        extra: [['createbigcannons:cannon_mount', 1], ['createbigcannons:he_shell', 8], ['createbigcannons:impact_fuze', 8]],
+        first: ['A Solid Shot chips a ship, an HE Shell hurts it. Put the shell on the ground, click its tip with an Impact Fuze, pick it up again.', 'evening/shot'] },
+    builder: { name: 'Builder', color: 'green', does: 'homes, hulls, shop fronts, plans to sell',
+        extra: [['createcobblestone:mechanical_generator', 1], ['rechiseled:chisel', 1], ['chipped:mason_table', 1], ['create:empty_schematic', 4]],
+        first: ['Click the generator with a stone and crank it: that stone without end, out by a chute. A Schematic and Quill saves what you build, and plans sell.', ''] },
+    cook: { name: 'Cook', color: 'gold', does: 'five dishes that help for 30 minutes', extra: [['farmersdelight:cooking_pot', 1]],
+        first: ['Put your pot on a campfire. Honey Glazed Ham gives Haste, Roast Chicken Speed, and they sell on a Table Cloth while you are away.', ''] },
     dj: { name: 'DJ', color: 'lightPurple', does: 'music, parties, a bar at home',
         extra: [['minecraft:jukebox', 1], ['minecraft:music_disc_cat', 1, 'Music Disc (Cat)'],
-            ['minecraft:music_disc_blocks', 1, 'Music Disc (Blocks)'], ['minecraft:music_disc_chirp', 1, 'Music Disc (Chirp)']] },
+            ['minecraft:music_disc_blocks', 1, 'Music Disc (Blocks)'], ['minecraft:music_disc_chirp', 1, 'Music Disc (Chirp)'], ['immersive_melodies:lute', 1]],
+        first: ['Put the jukebox up at home: it is heard 64 blocks away. Your lute knows 55 songs, and guests can sit, drink and play there.', ''] },
 }
+const CMP_JOB_QUESTS = { 'machines/bore': '615663D55E2E8E28', 'evening/shot': '2B88B5D716A8F84F' }
 const $CmpJobCompound = Java.loadClass('net.minecraft.nbt.CompoundTag')
 
 // The job of the player with this id, online or not: its key in CMP_JOBS, or null.
@@ -55,12 +63,17 @@ function cmpJobLabel(key) {
     return Text.of('[' + CMP_JOBS[key].name + ']')[CMP_JOBS[key].color]()
 }
 
+// "a Cook", "an Engineer"
+function cmpJobA(key) {
+    return (/^[AEIOU]/.test(CMP_JOBS[key].name) ? 'an ' : 'a ') + CMP_JOBS[key].name
+}
+
 function cmpJobList(source) {
     const player = source.player
     const mine = player ? cmpJobOf(source.getServer(), player.getGameProfile().getId()) : null
     const tell = line => (player ? player.tell(line) : source.sendSuccess(line, false))
     tell(Text.gold(mine == null ? 'Pick what you do. It shows behind your name, locks nothing, and you can change it any time.'
-        : 'You are a ' + CMP_JOBS[mine].name + '. Click another one to change it.'))
+        : 'You are ' + cmpJobA(mine) + '. Click another one to change it.'))
     Object.keys(CMP_JOBS).forEach(key => {
         tell(cmpJobLabel(key).clickRunCommand('/job ' + key).hover(Text.of('/job ' + key)).append(Text.of(' ' + CMP_JOBS[key].does).gray()))
     })
@@ -80,7 +93,9 @@ function cmpJobSet(source, key) {
     root.getCompound(CMP_JOB_DATA).putString(String(player.getGameProfile().getId()), key)
     player.refreshDisplayName()
     player.refreshTabListName()
-    player.tell(Text.gold('You are a ' + CMP_JOBS[key].name + ' now. Change it any time with /job.'))
+    player.tell(Text.gold('You are ' + cmpJobA(key) + ' now. Change it any time with /job.'))
+    const first = CMP_JOBS[key].first, quest = CMP_JOB_QUESTS[first[1]]
+    player.tell(cmpCrewsLine(first[0], 'yellow', first[1] == '' ? [] : [['Show', 'green', quest ? '/ftbquests open_book ' + quest : first[1], quest ? 'The page about it' : first[1]]]))
     if (player.persistentData.getBoolean(CMP_JOB_EXTRA)) return 1
     const stacks = CMP_JOBS[key].extra.map(entry => Item.of(entry[0], entry[1]))
     if (!cmpKitHasRoom(player, stacks)) {

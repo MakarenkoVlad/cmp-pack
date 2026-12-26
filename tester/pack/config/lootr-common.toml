@@ -53,7 +53,7 @@
 	#othermod"])
 	modid_dimension_whitelist = []
 	#list of loot tables which shouldn't be converted (in the format of ["modid:loot_table", "othermodid:other_loot_table"])
-	loot_table_blacklist = ["igcah:chests/hangar/pulley"]
+	loot_table_blacklist = []
 	#list of loot tables which will forcefully be converted even if they are included in the loot table blacklist or the problematic loot tables (format: see loot_table_blacklist)
 	loot_table_forced_whitelist = []
 	#list of modids whose loot tables shouldn't be converted (in the format of ["modid", "other_modid"])
@@ -118,11 +118,11 @@
 	#how long (in ticks) a refreshing loot containers should take to refresh their contents (default 20 minutes = 20 * 60 * 20)
 	# Default: 24000
 	# Range: > 0
-	refresh_value = 24000
+	refresh_value = 1440000
 	#list of loot tables which will refresh (default blank, meaning no chests refresh, in the format of ["modid:loot_table", "othermodid:loot_table"])
 	refresh_loot_tables = []
 	#list of mod IDs whose loot tables will refresh (default blank, meaning no chests refresh, in the format of ["modid", "othermodid"])
-	refresh_modids = []
+	refresh_modids = ["cmp"]
 	#list of dimensions where loot chests should automatically refresh (default: blank, e.g., ["minecraft:overworld", "othermod:otherdimension"])
 	refresh_dimensions = []
 	#containers that have already been marked as refreshing will be refreshed during level tick as well as when next trapped

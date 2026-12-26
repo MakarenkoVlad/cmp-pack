@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "sourceRef": "refs/heads/test-live",
-  "sourceCommit": "8f3c545a085e51552d2ad0d0263c98570c75dc1e",
-  "packVersion": "test-live-8f3c545a085e",
+  "sourceCommit": "e5fd61df8f2e0ecfa942ff7a41c7326dd3f5af7e",
+  "packVersion": "test-live-e5fd61df8f2e",
   "versions": {
     "minecraft": "1.21.1",
     "neoforge": "21.1.251"
   },
-  "packIndexSha256": "5d277ef0eb8cc170ad4ff60bb51629078cac8d949e3940c4e4614df631fc1273",
-  "packSha256": "4135a860a08d587fbd6b3fce0ccd51a7967c451697208f0da0d4ba45796eb1a8",
+  "packIndexSha256": "a40116077ac3dad43b64f839d575dd0f89c0f8d3d1bad447dd8ac26d365ddf67",
+  "packSha256": "b7636682656f8540bbd1d0d3d8f260d4d72493ffad52fc953f249c297493399d",
   "archiveSha256": "cdf4c414deecc24ab7ad52bdedff27cfe235cc2f134ac1faa206936a71485631",
   "downloadUrl": "https://makarenkovlad.github.io/cmp-pack/tester/CMP-Tester.zip",
   "updateUrl": "https://makarenkovlad.github.io/cmp-pack/tester/pack/pack.toml"

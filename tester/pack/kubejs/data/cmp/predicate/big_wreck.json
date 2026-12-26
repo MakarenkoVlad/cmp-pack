@@ -1,0 +1,8 @@
+{
+  "condition": "minecraft:any_of",
+  "terms": [
+    { "condition": "minecraft:location_check", "predicate": { "position": { "x": { "min": -4600, "max": -4050 }, "z": { "min": -2500, "max": -2000 } } } },
+    { "condition": "minecraft:location_check", "predicate": { "position": { "x": { "min": -300, "max": 300 }, "z": { "min": 4800, "max": 5350 } } } },
+    { "condition": "minecraft:location_check", "predicate": { "position": { "x": { "min": 4050, "max": 4600 }, "z": { "min": -2500, "max": -2000 } } } }
+  ]
+}

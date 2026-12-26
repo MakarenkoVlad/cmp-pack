@@ -1,70 +1,70 @@
-// The new land, to look at (Vlad, 2026-12-24: "i might wanna see it and fly over it in creative", "u can put it on test server").
-// Everybody who is let on the test server is in creative and flies. /go jumps to a place, /speed sets how fast. Nobody becomes an operator.
-// Take this file out, and the "ignored" lines of the seven scripts that have one, when the season's start goes in.
-const CMP_LOOK = {
-  station:   { at: [-950, 112, 470, 180, 12],   say: 'where the Station will stand' },
-  volcano:   { at: [60, 150, 260, -138, 2],     say: 'the volcano' },
-  oil:       { at: [700, 170, 1950, 131, 22],   say: 'the oil lake' },
-  ice:       { at: [150, 170, -4050, 175, 14],  say: 'the ice' },
-  canyons:   { at: [-5050, 190, 2500, 130, 22], say: 'the red canyons' },
-  jungle:    { at: [2960, 200, 5180, 151, 14],  say: 'the jungle and its floating rocks' },
-  airships:  { at: [-4700, 122, -1520, -151, -4], say: 'the pass between ice and canyons, Frozen airships' },
-  hanging:   { at: [4700, 122, -1520, 151, -4],  say: 'the pass between jungle and ice, Hanging rocks' },
-  rockets:   { at: [-620, 130, 5400, -118, -2],  say: 'the pass between canyons and jungle, Old rockets' },
-  top:       { at: [0, 420, 3600, 180, 20],     say: 'high up, looking over the middle' }
+// For whoever tries the season out, operators only: /go jumps to every place of the map, /speed sets how fast one flies in creative.
+// /go is for survival too: every spot is on the ground, with a view of its place. Nobody gets creative here, and no rule of the world changes.
+// A spot is x, y, z, yaw, pitch: "look_from" in worldgen/s3/layout.json. "ice" is the camp there, "ice_1" to "ice_4" are its wrecks.
+// scripts/test_s3_places.py compares them.
+const CMP_GO = {
+  'The middle': {
+    station: [-951.5, 81, 344.5, -90, 0],
+    volcano: [628.5, 209, -426.5, -119, 18],
+    oil_lake: [-505.5, 76, 583.5, -50, 9]
+  },
+  'The ice': {
+    ice: [-1.5, 77, -5118.5, -8.7, 0],
+    ice_1: [5.5, 72, -5094.5, 0, -9],
+    ice_2: [-44.5, 67, -5604.5, -137, -31],
+    ice_3: [834.5, 82, -4499.5, -39, -8],
+    ice_4: [-2057.5, 76, -3831.5, 35, -15]
+  },
+  'The canyons': {
+    canyons: [-4567.5, 132, 4313.5, -115.3, 0],
+    canyons_1: [-4567.5, 132, 4313.5, -101, -4],
+    canyons_2: [-4212.5, 135, 4195.5, -92, -16],
+    canyons_3: [-4949.5, 69, 3086.5, -22, -22],
+    canyons_4: [-2484.5, 68, 5276.5, 8, -4]
+  },
+  'The jungle': {
+    jungle: [2296.5, 103, 4007.5, 160.8, 0],
+    jungle_1: [2301.5, 103, 4004.5, 165.7, -3],
+    jungle_2: [2867.5, 79, 3966.5, 9, -24],
+    jungle_3: [1326.5, 74, 4957.5, 166.4, -18],
+    jungle_4: [3204.5, 68, 1936.5, 187.1, -20]
+  },
+  'The passes': {
+    old_rockets: [-92.5, 73, 5056.5, -86, -8],
+    frozen_airships: [-4296.5, 80, -2284.5, 25, -8],
+    hanging_rocks: [4390.5, 82, -2170.5, 128, -12]
+  }
 }
 
-function cmpLookFly(player) {
-  player.abilities.mayfly = true
-  player.abilities.flying = true
-  player.onUpdateAbilities()
-}
-
-function cmpLookGo(player, name) {
-  let to = CMP_LOOK[name].at
-  player.server.runCommandSilent(`execute in minecraft:overworld run tp ${player.username} ${to[0]} ${to[1]} ${to[2]} ${to[3]} ${to[4]}`)
-  cmpLookFly(player)
-}
-
-function cmpLookList(player) {
-  player.tell(Text.gold('The new land. Click a place to jump there, or type /go'))
-  Object.keys(CMP_LOOK).forEach(name => player.tell(Text.aqua('  /go ' + name).clickRunCommand('/go ' + name).hover('Jump there').append(Text.gray('  ' + CMP_LOOK[name].say))))
-  player.tell(Text.gray('  /speed 1 to 10 sets how fast you fly (3 to start with)'))
-}
-
-// The server puts everybody in survival at every login (force-gamemode), before this runs.
-PlayerEvents.loggedIn(event => {
-  const player = event.player
-  player.server.runCommandSilent(`gamemode creative ${player.username}`)
-  player.server.scheduleInTicks(20, () => {
-    if (!player.persistentData.getBoolean('cmp_s3_land_seen')) {
-      player.persistentData.putBoolean('cmp_s3_land_seen', true)
-      player.abilities.flyingSpeed = 0.15
-      cmpLookGo(player, 'rockets')
-    }
-    cmpLookFly(player)
-    cmpLookList(player)
+function cmpGoList(player) {
+  player.tell(Text.gold('Click a place to jump there, or type /go and its name'))
+  Object.keys(CMP_GO).forEach(land => {
+    let line = Text.gray(land + ':')
+    Object.keys(CMP_GO[land]).forEach(name => { line = line.append(Text.gray('  ')).append(Text.aqua(name).clickRunCommand('/go ' + name).hover('Jump there')) })
+    player.tell(line)
   })
-})
+  player.tell(Text.gray('/speed 1 to 10 sets how fast you fly in creative (1 is normal)'))
+}
 
 ServerEvents.commandRegistry(event => {
   const { commands: Commands, arguments: Arguments } = event
-  let go = Commands.literal('go').executes(c => { cmpLookList(c.source.playerOrException); return 1 })
-  Object.keys(CMP_LOOK).forEach(name => {
+  let go = Commands.literal('go').requires(s => s.hasPermission(2)).executes(c => { cmpGoList(c.source.playerOrException); return 1 })
+  Object.keys(CMP_GO).forEach(land => Object.keys(CMP_GO[land]).forEach(name => {
     go = go.then(Commands.literal(name).executes(c => {
       let player = c.source.playerOrException
-      cmpLookGo(player, name)
-      player.tell(Text.aqua(CMP_LOOK[name].say))
+      player.server.runCommandSilent(`execute in minecraft:overworld run tp ${player.username} ${CMP_GO[land][name].join(' ')}`)
+      player.tell(Text.gray('You are at ' + name))
       return 1
     }))
-  })
+  }))
   event.register(go)
-  event.register(Commands.literal('speed').then(Commands.argument('n', Arguments.INTEGER.create(event)).executes(c => {
+  // in survival nobody flies, so it says that too
+  let speed = (player, more) => { player.tell(Text.gray('Flying speed ' + Math.round(player.abilities.flyingSpeed / 0.05) + (player.isCreative() || player.isSpectator() ? '' : ', once you are in creative') + more)); return 1 }
+  event.register(Commands.literal('speed').requires(s => s.hasPermission(2)).executes(c => speed(c.source.playerOrException, '. /speed 1 to 10 sets it.')).then(Commands.argument('n', Arguments.INTEGER.create(event)).executes(c => {
     let player = c.source.playerOrException
     let n = Math.max(1, Math.min(10, Arguments.INTEGER.getResult(c, 'n')))
     player.abilities.flyingSpeed = 0.05 * n
     player.onUpdateAbilities()
-    player.tell(Text.gray('Flying speed ' + n))
-    return 1
+    return speed(player, '')
   })))
 })

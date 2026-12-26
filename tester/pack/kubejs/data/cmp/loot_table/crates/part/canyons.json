@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    { "rolls": 1, "entries": [
+        { "type": "minecraft:item", "name": "cmp:heat_shield", "weight": 6 },
+        { "type": "minecraft:item", "name": "cmp:compressor", "weight": 4 } ] },
+    { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "minecraft:gunpowder", "functions": [ { "function": "minecraft:set_count", "count": 8 } ] } ] }
+  ]
+}

@@ -10,9 +10,12 @@ const CmpNowhere = Java.loadClass('net.minecraft.core.BlockPos').ZERO
 
 ServerEvents.tags('block', event => {
     let parts = []
-    CmpAllBlocks.forEach(block => {
-        let state = block.defaultBlockState()
-        if (state.isSignalSource() && state.getCollisionShape(CmpNoWorld, CmpNowhere).isEmpty()) parts.push(String(CmpAllBlocks.getKey(block)))
+    CmpAllBlocks.keySet().forEach(key => {
+        let id = String(key)
+        // Power Grid's transformers are no levers, and a script that touches one writes two red lines in the log: their class names a client screen.
+        if (id.startsWith('powergrid:') && id.includes('transformer')) return
+        let state = Block.getBlock(id).defaultBlockState()
+        if (state.isSignalSource() && state.getCollisionShape(CmpNoWorld, CmpNowhere).isEmpty()) parts.push(id)
     })
     event.add('create:non_breakable', parts)
     console.info('levers, buttons and redstone no shot breaks: ' + parts.length)

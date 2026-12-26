@@ -1,5 +1,5 @@
-// Numismatics is only its six coins here: Spur, Bevel, Sprocket, Cog, Crown and Sun. They come from airdrops
-// and are spent in /shop (shop.js). Everything else of the mod is off, because its banks and vendors could make
+// Numismatics is only its six coins here: Spur, Bevel, Sprocket, Cog, Crown and Sun. They come from metal
+// sold with /sell (market.js) and are spent in /shop (shop.js). Everything else of the mod is off, because its banks and vendors could make
 // coins out of nothing (a vendor in buy mode pays coins it never had, a creative vendor at price 0 gives its
 // stock away, and the price packet takes a negative number):
 //   - no recipe makes a Numismatics item (vendors, depositors, bank terminals, banking guides, cards),

@@ -15,6 +15,12 @@
 //   v4 was for Advanced Peripherals, which left the pack in Season 3.
 //   v5 (Corpse):
 //     Corpse "death history": U (Xaero's waypoints) -> none (Xaero's minimap already marks where you died)
+//   v6 (gunfights: V is TaCZ's melee and scope zoom, G its fire mode, H its inspect):
+//     Ping "ping menu": V -> ` (grave accent)
+//     Voice chat menu: V -> I; from there everything else opens, so its groups (G), hiding icons (H) and "disable" (N) -> none
+// A start of the game without its mods used to write options.txt without any of their keys, so all of these were back where the
+// mods have them. It left the list of resource packs in there empty, which nothing a player does can: then the keys that stand
+// on the mod's own choice are moved once more. graphics.js, a little later in the same start, fills that list again.
 // C stays shared: Easy Villagers' "cycle trades" is C like TaCZ crawl, but it only works inside the
 // trading screen. Create: Factory Controller's C, R, F and Q only work inside its screen, and the
 // Tweaked Controllers' and Toolgun's keys (Tab, R, Left Alt) only while the item is in use.
@@ -50,6 +56,16 @@ const CMP_CONTROL_STAGES = [
             'key.corpse.death_history': 'key.keyboard.unknown',
         },
     },
+    {
+        marker: 'local/cmp/controls-v6.json',
+        changes: {
+            'key.ping': 'key.keyboard.grave.accent',
+            'key.voice_chat': 'key.keyboard.i',
+            'key.voice_chat_group': 'key.keyboard.unknown',
+            'key.hide_icons': 'key.keyboard.unknown',
+            'key.disable_voice_chat': 'key.keyboard.unknown',
+        },
+    },
 ]
 let cmpControlsChecked = false
 
@@ -60,17 +76,19 @@ NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post',
     try {
         let options = CmpControlsMinecraft.getInstance().options
         let moved = []
+        let lost = options.resourcePacks.isEmpty()
         CMP_CONTROL_STAGES.forEach(stage => {
-            if (JsonIO.read(stage.marker) != null) return
+            let again = JsonIO.read(stage.marker) != null
+            if (again && !lost) return
             let stageMoved = []
             options.keyMappings.forEach(mapping => {
                 let target = stage.changes[String(mapping.getName())]
-                if (target) {
+                if (target && !(again && !mapping.isDefault())) {
                     mapping.setKey(CmpControlsInput.getKey(target))
                     stageMoved.push(String(mapping.getName()))
                 }
             })
-            JsonIO.write(stage.marker, { moved: stageMoved })
+            if (!again) JsonIO.write(stage.marker, { moved: stageMoved })
             moved = moved.concat(stageMoved)
         })
         if (moved.length == 0) return

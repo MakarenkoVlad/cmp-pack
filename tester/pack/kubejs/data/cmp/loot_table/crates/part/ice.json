@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    { "rolls": 1, "entries": [
+        { "type": "minecraft:item", "name": "cmp:barometer", "weight": 6 },
+        { "type": "minecraft:item", "name": "cmp:lens", "weight": 3 },
+        { "type": "minecraft:item", "name": "cmp:gun_body", "weight": 1 } ] },
+    { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "tacz:ammo", "functions": [ { "function": "minecraft:set_count", "count": 8 }, { "function": "minecraft:set_components", "components": { "minecraft:custom_data": { "AmmoId": "tacz:45acp" } } } ] } ] }
+  ]
+}

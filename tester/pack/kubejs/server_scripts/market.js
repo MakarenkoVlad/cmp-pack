@@ -6,9 +6,11 @@
 //   /sell                      the screen (cmpshop's MetalMarketScreen), from anywhere, or the prices in chat
 //   /sell <metal> <ingots>     sells them, from anywhere; the screen's button runs it
 //
-// The Metal Market, a block staff place in the harbour (cmpcity:market), opens the same screen. Until Season 3 the metal had to
-// be brought to that block, and the Metal Auction stood beside it. Like every trade, a sale is refused for 30 seconds after
-// taking damage (shop.js).
+// The Metal Market, a block in the Station's hall (cmpcity:market), opens the same screen. Like every trade, a sale is refused for
+// 30 seconds after taking damage (shop.js).
+//
+// Ore is ordinary in Season 3, so the day's cap alone keeps coins scarce, and this is the only place they come from: 32 spurs a day for a
+// crew, half a Cog, however much it mines.
 //
 // cmp_shop/market/<crew or player>: day, spurs (copper, iron and zinc), gold (the spurs gold made). cmpwar's Jade lines read the crew's.
 const CMP_MARKET_INGOTS = 16
@@ -35,7 +37,7 @@ function cmpDeskToday() {
 function cmpDeskOpen(player) {
     const source = player.createCommandSourceStack()
     if (cmpDeskSend(source, 'open', null)) return true
-    cmpShopSay(source, Text.gold('The server buys metal: ' + CMP_MARKET_INGOTS + ' ingots of copper, iron or zinc make 1 Spur, and so do ' + CMP_MARKET_GOLD_INGOTS
+    cmpShopSay(source, Text.gold('The server buys metal: ' + CMP_MARKET_INGOTS + ' ingots of copper, iron or zinc make 1 Spur, or ' + CMP_MARKET_GOLD_INGOTS
         + ' of gold. A crew can make ' + CMP_MARKET_DAILY + ' Spur a day. /sell <' + Object.keys(CMP_METALS).join('|') + '> <ingots>'))
     return false
 }
@@ -91,7 +93,7 @@ function cmpMarketSell(source, metal, ingots) {
     const left = CMP_MARKET_DAILY - total
     const crews = cmpMarketSold(server, team.key, false) + cmpMarketSold(server, team.key, true)
     if (left <= 0) {
-        return cmpShopFail(source, (team.party && crews >= CMP_MARKET_DAILY ? 'Your crew has' : 'You have') + " sold today's " + CMP_MARKET_DAILY + ' Spur. More tomorrow (the day turns at 00:00 UTC).')
+        return cmpShopFail(source, (team.party && crews >= CMP_MARKET_DAILY ? 'Your crew has' : 'You have') + " sold today's " + CMP_MARKET_DAILY + ' Spur. More after 00:00 UTC.')
     }
     const spurs = Math.min(left, Math.floor(Math.min(ingots, cmpDeskHas(player, id)) / per))
     if (spurs <= 0) return cmpShopFail(source, 'It takes ' + per + (gold ? ' gold' : '') + ' ingots to make 1 Spur.')
@@ -99,7 +101,7 @@ function cmpMarketSell(source, metal, ingots) {
     take[id] = spurs * per
     const coins = cmpShopCoinsFor(spurs)
     const slots = cmpShopPlan(player, take, coins)
-    if (slots == null) return cmpShopFail(source, 'Your inventory is full. Make some room and try again.')
+    if (slots == null) return cmpShopFail(source, 'Your bag is full. Make some room and try again.')
     cmpShopApply(player, slots)
     cmpShopAddScore(server, '#minted', spurs)
     // A solo player's crew key is their own id, so it is counted once.

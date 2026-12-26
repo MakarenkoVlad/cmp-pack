@@ -1,0 +1,4 @@
+// The Quest Book's background, solid: as the mod has it (#DCFFFFFF) the chat and the bar at the top shine through the words of a page.
+// FTB Quests reads every file of this name on top of its own, so all the rest stays the mod's.
+[*]
+background: ftblibrary:textures/gui/background_squares.png; color=#FFFFFFFF; tile_size=64

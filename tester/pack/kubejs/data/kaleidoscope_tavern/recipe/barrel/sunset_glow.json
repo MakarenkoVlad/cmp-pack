@@ -6,7 +6,7 @@
   "fluid": "kaleidoscope_tavern:gold_grape_juice",
   "ingredients": [
     {
-      "item": "minecraft:blaze_powder"
+      "item": "cmpveins:sulfur"
     }
   ],
   "result": {

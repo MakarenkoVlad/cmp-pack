@@ -1,0 +1,4 @@
+# CMP sets one thing, Create: Dragons Plus writes the rest with its defaults: an Encased Fan on a ship changes no blocks of the world. A hot one melted
+# the ice and snow of a wreck, a wet one washed the colour out of wool, and neither asked whose land it was. What fans do to items stays.
+[features.recipe]
+	"fluid/air_current_block_interaction" = false

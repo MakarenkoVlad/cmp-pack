@@ -1,9 +1,6 @@
-// Create Encased 1.9 added andesite, zinc and brass versions of Create's steam engine and fluid parts, crafted
-// from ingots, sheets and casings. Create: Ages makes the Create parts from its machines (a steam engine takes an
-// Andesite, a Copper and a Brass Machine, the fluid parts a Copper Machine), and it came out before Encased 1.9,
-// so the Encased versions skipped those machines. They are now cut from the Create part in a stonecutter, one for
-// one, and cut back the same way: only the look changes. Encased's steam whistles and valve handles stay as they
-// are, since Ages leaves the Create ones alone too.
+// Create Encased has andesite, zinc and brass versions of Create's steam engine and fluid parts. Only the look differs, so they are cut
+// from the Create part in a stonecutter, one for one, and back the same way, and its own recipes out of ingots, sheets and casings are
+// gone. Its steam whistles and valve handles are crafted as the mod has them.
 const CMP_ENCASED_MATERIALS = ['andesite', 'zinc', 'brass']
 const CMP_ENCASED_PARTS = [
     'steam_engine',
@@ -17,10 +14,8 @@ const CMP_ENCASED_PARTS = [
     'portable_fluid_interface',
     'smart_fluid_pipe',
 ]
-// Encased's chain conveyors and adjustable chain gearshifts in other casings are crafted without the Andesite
-// Machine that Ages makes the Create ones from. Ages already removes the crafting of Encased's press, mixer, drill
-// and other machines in other casings; like those, these now get their look by right-clicking a placed Create one
-// with the casing.
+// Its chain conveyors and adjustable chain gearshifts in other casings have no recipe: a right-click with the casing on a placed Create
+// one gives it the look.
 const CMP_ENCASED_CASINGS = [
     'brass',
     'copper',

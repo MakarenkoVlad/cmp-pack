@@ -1,0 +1,28 @@
+What a computer can do on this server
+
+Put it next to a block, or join blocks with Wired
+Modems and Networking Cable. "peripherals" lists
+what is connected. Numpad 9, click the modems,
+numpad 9 again: their names are on your clipboard.
+
+ON A SHIP
+throttle_lever: setSignal(0 to 15)
+hot_air_burner: setTargetAmount(n)
+wheel_mount: setSteering(-1 to 1), setBrake(0 to 1)
+navigation_table: getDistanceToTarget()
+altitude_sensor: getHeight(), getVerticalSpeed()
+sublevel: getLogicalPose(), getVelocity()
+More: help sublevel, help aero
+
+AT HOME
+Create_RotationSpeedController: setTargetSpeed(rpm)
+Create_Station: setSchedule(t), isTrainPresent()
+Create_StockTicker: requestFiltered(to, filter)
+Create_TableClothShop: setPriceTagCount(n)
+Create_DisplayLink: write(text), update()
+hd_display: pictures, up to 8 x 6 blocks
+
+GOOD TO KNOW
+[public] in the label: visitors can use it.
+Radars don't answer a computer.
+Turtles can't dig through the mountains.

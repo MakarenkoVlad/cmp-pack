@@ -1,7 +1,6 @@
-// /shop: the only place coins go. Numismatics coins come from airdrops (the airdrop mod puts them in the
-// crates; numismatics.js takes away every recipe, bank and vendor) and from metal sold with /sell (market.js), and the
-// shop sells the items that are not in the crates any more for them. It never buys these back: every coin it takes is
-// destroyed.
+// /shop: the only place coins go. They come from metal sold with /sell (market.js), half a Cog a day for a crew; numismatics.js takes
+// away every recipe, bank and vendor, and no airdrop falls by itself (server/config/airdrop.properties). The shop sells what this
+// world doesn't give, or in few places. It never buys anything back: every coin it takes is destroyed.
 //
 // What it sells: the lists below, CMP_SHOP_OFFERS_ALL and, after it, CMP_SHOP_OFFERS_ADDICTIVES. Of Create:
 // Addictives it sells seeds, spores and Narcan powder only: never a finished drug, and nothing else from the Nether
@@ -17,14 +16,14 @@
 //   /shop top                 the treasuries
 //   /shop off, /shop on       ops only (permission level 2): close and open the shop, kept over restarts
 //
-// With cmpwar's safe square on, every trade (buy, change, treasury) works only inside it, in the harbour. With it off
-// (Season 1) the shop works anywhere. Selling metal (market.js) works anywhere either way.
+// Every trade (buy, change, treasury) works at the Station, cmpwar's safe square, and in the home of the player's own crew. With the
+// square off the shop works anywhere. Selling metal (market.js) works anywhere either way.
 //
 // Payment comes from the 36 main inventory slots only (hotbar included; armour, offhand and Curios slots are
 // never touched), in any coins by their value in spurs (Spur 1, Bevel 8, Sprocket 16, Cog 64, Crown 512,
 // Sun 4096), and the change comes back in the largest coins first. Before anything is taken the script works
 // out the whole inventory afterwards: the coins gone, the items and the change in. If that does not fit in the
-// 36 slots, it refuses and nothing changes, so nothing ever drops on an island edge. The coins go and the
+// 36 slots, it refuses and nothing changes, so nothing ever drops. The coins go and the
 // items come in the same tick. Nobody can trade within 30 seconds of taking damage (any hit that goes
 // through: mobs, falls and fire too), so the shop is no way out of a fight. Chat names the coins the same way
 // everywhere, without a plural: "20 Cog", "4 Sprocket", "48 Spur".
@@ -37,10 +36,9 @@
 // "[shop] change <player> <party> cog->sprocket" (or sprocket->cog) and every deposit
 // "[shop] treasury <player> <party> <cog>" ("-" for no party, spaces in names as _).
 //
-// Tripwire: the scoreboard objective cmp_coins (dummy) counts spurs. The airdrop mod (cmp-airdrop 2.12.0, which
-// ships with this script) adds the spurs it puts into crates to #minted and takes off what is destroyed with
-// unopened leftovers; the shop adds what it destroys to #spent (buys) and #treasury (deposits). More spent than
-// minted means coins that never came from a crate, so a trade that would push #spent + #treasury over #minted
+// Tripwire: the scoreboard objective cmp_coins (dummy) counts spurs. market.js adds what it pays to #minted, and so does the
+// airdrop mod for a crate staff call down (it takes off what is destroyed with unopened leftovers); the shop adds what it
+// destroys to #spent (buys) and #treasury (deposits). More spent than minted means coins that came from nowhere, so a trade that would push #spent + #treasury over #minted
 // is refused, logged as "[shop] tripwire" and told to the ops who are online. The shop stays open (until
 // 2026-11-11 it closed itself, which stopped everybody over one player's trade). Coins
 // from /give count as coins from nowhere too, so ops must not hand out coins on live (an op who has to adds
@@ -79,29 +77,26 @@ const CMP_SHOP_CATEGORIES = [
     ['froglights', 'Froglights'],
 ]
 
-// What the shop sells: [key, item, how many in one bundle, price of a bundle in Cog, tab]. Never sold: Ages fuel,
+// What the shop sells: [key, item, how many in one bundle, price of a bundle in Cog, tab]. Never sold:
 // diesel, crude oil and gasoline, cannon parts and ammo, netherite, nethersteel and ancient debris, elytras,
 // totems, end crystals (end_crystals.js also takes away their recipe), beacons and villager eggs.
 // The owner cut the list on 2026-10-19 to the crate items, trims, discs, banner patterns and froglights: no
-// Nether and End materials, mob heads, spawn eggs, XP bottles, name tags or saddles; levitite sells next to
-// pearlescent levitite at the same price.
-// The seven rarest armour trim templates (8 Cog) only come from deep or far structures: silence and ward from
-// ancient cities, eye from strongholds, vex from woodland mansions, spire from end cities, rib from nether
-// fortresses and snout from bastions. The rest are 4 Cog, wayfinder (trail ruins) too. Trims only change how
-// armour looks, so the vanilla recipes that copy a template stay.
+// Nether and End materials, mob heads, spawn eggs, XP bottles, name tags or saddles. Nothing that comes off a wreck or is made of it
+// either (wreck_parts.js), and no gunpowder: what a crew fights for has no price. Only the enchanted apple and the blaze burner were here
+// first, and stay for people who would rather farm.
+// No structure stands in this world, so armour trim templates only come from here. The seven rarest cost 8 Cog, the rest 4. Trims
+// only change how armour looks, so the vanilla recipes that copy a template stay.
 // Supplies added 2026-10-22 cost one Sprocket per bundle (0.25 Cog = 16 whole spurs).
 // Common consumables come in small bundles; bottles, turtle eggs and wither roses are single items.
+// A disc costs a Sprocket since Season 3: a crew sells for half a Cog a day, and at 2 Cog the next song cost four days of it.
 const CMP_SHOP_OFFERS_ALL = [
     ['dragon_head', 'minecraft:dragon_head', 1, 60, 'rare'],
-    // 8 Cog since 2026-11-13 (Vlad's yes): the netherite veins set how fast ingots come, and at 32 a set of four pieces was 40% of the goal.
+    // 8 Cog since 2026-11-13 (Vlad's yes): at 32 a set of four pieces was 40% of the treasury's goal.
     ['netherite_template', 'minecraft:netherite_upgrade_smithing_template', 1, 8, 'templates'],
     ['blaze_template', 'create_dragons_plus:blaze_upgrade_smithing_template', 1, 32, 'templates'],
     ['god_apple', 'minecraft:enchanted_golden_apple', 1, 20, 'rare'],
     ['blaze_burner', 'create:blaze_burner', 1, 16, 'rare'], // the filled one (create:empty_blaze_burner is empty)
-    ['pearlescent_levitite', 'aeronautics:pearlescent_levitite', 8, 12, 'rare'],
-    ['levitite', 'aeronautics:levitite', 8, 12, 'rare'],
-    ['gyroscope', 'aeroworks:gyroscope', 1, 12, 'rare'], // shop only (s2_recipes.js)
-    // No ink sacs since 2026-11-20 (Vlad): a Mixer makes them from charcoal and water (s2_recipes.js).
+    // No ink sacs (Vlad, 2026-11-20): a Mixer makes them from charcoal and water (s2_recipes.js).
     ['ominous_bottle', 'minecraft:ominous_bottle', 1, 0.25, 'supplies'],
     ['spider_eye', 'minecraft:spider_eye', 4, 0.25, 'supplies'],
     ['turtle_egg', 'minecraft:turtle_egg', 1, 0.25, 'supplies'],
@@ -115,7 +110,7 @@ const CMP_SHOP_OFFERS_ALL = [
         .map(t => [t + '_trim', 'minecraft:' + t + '_armor_trim_smithing_template', 1, 4, 'trims']),
     ['13', 'cat', 'blocks', 'chirp', 'far', 'mall', 'mellohi', 'stal', 'strad', 'ward', '11', 'wait', 'otherside',
         '5', 'pigstep', 'relic', 'creator', 'creator_music_box', 'precipice']
-        .map(d => ['disc_' + d, 'minecraft:music_disc_' + d, 1, 2, 'discs']),
+        .map(d => ['disc_' + d, 'minecraft:music_disc_' + d, 1, 0.25, 'discs']),
     ['flower', 'creeper', 'skull', 'mojang', 'globe', 'piglin', 'flow', 'guster']
         .map(p => [p + '_pattern', 'minecraft:' + p + '_banner_pattern', 1, 2, 'patterns']),
     ['ochre', 'verdant', 'pearlescent']
@@ -124,11 +119,11 @@ const CMP_SHOP_OFFERS_ALL = [
 
 // Create: Addictives, the owner's picks of 2026-10-28 (docs/design/addictives-plan.md, D12 and D14): seeds or spores
 // for each of its five crops, 4 to a bundle, and Narcan powder, 2 to a bundle, in Supplies at one Sprocket a bundle
-// like the rest of Supplies. Its wild plants are off (cmpfixes' data/addictives/neoforge/biome_modifier), so these and
-// the chest loot are where seeds come from; a grown crop drops 1 to 3 more. Narcan powder (it only makes Narcan, the
-// overdose cure) needs cinder flour, which only comes from crushing the netherrack in a few builds. Never sold:
-// finished drugs, cinder flour, blaze powder, nether wart, and what only lacing uses (chorus fruit, ender pearls,
-// trial keys, dragon's breath, totems, end crystals). A block of its own after the list above, which can change
+// like the rest of Supplies. Its wild plants are off (cmpfixes' data/addictives/neoforge/biome_modifier), so
+// seeds come from here alone; a grown crop drops 1 to 3 more. Narcan powder (it only makes Narcan, the overdose cure)
+// needs cinder flour, crushed netherrack, a long way round here (s2_recipes.js). Never sold: finished drugs, cinder flour,
+// blaze powder, nether wart, and what only lacing uses (chorus fruit, ender pearls, trial keys, dragon's breath, totems,
+// end crystals). A block of its own after the list above, which can change
 // without touching these rows; they go to the end of it, so they come last in Supplies.
 const CMP_SHOP_OFFERS_ADDICTIVES = [
     ['tobacco_seeds', 'addictives:tobacco_seeds', 4, 0.25, 'supplies'],
@@ -159,8 +154,9 @@ const $CmpShopPriority = Java.loadClass('net.neoforged.bus.api.EventPriority')
 const $CmpShopTeams = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI')
 const $CmpShopStringArg = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType')
 const $CmpShopIntArg = Java.loadClass('com.mojang.brigadier.arguments.IntegerArgumentType')
-let $CmpShopSafe = null
-try { $CmpShopSafe = Java.loadClass('dev.cmp.cmpwar.SafeZone') } catch (e) { $CmpShopSafe = null }
+const $CmpShopSafe = Java.loadClass('dev.cmp.cmpwar.SafeZone')
+const $CmpShopHomes = Java.loadClass('dev.cmp.cmpwar.Homes')
+const $CmpShopClaims = Java.loadClass('dev.cmp.cmpwar.ClaimService')
 // The /shop screen (the cmpshop mod, in the pack on both sides). Without it every player gets the chat list.
 let $CmpShopNet = null
 try {
@@ -542,8 +538,14 @@ function cmpShopEntry(offer) {
 
 // ---- the subcommands -----------------------------------------------------------------------------------
 
-// The player who runs a trade, or null after telling why they cannot trade now. anywhere: selling metal, which works
-// outside the harbour too.
+// Whether the shop trades where this player stands: at the Station and in a home of their own crew.
+function cmpShopHere(player) {
+    if (!$CmpShopSafe.on() || $CmpShopSafe.contains(player)) return true
+    const home = $CmpShopHomes.at(player)
+    return home != null && $CmpShopClaims.isMember(player.getServer(), home.team(), player.getGameProfile().getId())
+}
+
+// The player who runs a trade, or null after telling why they cannot trade now. anywhere: selling metal, which needs no place.
 function cmpShopTrader(source, anywhere) {
     const player = source.getPlayer()
     if (player == null) {
@@ -555,8 +557,8 @@ function cmpShopTrader(source, anywhere) {
         return null
     }
     if (!player.isAlive()) return null
-    if (!anywhere && $CmpShopSafe != null && $CmpShopSafe.on() && !$CmpShopSafe.contains(player)) {
-        cmpShopFail(source, 'The shop only trades in the harbour.')
+    if (!anywhere && !cmpShopHere(player)) {
+        cmpShopFail(source, 'The shop trades at the Station and in your own home.')
         return null
     }
     const wait = cmpShopHurtWait(player)
@@ -592,7 +594,7 @@ function cmpShopList(source) {
     })
     cmpShopSay(source, Text.gray('/shop buy <item> [bundles], /shop change cog or sprocket, /shop treasury <cog>, /shop top, /shop list'))
     const player = source.getPlayer()
-    if (player != null) cmpShopSay(source, Text.yellow('You have ' + cmpShopCog(cmpShopWallet(player).total) + ' in your inventory.'))
+    if (player != null) cmpShopSay(source, Text.yellow('You have ' + cmpShopCog(cmpShopWallet(player).total) + ' in your bag.'))
     return 1
 }
 
@@ -600,7 +602,7 @@ function cmpShopBuy(source, key, bundles) {
     const player = cmpShopTrader(source)
     if (player == null) return 0
     const offer = cmpShopOffer(key)
-    if (offer == null) return cmpShopFail(source, 'The shop has nothing called "' + key + '". Type /shop list to see the list.')
+    if (offer == null) return cmpShopFail(source, 'The shop has nothing called "' + key + '". /shop list shows all it has.')
     const server = source.getServer()
     const cog = offer.price * bundles
     const price = cog * CMP_SHOP_COG
@@ -616,8 +618,8 @@ function cmpShopBuy(source, key, bundles) {
     const slots = cmpShopPlan(player, pick.take, [[offer.id, items]].concat(change))
     if (slots == null) {
         return cmpShopFail(source, change.length > 0
-            ? "There's not enough room in your inventory for that and your change. Free up some slots and try again."
-            : "There's not enough room in your inventory for that. Free up some slots and try again.")
+            ? 'Your bag has no room for that and your change.'
+            : 'Your bag has no room for that.')
     }
     const stop = cmpShopTripwire(server, player, price)
     if (stop != null) return cmpShopFail(source, stop)
@@ -625,8 +627,7 @@ function cmpShopBuy(source, key, bundles) {
     cmpShopAddScore(server, '#spent', price)
     const team = cmpShopTeam(player)
     console.info('[shop] ' + cmpShopName(player) + ' ' + cmpShopLogParty(team) + ' ' + offer.key + ' x' + bundles + ' ' + cog + ' cog')
-    let message = 'You bought ' + cmpShopItemName(offer) + (items > 1 ? ' x' + items : '')
-        + (bundles > 1 && offer.count > 1 ? ' (' + bundles + ' bundles of ' + offer.count + ')' : '') + ' for ' + cmpShopPrice(price) + '.'
+    let message = 'You bought ' + cmpShopItemName(offer) + (items > 1 ? ' x' + items : '') + ' for ' + cmpShopPrice(price) + '.'
     if (change.length > 0) message += ' You got ' + cmpShopCoinWords(change) + ' back.'
     cmpShopSay(source, Text.green(message))
     return 1
@@ -642,13 +643,13 @@ function cmpShopChange(source, from) {
     const sprockets = wallet.counts['numismatics:sprocket'] || 0
     let slots
     if (from == 'cog') {
-        if (cogs < 1) return cmpShopFail(source, 'You need a Cog in your inventory for that.')
+        if (cogs < 1) return cmpShopFail(source, 'You need a Cog in your bag for that.')
         slots = cmpShopPlan(player, { 'numismatics:cog': 1 }, [['numismatics:sprocket', 4]])
     } else {
-        if (sprockets < 4) return cmpShopFail(source, 'You need 4 Sprocket in your inventory for that.')
+        if (sprockets < 4) return cmpShopFail(source, 'You need 4 Sprocket in your bag for that.')
         slots = cmpShopPlan(player, { 'numismatics:sprocket': 4 }, [['numismatics:cog', 1]])
     }
-    if (slots == null) return cmpShopFail(source, "There's not enough room in your inventory for that. Free up a slot and try again.")
+    if (slots == null) return cmpShopFail(source, 'Your bag has no room for that.')
     cmpShopApply(player, slots)
     const team = cmpShopTeam(player)
     console.info('[shop] change ' + cmpShopName(player) + ' ' + cmpShopLogParty(team) + ' ' + (from == 'cog' ? 'cog->sprocket' : 'sprocket->cog'))
@@ -670,13 +671,17 @@ function cmpShopDeposit(source, cog) {
     if (pick == null) return cmpShopFail(source, "That's " + cog + ' Cog. You have ' + cmpShopCog(wallet.total) + '.')
     const change = cmpShopCoinsFor(pick.change)
     const slots = cmpShopPlan(player, pick.take, change)
-    if (slots == null) return cmpShopFail(source, "There's not enough room in your inventory for your change. Free up a slot and try again.")
+    if (slots == null) return cmpShopFail(source, 'Your bag has no room for your change.')
+    const team = cmpShopTeam(player)
+    const treasury = cmpShopSub(cmpShopData(server), 'treasury')
+    if (!cmpShopData(server).contains('egg') && treasury.getCompound(team.key).getInt('cog') + cog >= CMP_SHOP_EGG_GOAL
+        && cmpShopPlan(player, pick.take, change.concat([['minecraft:dragon_egg', 1]])) == null) {
+        return cmpShopFail(source, 'This wins the dragon egg, and your bag has no room for it.')
+    }
     const stop = cmpShopTripwire(server, player, price)
     if (stop != null) return cmpShopFail(source, stop)
     cmpShopApply(player, slots)
     cmpShopAddScore(server, '#treasury', price)
-    const team = cmpShopTeam(player)
-    const treasury = cmpShopSub(cmpShopData(server), 'treasury')
     const entry = cmpShopSub(treasury, team.key)
     const total = entry.getInt('cog') + cog
     entry.putInt('cog', total)
@@ -702,8 +707,7 @@ function cmpShopEgg(server, player, team) {
     egg.putString('player', cmpShopName(player))
     egg.putLong('time', Date.now())
     data.put('egg', egg)
-    // give() drops what does not fit at the player's feet
-    player.give(Item.of('minecraft:dragon_egg', 1))
+    player.give(Item.of('minecraft:dragon_egg', 1)) // the deposit made sure of a free slot: what doesn't fit would lie at everybody's feet
     console.info('[shop] dragon egg ' + cmpShopName(player) + ' ' + cmpShopLogParty(team))
     server.getPlayerList().broadcastSystemMessage(Text.gold(cmpShopOf(team.party ? team.name : cmpShopName(player))
         + ' treasury reached ' + CMP_SHOP_EGG_GOAL + ' Cog first, so ' + cmpShopName(player) + " gets this season's only dragon egg."), false)

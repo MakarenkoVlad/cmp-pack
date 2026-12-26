@@ -1,15 +1,8 @@
-// ignored: true
-// Off while the new land is only looked at (look_around.js, 2026-12-24): it belongs to the island map or to a player's first start. KubeJS skips the file.
-// Veins and what their materials make (the blocks and items are the CMP Veins mod, cmpveins/).
+// What the materials of the CMP Veins mod (cmpveins/) make, and that no Big Cannons shot breaks the rock inside the mountains (the tag
+// cmpveins:mountain_rock; its other rules are in the mod).
 //
-// Season 3's veins are ore in the ground (worldgen/s3/veins.py), dug by hand or with the bore. Create: Rock & Stone stays installed because
-// its deposit blocks are the coloured rocks that mark the veins, but nothing mines them any more: every mining recipe and every recipe for
-// its machines is out, and its items are hidden.
-//
-// The marker rocks are protected the way lootr_protection.js protects Lootr containers: no drill, saw, bore or Big Cannons shot breaks them,
-// nothing moves them, no airship assembles them, and only a player in creative mode breaks one by hand. Rock & Stone itself already makes
-// them blast-proof (resistance 1200) and drop nothing. Vein ore refuses cannon shots too; its other rules are in cmpveins (the tag
-// cmpveins:vein_ores) and startup_scripts/s3_ores.js.
+// Create: Rock & Stone stays installed because the deposit blocks of Season 2 in that mod are its kind of block. None stands in this world,
+// so every recipe of Rock & Stone is out and its things are hidden.
 ServerEvents.recipes(event => {
     event.remove({ type: 'create_rns:mining' })
     event.remove({ mod: 'create_rns' })
@@ -22,27 +15,15 @@ ServerEvents.recipes(event => {
         results: [{ id: 'cmpveins:rubber' }]
     }).id('cmp:s2/mixing/rubber')
 
-    // Oil sand melts into crude oil in a heated mixer (#5): a Create Propulsion solid burner on charcoal heats it, no
-    // blaze needed. The Diesel Generators tower then splits 100 mB crude into 50 mB diesel and 50 mB gasoline on
-    // ordinary heat (the mod's own crude_oil distillation), so one oil sand gives 125 mB of each and 4 oil sand a
-    // bucket of fuel. Nothing gives oil sand in Season 3; its crude oil comes from the wells.
-    event.custom({
-        type: 'create:mixing',
-        ingredients: [{ item: 'cmpveins:oil_sand' }],
-        results: [{ id: 'createdieselgenerators:crude_oil', amount: 250 }],
-        heat_requirement: 'heated'
-    }).id('cmp:s2/mixing/crude_oil')
-
-    // Sulfur and charcoal mix into gunpowder, the only source of it in Season 2 (#7, #31; s2_recipes.js takes out the
-    // others). Playtest number: one of each makes two.
+    // Sulfur and charcoal mix into gunpowder, the only way to it (#7, #31; s2_recipes.js takes out the others). Playtest number: one of
+    // each makes two.
     event.custom({
         type: 'create:mixing',
         ingredients: [{ item: 'cmpveins:sulfur' }, { item: 'minecraft:charcoal' }],
         results: [{ id: 'minecraft:gunpowder', count: 2 }]
     }).id('cmp:s2/mixing/gunpowder')
 
-    // The pressed mechanism replaces Create: Ages' andesite mechanism as the base of the cast iron and
-    // bronze cannon mechanisms (artillery_mechanisms.js).
+    // The pressed mechanism is the base of the cast iron and bronze cannon mechanisms (artillery_mechanisms.js).
     event.custom({
         type: 'create:pressing',
         ingredients: [{ item: 'create:andesite_alloy' }],
@@ -50,33 +31,19 @@ ServerEvents.recipes(event => {
     }).id('cmp:s2/pressing/pressed_mechanism')
 })
 
-const CmpDepositTagKey = Java.loadClass('net.minecraft.tags.TagKey')
-const CmpDepositRegistries = Java.loadClass('net.minecraft.core.registries.Registries')
-const CmpDepositId = Java.loadClass('net.minecraft.resources.ResourceLocation')
-const CMP_SHOT_PROOF = ['create_rns:deposit_blocks', 'cmpveins:vein_ores']
-    .map(tag => CmpDepositTagKey.create(CmpDepositRegistries.BLOCK, CmpDepositId.parse(tag)))
-
 ServerEvents.tags('item', event => {
     event.add('c:hidden_from_recipe_viewers', /^create_rns:/)
-    event.add('c:hidden_from_recipe_viewers', /^cmpveins:.*_deposit$/)
+    event.add('c:hidden_from_recipe_viewers', /^cmpveins:(.*_deposit|oil_sand)$/)
 })
 
-ServerEvents.tags('block', event => {
-    event.add('create:non_breakable', '#create_rns:deposit_blocks')
-    event.add('create:non_movable', '#create_rns:deposit_blocks')
-    event.add('simulated:non_movable', '#create_rns:deposit_blocks')
-})
+const CMP_MOUNTAIN_ROCK = Java.loadClass('net.minecraft.tags.TagKey').create(Java.loadClass('net.minecraft.core.registries.Registries').BLOCK,
+    Java.loadClass('net.minecraft.resources.ResourceLocation').parse('cmpveins:mountain_rock'))
 
 NativeEvents.onEvent('rbasamoyai.createbigcannons.events.ProjectileDamageEvent', event => {
     // An error thrown from a NativeEvents handler is not caught by KubeJS: it would crash the server.
     try {
-        let state = event.getLevel().getBlockState(event.getPos())
-        if (CMP_SHOT_PROOF.some(tag => state['is(net.minecraft.tags.TagKey)'](tag))) event.setCanceled(true)
+        if (event.getLevel().getBlockState(event.getPos())['is(net.minecraft.tags.TagKey)'](CMP_MOUNTAIN_ROCK)) event.setCanceled(true)
     } catch (err) {
-        console.error('deposit protection (Big Cannons shot): ' + err)
+        console.error('mountain rock (Big Cannons shot): ' + err)
     }
-})
-
-BlockEvents.broken(event => {
-    if (event.block.hasTag('create_rns:deposit_blocks') && !(event.player && event.player.isCreative())) event.cancel()
 })

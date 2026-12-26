@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    { "rolls": 1, "entries": [ { "type": "minecraft:loot_table", "value": "cmp:crates/part/jungle" } ] },
+    { "rolls": 1, "conditions": [ { "condition": "minecraft:reference", "name": "cmp:big_wreck" } ],
+      "entries": [ { "type": "minecraft:loot_table", "value": "cmp:crates/part/jungle" } ] },
+    { "rolls": 1, "conditions": [ { "condition": "minecraft:any_of", "terms": [ { "condition": "minecraft:random_chance", "chance": 0.0833 }, { "condition": "minecraft:all_of", "terms": [ { "condition": "minecraft:reference", "name": "cmp:big_wreck" }, { "condition": "minecraft:random_chance", "chance": 0.0909 } ] } ] } ],
+      "entries": [
+        { "type": "minecraft:item", "name": "minecraft:cobweb", "functions": [ { "function": "minecraft:set_count", "count": 4 } ] },
+        { "type": "minecraft:item", "name": "create_connected:music_disc_elevator" } ] }
+  ]
+}

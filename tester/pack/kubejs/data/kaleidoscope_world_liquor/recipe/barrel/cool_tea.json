@@ -6,7 +6,7 @@
   "fluid": "minecraft:water",
   "ingredients": [
     {
-      "item": "minecraft:crimson_roots"
+      "tag": "minecraft:leaves"
     },
     {
       "item": "minecraft:sugar"

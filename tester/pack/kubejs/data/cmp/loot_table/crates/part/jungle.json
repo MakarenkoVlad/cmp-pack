@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    { "rolls": 1, "entries": [
+        { "type": "minecraft:item", "name": "cmp:medicine", "weight": 4 },
+        { "type": "minecraft:item", "name": "cmp:detonator", "weight": 4 },
+        { "type": "minecraft:item", "name": "cmp:shock_absorber", "weight": 2 } ] },
+    { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "tacz:ammo", "functions": [ { "function": "minecraft:set_count", "count": 8 }, { "function": "minecraft:set_components", "components": { "minecraft:custom_data": { "AmmoId": "tacz:12g" } } } ] } ] }
+  ]
+}

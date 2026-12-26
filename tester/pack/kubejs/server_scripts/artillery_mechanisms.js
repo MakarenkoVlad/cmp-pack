@@ -1,5 +1,5 @@
-// Cast iron and bronze start from the pressed mechanism (s2_deposits.js), which replaced Create: Ages'
-// andesite mechanism. One deterministic assembly cycle makes each material's firing mechanism.
+// Cast iron and bronze start from the pressed mechanism (s2_deposits.js), steel from Create's precision
+// mechanism. One deterministic assembly cycle makes each material's firing mechanism.
 // Each ingot is a separate deploying step: Create deployers consume one item per operation.
 ServerEvents.recipes(event => {
     const materials = [

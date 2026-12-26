@@ -17,7 +17,11 @@
 //   Dramatic Skys: painted HD skies, sun and moon (needs the Nuit and Nuit Interop mods)
 //   Low On Fire: a lower fire overlay on screen while burning, so you still see where you go; it also
 //     redraws the fire block textures, so it sits above Faithful, which redraws them too
-// The state lives in local/cmp/graphics-v2.json: for each pack, the zip it last saw and whether it was on.
+// Sometimes the game itself takes every resource pack out, not only these: when loading them fails, or when the game started
+// without its mods because one of them failed. That is no choice, so they come back, once in a run of the game (when it was one
+// of them that didn't load, it takes them all out again). A failed start on 26 December 2026 had cost a whole painted sky for good.
+// The state lives in local/cmp/graphics-v2.json: for each pack, the zip it last saw, whether it was on, and `byPlayer` when the
+// player turned it off. A file from before 26 December doesn't say who did it.
 // The first version (local/cmp/graphics.json) turned every pack on, so the packs that are now off by
 // default are turned off once for game folders that still have them on from it.
 const CmpGraphicsMinecraft = Java.loadClass('net.minecraft.client.Minecraft')
@@ -35,6 +39,7 @@ const CMP_GRAPHICS_PACKS = [
 ]
 let cmpGraphicsTicks = 0
 let cmpGraphicsChanges = 0
+let cmpGraphicsCameBack = false
 
 // Checked every 5 seconds, so turning a pack off in the options is remembered before the next update.
 NativeEvents.onEvent('net.neoforged.neoforge.client.event.ClientTickEvent$Post', event => {
@@ -58,6 +63,9 @@ function cmpGraphicsCheck() {
     repository.getSelectedIds().forEach(id => selected.push(String(id)))
 
     let saved = JsonIO.read(CMP_GRAPHICS_MARKER)
+    // The game leaves its list of packs empty when it takes them out; what a player sets always has the game's own pack in it.
+    let takenOut = saved != null && mc.options.resourcePacks.isEmpty()
+    if (takenOut && cmpGraphicsCameBack) return
     let migrating = saved == null ? JsonIO.read(CMP_GRAPHICS_MARKER_V1) : null
     let state = {}
     let changed = saved == null
@@ -68,20 +76,25 @@ function cmpGraphicsCheck() {
         let id = available.find(candidate => candidate.startsWith('file/') && candidate.indexOf(pack.file) >= 0)
         if (!id) {
             // Not installed (yet): keep what was known, and decide once the file is there.
-            if (before != null) state[pack.key] = { id: String(before.get('id')), on: String(before.get('on')) == 'true' }
+            if (before != null) state[pack.key] = { id: String(before.get('id')), on: String(before.get('on')) == 'true', byPlayer: String(before.get('byPlayer')) == 'true' }
             return
         }
         let on = selected.indexOf(id) >= 0
         let wasOn = before != null && String(before.get('on')) == 'true'
+        let wasByPlayer = before != null && String(before.get('byPlayer')) == 'true'
         if (migrating != null && !pack.on && on && wasOn) {
             turnOff.push(id)
             on = false
+        } else if (!on && takenOut && (wasOn || (pack.on && !wasByPlayer))) {
+            turnOn.push(id)
+            on = true
         } else if (!on && ((before == null && pack.on) || (before != null && String(before.get('id')) != id && wasOn))) {
             turnOn.push(id)
             on = true
         }
-        if (before == null || String(before.get('id')) != id || wasOn != on) changed = true
-        state[pack.key] = { id: id, on: on }
+        let byPlayer = !on && pack.on && (wasByPlayer || !takenOut)
+        if (before == null || String(before.get('id')) != id || wasOn != on || wasByPlayer != byPlayer) changed = true
+        state[pack.key] = { id: id, on: on, byPlayer: byPlayer }
     })
 
     // Only the pack's own resource packs are compared and moved: other packs keep their places (a mod can
@@ -95,10 +108,11 @@ function cmpGraphicsCheck() {
             if (cmpGraphicsChanges++ == 3) console.warn('CMP graphics: the resource packs did not end up as set three times in a row; leaving them alone until the game restarts')
         } else {
             cmpGraphicsChanges++
+            if (takenOut) cmpGraphicsCameBack = true
             repository.setSelected(selected.filter(id => ourIds.indexOf(id) < 0).concat(wanted))
             // Saves options.txt and reloads the resources, as the Resource Packs screen's Done button does.
             mc.options.updateResourcePacks(repository)
-            console.info('CMP graphics: turned on [' + turnOn.join(', ') + '], turned off [' + turnOff.join(', ') + '], order ' + wanted.join(' < '))
+            console.info('CMP graphics: turned on [' + turnOn.join(', ') + '], turned off [' + turnOff.join(', ') + '], order ' + wanted.join(' < ') + (takenOut ? ' (the game had taken all of them out)' : ''))
         }
     } else {
         cmpGraphicsChanges = 0

@@ -1,4 +1,5 @@
-// Five hard dishes give one minute of an effect (Season 3: work for a cook, and something worth taking to one of the four places).
+// Five hard dishes give 30 minutes of an effect (Season 3: work for a cook, and something worth taking along on a flight, into the middle
+// or into a war). It was one minute at first, and a plate that costs a pig, honey and rice saved two seconds of digging.
 // The served plates do it, not the feast blocks. Nothing here makes a hit stronger or weaker. The tooltips are in
 // client_scripts/dish_tooltips.js: change the two together.
 const CMP_DISHES = {
@@ -8,7 +9,7 @@ const CMP_DISHES = {
     'farmersdelight:stuffed_pumpkin': ['minecraft:jump_boost', 1],
     'farmersdelight:squid_ink_pasta': ['minecraft:water_breathing', 0],
 }
-const CMP_DISH_TICKS = 60 * 20
+const CMP_DISH_TICKS = 30 * 60 * 20
 
 Object.keys(CMP_DISHES).forEach(id => {
     ItemEvents.foodEaten(id, event => {

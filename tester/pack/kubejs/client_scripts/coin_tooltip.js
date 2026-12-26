@@ -1,6 +1,6 @@
-// The six Numismatics coins come from airdrops and from metal sold with /sell, and are spent in /shop (server_scripts/market.js,
-// shop.js and numismatics.js); one line on their tooltip says so.
+// The six Numismatics coins come from metal sold with /sell and from other players, and are spent in /shop (server_scripts/market.js,
+// shop.js and numismatics.js); two lines on their tooltip say so.
 ItemEvents.modifyTooltips(event => {
     event.add(['numismatics:spur', 'numismatics:bevel', 'numismatics:sprocket', 'numismatics:cog', 'numismatics:crown', 'numismatics:sun'],
-        [Text.gray('You get these from /sell and coin drops, and spend them with /shop')])
+        [Text.gray('You get these for metal with /sell'), Text.gray('and spend them with /shop')])
 })

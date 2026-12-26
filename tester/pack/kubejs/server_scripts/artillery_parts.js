@@ -4,6 +4,9 @@
 // another mechanism. Heavy and twin breeches build on ordinary breeches and contain two mechanisms.
 // Existing weapons, ammunition, rocket pods and primitive log/wrought-iron cannons keep working.
 ServerEvents.recipes(event => {
+    // The moulds went with the casting. A saw cut them from any log, 35 recipes beside the one that strips it, and the kit has a saw.
+    event.remove({ id: /^(createbigcannons|cbc_at):cutting\/.*_cast_mould$/ })
+
     function part(output, material, pattern, extra) {
         const available = Object.assign({
             I: { tag: 'c:ingots/' + material },

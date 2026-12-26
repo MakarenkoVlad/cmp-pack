@@ -7,11 +7,11 @@
 	fuelMbPerTickAtFullThrottle = 25.0
 
 [liquidVectorThruster]
-	# Out of crafting (s2_recipes.js), kept in step for one that somebody owns.
+	# Nobody can make this one (s2_recipes.js), and whoever gets one from staff flies no cheaper with it.
 	liquidVectorThrusterFuelMbPerTickAtFullThrottle = 25.0
 
-# Only diesel and gasoline push, and both come from the oil wells. These five still burn, with no push at all: otherwise a farm or a
-# lava pool would fly what the wells are for.
+# Only diesel and gasoline push, and both come from the oil lake behind the mountains. These five still burn, with no push at all:
+# otherwise a farm or a lava pool would fly what the way to the lake is for.
 ["Fuel Configuration".fuelProperties.minecraft_lava]
 	efficiency = 0
 

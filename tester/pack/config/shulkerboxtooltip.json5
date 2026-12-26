@@ -1,0 +1,4 @@
+{
+  // The undyed shulker box is the Airship Chest: the window that shows what is in it has the colour of its planks.
+  "colors": { "colors": { "shulkerboxtooltip:shulker_boxes": { "shulker_box": 0xc29c63 } } }
+}

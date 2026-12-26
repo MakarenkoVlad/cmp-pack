@@ -1,5 +1,5 @@
 // Autocannon rounds take less gunpowder (Peterhun_ asked, Vlad picked the numbers, 2026-11-16).
-// A round took one whole gunpowder to fill, so a rich sulfur vein (125 gunpowder an hour) fed about 25 seconds of
+// A round took one whole gunpowder to fill, so 125 gunpowder were gone in about 25 seconds of
 // fire. Filling now takes 3 Pinches of Gunpowder, a third of one (Big Cannons: 1 gunpowder = 9 pinches, both ways),
 // in 3 Deployer passes. The flak round, which takes gunpowder itself, gives 4 a craft, not 2: a quarter gunpowder each.
 // Left alone: the AP round (no gunpowder), the heavy autocannon's cartridge (Advanced Technologies counts its gunpowder

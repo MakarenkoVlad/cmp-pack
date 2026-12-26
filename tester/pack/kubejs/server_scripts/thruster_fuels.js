@@ -14,7 +14,7 @@
 //     still apply.
 //   - The mod's Liquid Burner reads the 0.02 and not the 25: 2 mB burn for 55 s on diesel and 60 s on gasoline, with the
 //     same heat. A bucket keeps one burner lit for about 8 hours.
-//   - Diesel Generators engines have their own fuel table. In Season 2 it burns the same 0.02 mB a tick on diesel and gasoline
+//   - Diesel Generators engines have their own fuel table. There diesel and gasoline burn the same 0.02 mB a tick
 //     (Vlad, 2026-11-07): server/season1/datapacks/cmp_s2_sites/data/createdieselgenerators/createdieselgenerators/fuel_type/.
 //
 // A fuel set here stays until the server restarts, also when this file is taken away and the scripts are

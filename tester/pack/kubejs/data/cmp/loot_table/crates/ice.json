@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    { "rolls": 1, "entries": [ { "type": "minecraft:loot_table", "value": "cmp:crates/part/ice" } ] },
+    { "rolls": 1, "conditions": [ { "condition": "minecraft:reference", "name": "cmp:big_wreck" } ],
+      "entries": [ { "type": "minecraft:loot_table", "value": "cmp:crates/part/ice" } ] },
+    { "rolls": 1, "conditions": [ { "condition": "minecraft:any_of", "terms": [ { "condition": "minecraft:random_chance", "chance": 0.0833 }, { "condition": "minecraft:all_of", "terms": [ { "condition": "minecraft:reference", "name": "cmp:big_wreck" }, { "condition": "minecraft:random_chance", "chance": 0.0909 } ] } ] } ],
+      "entries": [
+        { "type": "minecraft:item", "name": "minecraft:bell" },
+        { "type": "minecraft:item", "name": "minecraft:goat_horn", "functions": [ { "function": "minecraft:set_instrument", "options": "#minecraft:screaming_goat_horns" } ] } ] }
+  ]
+}

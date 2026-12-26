@@ -1,5 +1,5 @@
-# CMP Season 1: shipped from the pack. Explosions break blocks and hurt entities inside claims;
-# the protection block's health is what a raid is really about.
+# CMP: shipped from the pack. Blasts always pass this mod; cmpwar decides what one breaks and whom it
+# hurts in a home.
 [playerConfig]
 	#.
 	customPlayerGroups = []
